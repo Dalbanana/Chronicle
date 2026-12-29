@@ -151,6 +151,12 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 
 /* Optional first-character hints, one per active evidence gap. */
 .hint-button{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;font-size:11px;line-height:1.2;padding:5px 10px;min-height:28px;border-radius:7px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-weight:600;box-shadow:none}.hint-button:hover{color:var(--text);border-color:var(--accent)}.first-hint{font-size:12px;line-height:1.4;color:var(--muted);font-weight:500;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.first-hint strong{color:var(--text);font-size:14px}.assisted-note{font-size:12px;color:var(--muted);font-weight:600}.standalone-hint{margin-top:8px;display:flex;align-items:center;justify-content:flex-start}
+
+/* Optional classroom, visually integrated with Chronicle's existing themes. */
+.class-auth{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:700px;padding:30px}.class-auth h2,.class-auth p,.class-account p,.class-group p{margin:0}.class-auth small{color:var(--muted)}.class-emblem,.class-group-icon{display:grid;place-items:center;color:var(--accent);background:var(--accentbg);border:1px solid var(--line);border-radius:16px;width:56px;height:56px;font-size:28px}.class-group-icon{width:44px;height:44px;font-size:23px;border-radius:13px}.class-account{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.class-account .row{justify-content:flex-end}.class-group-grid,.class-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:16px 0}.class-group{display:flex;flex-direction:column;gap:12px;min-width:0}.class-group h3{overflow-wrap:anywhere;margin:0}.class-form{min-width:0}.class-form h2,.class-form h3{margin-top:0}.class-form form{display:flex;flex-direction:column;gap:8px}.class-form form input:not([type=checkbox]),.class-form form select{width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:10px 12px;color:var(--text)}.class-consent{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.45;color:var(--muted);font-weight:500;margin:9px 0 0}.class-consent input{width:18px;height:18px;flex-shrink:0;accent-color:var(--accent2);margin:1px 0 0}.class-empty{color:var(--muted);text-align:center;padding:28px}.class-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:radial-gradient(ellipse at 95% 20%,var(--accentbg),transparent 58%),var(--surface);margin:12px 0 16px;padding:24px}.class-hero h2{font-size:30px;line-height:1.15;margin:6px 0;overflow-wrap:anywhere}.class-hero p{margin:0}.class-code{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 20px}.class-code small{font-size:10px;letter-spacing:.12em;color:var(--muted)}.class-code strong{font-size:25px;letter-spacing:.13em;font-variant-numeric:tabular-nums;color:var(--accent)}.class-board{margin:15px 0}.class-board h2{margin:0}.class-board .select{max-width:220px}.class-ranks{margin-top:15px}.class-rank{display:grid;grid-template-columns:30px 42px minmax(0,1fr) minmax(100px,auto) auto;align-items:center;gap:10px;padding:12px 8px;border-top:1px solid var(--line);min-width:0}.class-rank.me{background:var(--accentbg);border-radius:12px}.class-rank-num{font-weight:750;text-align:center;color:var(--accent);font-size:17px}.class-rank-avatar{height:40px;width:40px;display:grid;place-items:center;border-radius:50%;background:var(--surface3);color:var(--accent);font-size:20px;font-weight:800}.class-rank-name,.class-rank-value{min-width:0}.class-rank-name strong,.class-rank-name small,.class-rank-value small{display:block;overflow-wrap:anywhere}.class-rank-name small,.class-rank-value small{color:var(--muted);font-size:11px}.class-rank-value{text-align:right}.class-rank-value strong{font-size:18px;color:var(--accent);font-variant-numeric:tabular-nums}.class-you{font-size:10px;color:var(--accent);font-weight:600}.class-board-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.class-board>p:last-child{margin-bottom:0}.class-goal{display:grid;grid-template-columns:1fr minmax(150px,32%);align-items:center;gap:20px;padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--surface2)}.class-goal h3{margin:4px 0}.class-goal small{color:var(--muted)}.class-goal-progress strong{display:block;margin:0 0 7px}.class-working{padding:10px;color:var(--muted)}.class-error{margin-bottom:12px;color:var(--amber);overflow-wrap:anywhere}.class-form .notice{font-size:12px}
+@media(max-width:720px){.class-form-grid,.class-group-grid{grid-template-columns:minmax(0,1fr);gap:11px}.class-auth{padding:20px}.class-hero{padding:18px;gap:15px}.class-hero h2{font-size:25px}.class-code{padding:10px 14px}.class-code strong{font-size:21px}.class-rank{grid-template-columns:23px 32px minmax(0,1fr) minmax(84px,auto);gap:6px;padding:9px 4px}.class-rank-avatar{width:30px;height:30px;font-size:15px}.class-rank-value strong{font-size:15px}.class-rank-name small,.class-rank-value small{font-size:10px}.class-rank>button{grid-column:3/-1;justify-self:end}.class-goal{grid-template-columns:1fr;gap:12px}.class-board .select{max-width:100%}.nav-btn{padding-inline:1px;font-size:10px}.nav-btn .nav-icon{font-size:17px}}
+
+@media(max-width:720px){.nav{overflow-x:auto;scrollbar-width:none;justify-content:space-between;max-width:100%}.nav::-webkit-scrollbar{display:none}.nav-btn{flex:0 0 auto;min-width:43px;padding-inline:4px}.nav-btn span:last-child{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -196,7 +202,7 @@ const SCOPES=[
 ...['Liberal Italy','Rise of Fascism','Fascist dictatorship','War & collapse'].map((era,i)=>({id:'i-era-'+i,title:era,course:'italy',era})),
 ...['Liberal government & WWI','Rise & consolidation of Fascism','Regime, society & economy','Foreign policy & war','Collapse & democracy'].map((theme,i)=>({id:'i-theme-'+i,title:theme,course:'italy',theme}))
 ];
-const BROWSER_VERSION='v0.6.1';
+const BROWSER_VERSION='v0.7';
 const REVIEW_DAY=86400000,REVIEW_INTERVALS=[1,3,7,14,30];
 const HISTORIAN_RANKS=[{level:1,name:'Apprentice',glyph:'✧'},{level:5,name:'Researcher',glyph:'⌕'},{level:15,name:'Scholar',glyph:'▤'},{level:30,name:'Archivist',glyph:'◈'},{level:50,name:'Master Historian',glyph:'★'},{level:100,name:'Grand Historian',glyph:'♛'}];
 const DEVELOPMENTS=BANK.developments||[];
@@ -389,7 +395,7 @@ function validateStore(raw){
 }
 function load(){try{const v=localStorage.getItem(KEY);return v?validateStore(JSON.parse(v)):DEFAULT();}catch{storageOK=false;return DEFAULT();}}
 let store=load();
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch{storageOK=false;} updateStorageNote();}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch{storageOK=false;} updateStorageNote();window.ChronicleClasses?.scheduleSync();}
 function updateStorageNote(){const e=document.getElementById('storage-note');e.hidden=storageOK;e.textContent=storageOK?'':'Your browser is blocking local storage. Progress will only last until this page is closed. You can export a backup in Profile.';}
 let page='home', setup={...store.preferences}, session=null, lastSummary=null, toastTimer, shopFilter='featured', shopPreview=null, shopOwnedOnly=false, courseSearch='';
 const content=document.getElementById('content');
@@ -478,10 +484,10 @@ function avatar(){const icon=SHOP.find(x=>x.id===store.icon);const glyph=icon?.g
 function toast(msg){let e=document.getElementById('toast');e.textContent=msg;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),3200);}
 function renderShell(){
  const root=document.documentElement;root.dataset.theme=store.theme;root.dataset.effect=store.effect;root.dataset.background=store.background;root.dataset.page=page;
- const crumb={home:'Command centre',courses:'Campaign',setup:'Prepare session',quiz:'In session',summary:'Session results',progress:'Mastery map',shop:'The Vault',profile:'Your profile',study:'Original study notes',achievements:'Achievements'};
+ const crumb={home:'Command centre',courses:'Campaign',setup:'Prepare session',quiz:'In session',summary:'Session results',progress:'Mastery map',shop:'The Vault',profile:'Your profile',study:'Original study notes',achievements:'Achievements',classes:'Classroom'};
  document.getElementById('breadcrumb').textContent=(crumb[page]||'Chronicle')+' · '+BROWSER_VERSION;
  document.getElementById('top-stats').innerHTML='<span class="pill fire" title="Daily streak">🔥 <b>'+streak()+'</b></span><span class="pill xp" title="Total experience">✦ <b>'+fmt(store.xp)+'</b> XP</span><button class="pill coin wallet-btn" data-action="nav" data-page="shop" title="Visit shop">◉ <b>'+fmt(store.coins)+'</b></button>';
- const nav=[['home','⌂','Home'],['courses','▦','Campaign'],['progress','◈','Mastery'],['achievements','★','Achievements'],['shop','◇','The Vault'],['profile','◉','Profile']];
+ const nav=[['home','⌂','Home'],['courses','▦','Campaign'],['progress','◈','Mastery'],['classes','♟','Classes'],['achievements','★','Achievements'],['shop','◇','The Vault'],['profile','◉','Profile']];
  document.getElementById('nav').innerHTML=nav.map(([id,ic,label])=>'<button type="button" class="nav-btn '+(page===id||(['setup','quiz','summary','study'].includes(page)&&id==='courses')?'active':'')+'" data-action="nav" data-page="'+id+'" '+(page===id?'aria-current="page"':'')+'><span class="nav-icon" aria-hidden="true">'+ic+'</span><span>'+label+'</span></button>').join('');
  document.getElementById('side-profile').innerHTML='<button class="side-player" data-action="nav" data-page="profile">'+avatar()+'<span><strong>'+esc(store.name)+'</strong><small>Level '+level()+' · '+esc(title())+'</small></span></button><span class="app-version">Chronicle '+BROWSER_VERSION+'</span>';
  updateStorageNote();
@@ -504,7 +510,7 @@ function renderHome(){
  const companion=SHOP.find(i=>i.id===store.companion),hasPet=store.companion!=='no-companion';
  const hero='<section class="hero v4-hero '+esc(store.banner)+'"><div class="hero-text"><div class="hero-kicker"><span class="live-dot"></span> YOUR NEXT SESSION</div><h1>Ready, '+esc(store.name)+'?</h1><p>'+esc(topicName(store.preferences.topic))+' · '+esc(MODES.find(m=>m.id===store.preferences.mode)?.name||'Full recall')+'</p><div class="hero-actions">'+btn('▶  Continue revision','resume','primary large')+btn('Choose a campaign','nav','ghost','data-page="courses"')+'</div></div><div class="hero-player"><div class="player-orbit">'+avatar()+'<span class="level-orb">'+level()+'</span></div><strong>LEVEL '+level()+' · '+esc(normalRank().name)+'</strong><div class="hero-xp">'+progressBar(xp/250*100,'XP to next level')+'<small>'+fmt(250-xp)+' XP to next level</small></div>'+(hasPet?'<div class="hero-companion" title="'+esc(companion?.name)+'">'+esc(companion?.glyph)+'</div>':'')+'</div></section>';
  const stats='<div class="stats-grid v4-stats"><section class="card stat"><span class="stat-icon">🔥 Streak</span><strong>'+streak()+' <small>days</small></strong></section><section class="card stat"><span class="stat-icon">⚡ Best combo</span><strong>'+store.bestCombo+'×</strong></section><section class="card stat"><span class="stat-icon">◈ Mastery</span><strong>'+mastery(qs)+'%</strong><small>'+c.name+'</small></section><section class="card stat"><span class="stat-icon">★ Achievements</span><strong>'+store.achievements.length+'<small> / '+ACHIEVEMENTS.length+'</small></strong></section></div>';
- return hero+stats+reviewDashboard()+'<div class="section-head"><div><h2>Your campaigns</h2><p class="muted">'+TOPICS.length+' original essay plans</p></div>'+btn('All topics →','nav','small ghost','data-page="courses"')+'</div>'+courseCards()+'<div class="dashboard-lower"><section class="card daily-card"><div class="row between"><h2>Daily quests</h2>'+badge('Optional','active')+'</div>'+dailyQuestCards()+'</section><section class="card quick-card"><h2>Quick play</h2>'+btn('⚡ Speedrun','quick-speed','primary block mt','data-topic="'+c.scope+'"')+btn('♜ Boss battle','quick-boss','block mt','data-topic="'+c.scope+'"')+btn('◎ Train weaknesses','quick-weak','block mt')+btn('▤ Study notes','study','block mt')+'<div class="mini-record"><small>Best session</small><strong>'+fmt(store.records.bestSessionXP)+' XP</strong></div></section></div>';
+ return hero+stats+reviewDashboard()+'<div class="section-head"><div><h2>Your campaigns</h2><p class="muted">'+TOPICS.length+' original essay plans</p></div>'+btn('All topics →','nav','small ghost','data-page="courses"')+'</div>'+courseCards()+'<div class="dashboard-lower"><section class="card daily-card"><div class="row between"><h2>Daily quests</h2>'+badge('Optional','active')+'</div>'+dailyQuestCards()+'</section><section class="card quick-card"><h2>Quick play</h2>'+btn('⚡ Speedrun','quick-speed','primary block mt','data-topic="'+c.scope+'"')+btn('♜ Boss battle','quick-boss','block mt','data-topic="'+c.scope+'"')+btn('◎ Train weaknesses','quick-weak','block mt')+btn('▤ Study notes','study','block mt')+btn('♟ Classes & friends','nav','block mt','data-page="classes"')+'<div class="mini-record"><small>Best session</small><strong>'+fmt(store.records.bestSessionXP)+' XP</strong></div></section></div>';
 }
 let courseScope='all',progressScope='all',studyScope='all';
 function scopeSelect(id,selected){
@@ -638,7 +644,7 @@ function startSession(settings=setup,override=null){
   session.units.push(first);session.queue.push(first.id);
  }
  if(settings.mode==='speedrun')session.deadline=Date.now()+settings.duration*1000;
- loadQuestion();page='quiz';render();window.scrollTo(0,0);
+ loadQuestion();page='quiz';window.ChronicleClasses?.onPage('quiz');render();window.scrollTo(0,0);
  if(settings.mode==='speedrun')tickSpeed();
  if(window.innerWidth>850)document.getElementById('answer-input')?.focus();
 }
@@ -880,16 +886,16 @@ function renderShop(){
 function renderProfile(){
  const companion=SHOP.find(i=>i.id===store.companion);
  return heading('Your profile','Manage your display name, cosmetics and saved progress.')+
- '<section class="vault-hero '+esc(store.banner)+'"><div class="vault-player">'+avatar()+'<div><span class="smallcaps">LEVEL '+level()+'</span><h2>'+esc(store.name)+'</h2><p>'+esc(title())+'</p></div>'+(store.companion!=='no-companion'?'<span class="loadout-companion">'+esc(companion?.glyph)+'</span>':'')+'</div>'+btn('Customise →','nav','primary','data-page="shop"')+'</section><div class="profile-grid mt"><section class="card profile-card"><h2>Profile settings</h2><form id="profile-form"><label for="display-name" class="field-label">Display name</label><input id="display-name" type="text" maxlength="24" value="'+esc(store.name)+'" required autocomplete="off"><button class="btn primary block mt" type="submit">Save name</button></form><div class="mt">'+masteryLine(filteredTopic('all'),'Germany mastery')+'</div><div>'+masteryLine(filteredTopic('all-tudors'),'Tudors mastery')+'</div><div>'+masteryLine(filteredTopic('all-italy'),'Italy mastery')+'</div><p class="muted">Your profile is stored in this browser.</p></section><section class="card profile-card"><h2>Progress backup</h2><p class="muted">Export before changing browser or device. Import to restore your XP, cosmetics and revision history.</p>'+btn('Export progress','export','block')+btn('Import progress','import','block')+'<input type="file" id="import-file" accept=".json,application/json" hidden>'+btn('Reset local progress','reset','danger block')+'<div class="notice">Class leaderboards and teacher accounts are planned, not connected. Your scores are private and local.</div></section></div>';
+ '<section class="vault-hero '+esc(store.banner)+'"><div class="vault-player">'+avatar()+'<div><span class="smallcaps">LEVEL '+level()+'</span><h2>'+esc(store.name)+'</h2><p>'+esc(title())+'</p></div>'+(store.companion!=='no-companion'?'<span class="loadout-companion">'+esc(companion?.glyph)+'</span>':'')+'</div>'+btn('Customise →','nav','primary','data-page="shop"')+'</section><div class="profile-grid mt"><section class="card profile-card"><h2>Profile settings</h2><form id="profile-form"><label for="display-name" class="field-label">Display name</label><input id="display-name" type="text" maxlength="24" value="'+esc(store.name)+'" required autocomplete="off"><button class="btn primary block mt" type="submit">Save name</button></form><div class="mt">'+masteryLine(filteredTopic('all'),'Germany mastery')+'</div><div>'+masteryLine(filteredTopic('all-tudors'),'Tudors mastery')+'</div><div>'+masteryLine(filteredTopic('all-italy'),'Italy mastery')+'</div><p class="muted">Your profile is stored in this browser.</p></section><section class="card profile-card"><h2>Progress backup</h2><p class="muted">Export before changing browser or device. Import to restore your XP, cosmetics and revision history.</p>'+btn('Export progress','export','block')+btn('Import progress','import','block')+'<input type="file" id="import-file" accept=".json,application/json" hidden>'+btn('Reset local progress','reset','danger block')+'<div class="notice">Your detailed revision history stays local. Class members can opt in to sharing a nickname and score summary.</div></section></div>';
 }
 function renderStudy(){return heading('Study notes','Read the original essay plans for Germany, Tudors and Italy.',btn('← Practice setup','resume','small ghost'))+scopeSelect('study-scope',studyScope)+scopeTopics(studyScope).sort(topicOrder).map(t=>EVIDENCE_CARDS.find(c=>c.topic===t.id)).map((card,i)=>{
  const t=TOPIC_BY_ID.get(card.topic),qs=qtopic(t.id);
  return '<details class="card study-block" '+(i===0?'open':'')+'><summary>'+esc(t.title)+' · '+esc(t.period)+'</summary><div>'+card.sections.map(sec=>'<section class="study-section"><h3>'+esc(sec.name)+'</h3><ul>'+sec.rows.map(r=>'<li>'+r.parts.map(p=>p.text!==undefined?esc(p.text):'<strong>'+esc(BY_ID.get(p.gap).answer)+'</strong>').join('')+'<p class="study-impact"><strong>Significance:</strong> '+esc(r.impact)+'</p></li>').join('')+'</ul></section>').join('')+'<section class="study-section"><h3>Analysis &amp; evaluation</h3><ul>'+qs.filter(q=>q.kind==='analysis'&&!q.linked).map(q=>'<li>'+esc(q.explanation)+'</li>').join('')+'</ul></section><section class="study-section"><h3>Overall judgement</h3><p>'+esc(qs.find(q=>q.kind==='judgement')?.answer||'')+'</p></section>'+btn('Practise this card','topic','primary','data-topic="'+t.id+'"')+'</div></details>';
  }).join('');}
-function render(){syncAchievements();renderShell();const functions={home:renderHome,courses:renderCourses,setup:renderSetup,quiz:renderQuiz,summary:renderSummary,progress:renderProgress,shop:renderShop,profile:renderProfile,study:renderStudy,achievements:renderAchievements};content.innerHTML=(functions[page]||renderHome)();}
+function render(){syncAchievements();renderShell();const functions={home:renderHome,courses:renderCourses,setup:renderSetup,quiz:renderQuiz,summary:renderSummary,progress:renderProgress,shop:renderShop,profile:renderProfile,study:renderStudy,achievements:renderAchievements,classes:()=>window.ChronicleClasses?.render()||heading('Classes','Loading the class system…')};content.innerHTML=(functions[page]||renderHome)();}
 function leaveSession(){if(page==='quiz'&&session){if(!window.confirm('Finish this session and leave? Completed answers are saved.'))return false;stopSpeedTimer();finishSpecial(session,'manual');store.records.bestSessionXP=Math.max(store.records.bestSessionXP,session.xp);syncAchievements();persist();lastSummary={...session};session=null;}return true;}
-function navigate(target){if(!leaveSession())return;shopPreview=null;page=target;render();window.scrollTo(0,0);}
-function goSetup(overrides={}){if(!leaveSession())return;setup={...store.preferences,...overrides};selectMode(setup.mode);page='setup';render();window.scrollTo(0,0);}
+function navigate(target){if(!leaveSession())return;shopPreview=null;page=target;render();window.ChronicleClasses?.onPage(target);window.scrollTo(0,0);}
+function goSetup(overrides={}){if(!leaveSession())return;setup={...store.preferences,...overrides};selectMode(setup.mode);page='setup';window.ChronicleClasses?.onPage('setup');render();window.scrollTo(0,0);}
 function equip(item){if(!store.owned.includes(item.id)||!COSMETIC_TYPES.includes(item.type))return;store[item.type]=item.id;shopPreview=null;persist();render();toast(item.name+' equipped.');}
 function buy(id){let item=SHOP.find(x=>x.id===id);if(!item||store.owned.includes(id)||store.coins<item.price||item.requires)return;if(!confirm('Unlock '+item.name+' for '+item.price+' coins?'))return;store.coins-=item.price;store.owned.push(id);shopPreview=null;equip(item);}
 function backup(){const blob=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='chronicle-progress.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Backup exported.');}
@@ -1151,6 +1157,397 @@ function renderInsights(qs){
 }
 
 render();
+</script>
+<script>'use strict';
+// Optional multiplayer. The revision engine never depends on these imports.
+// Only public Web SDK configuration is included; no Analytics or service keys.
+(function(){
+ const CONFIG={
+  apiKey:"AIzaSyDvxyLg-osSz-da2PFvtfY0BHYyb4wIOo8",
+  authDomain:"chronicle-ee122.firebaseapp.com",
+  projectId:"chronicle-ee122",
+  storageBucket:"chronicle-ee122.firebasestorage.app",
+  messagingSenderId:"597863306723",
+  appId:"1:597863306723:web:1738d3163e788d6a1abcd6"
+ };
+ const BASE='https://www.gstatic.com/firebasejs/13.5.1/';
+ const ENABLED='chronicle.classes.enabled.v1', ALPHABET='23456789ABCDEFGHJKLMNPQRSTUVWXYZ', WAIT=60000;
+ const state={ready:false,loading:false,busy:false,error:'',user:null,groups:[],active:null,room:null,members:[],boardLoading:false,boardError:'',boardMetric:'weeklyXp',syncText:'Scores sync after revision.',draft:{createName:'',createKind:'friends',createNick:'',joinCode:'',joinNick:'',createConsent:false,joinConsent:false,goalCourse:'all',goalTarget:'20',nick:''}};
+ let sdk,auth,db,connecting=null,boardOff=[],lastSent=new Map(),syncTimer=null,lastSync=0,syncing=false,dirty=false,authGeneration=0,boardGeneration=0,loadGeneration=0;
+ const isOnline=()=>typeof navigator==='undefined'||navigator.onLine!==false;
+ const readFlag=()=>{try{return localStorage.getItem(ENABLED)==='1';}catch{return false;}};
+ const setFlag=v=>{try{if(v)localStorage.setItem(ENABLED,'1');else localStorage.removeItem(ENABLED);}catch{}};
+ const cap=(n,max)=>Math.max(0,Math.min(max,Math.floor(Number(n)||0)));
+ const weekStart=(now=new Date())=>{const d=new Date(now);d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return dayKey(d);};
+ const normalizeCode=v=>String(v||'').toUpperCase().replace(/[\s-]/g,'');
+ const validCode=c=>/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{8}$/.test(c);
+ function newCode(){
+  // 32 symbols, 40 random bits. Create-only invitation rules prevent collisions.
+  const b=new Uint8Array(8);crypto.getRandomValues(b);
+  return Array.from(b,v=>ALPHABET[v%ALPHABET.length]).join('');
+ }
+ function weeklyCorrect(s,k){return s.week===weekStart()?Number(s['weekly'+k[0].toUpperCase()+k.slice(1)])||0:0;}
+ function scoreSnapshot(now=new Date()){
+  const week=weekStart(now),end=dayKey(now),inWeek=d=>d>=week&&d<=end;
+  const weeklyXp=Object.entries(store.daily).filter(([d])=>inWeek(d)).reduce((n,[,v])=>n+(Number(v.xp)||0),0);
+  const counts={germany:0,tudors:0,italy:0};
+  for(const [date,v] of Object.entries(store.activity))if(inWeek(date))for(const key of Object.keys(counts))counts[key]+=Number(v[key]?.correct)||0;
+  return {week,weeklyXp:cap(weeklyXp,100000000),xp:cap(store.xp,100000000),streak:cap(streak(),10000),
+   germany:mastery(filteredTopic('all')),tudors:mastery(filteredTopic('all-tudors')),italy:mastery(filteredTopic('all-italy')),
+   weeklyGermany:cap(counts.germany,1000000),weeklyTudors:cap(counts.tudors,1000000),weeklyItaly:cap(counts.italy,1000000)};
+ }
+ function noScore(){return {week:weekStart(),weeklyXp:0,xp:0,streak:0,germany:0,tudors:0,italy:0,weeklyGermany:0,weeklyTudors:0,weeklyItaly:0};}
+ function equalScore(a,b){return a&&b&&Object.keys(b).every(k=>a[k]===b[k]);}
+ function actualMetric(s,key){
+  if(key==='weeklyXp')return s.week===weekStart()?s.weeklyXp||0:0;
+  if(key==='mastery')return Math.round(((s.germany||0)+(s.tudors||0)+(s.italy||0))/3);
+  return Number(s[key])||0;
+ }
+ function goalScore(s,course){return course==='all'?['germany','tudors','italy'].reduce((n,k)=>n+weeklyCorrect(s,k),0):weeklyCorrect(s,course);}
+ function sortedMembers(list,room,metric){
+  return list.filter(m=>!(room.kind==='class'&&m.uid===room.owner)).sort((a,b)=>actualMetric(b.stats,metric)-actualMetric(a.stats,metric)||a.nickname.localeCompare(b.nickname)||a.uid.localeCompare(b.uid));
+ }
+ function googleUser(){return state.user&&!state.user.isAnonymous&&state.user.providerData?.some(p=>p.providerId==='google.com');}
+ function draw(){if(page==='classes')render();}
+ function drawMembers(){if(page==='classes'&&state.active){const el=document.getElementById('class-members');if(el)el.innerHTML=memberTable();}}
+ function status(s){state.syncText=s;const el=document.getElementById('class-sync-status');if(el)el.textContent=s;}
+ function fail(message){throw Error(message);}
+ function explain(e){
+  const code=e?.code||'';
+  if(code==='auth/operation-not-allowed')return 'This sign-in method is not enabled yet. Enable Anonymous and Google in Firebase Authentication.';
+  if(code==='auth/unauthorized-domain')return 'Google sign-in is not authorised for this website yet. Add its domain in Firebase Authentication settings.';
+  if(code==='auth/popup-blocked'||code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request')return 'Google sign-in window was blocked or closed. Try again and allow pop-ups.';
+  if(code==='auth/credential-already-in-use'||code==='auth/account-exists-with-different-credential')return 'That Google account already has a Chronicle login. Use Switch to existing Google account if you want those groups.';
+  if(code==='permission-denied')return 'Access denied. Check the join code, whether invitations are open, or whether the Chronicle Firestore rules have been published.';
+  if(code==='unavailable'||code==='auth/network-request-failed'||!isOnline())return 'Multiplayer is offline right now. Your revision progress is still saved locally.';
+  if(code==='resource-exhausted'||code==='auth/too-many-requests')return 'The free service limit has been reached. Try again later; solo practice is unaffected.';
+  if(code==='not-found')return 'The group is no longer available.';
+  if(!code&&e?.message&&!/fetch|import|network|script/i.test(e.message))return e.message;
+  return 'Could not connect to the class service. Check your connection and Firebase setup, then retry.';
+ }
+ function closeBoard(clear=true){
+  boardGeneration++;for(const off of boardOff)try{off();}catch{}boardOff=[];
+  if(clear){state.active=null;state.room=null;state.members=[];state.boardLoading=false;state.boardError='';}
+ }
+ function rGroup(gid){return sdk.fs.doc(db,'chronicleGroups',gid);}
+ function rMember(gid,uid=state.user.uid){return sdk.fs.doc(db,'chronicleGroups',gid,'members',uid);}
+ function rIndex(gid,uid=state.user.uid){return sdk.fs.doc(db,'chronicleUsers',uid,'groups',gid);}
+ function rInvite(code){return sdk.fs.doc(db,'chronicleInvites',code);}
+ function stamp(){return sdk.fs.serverTimestamp();}
+ async function connect(){
+  if(state.ready)return;
+  if(connecting)return connecting;
+  state.loading=true;state.error='';draw();
+  connecting=(async()=>{
+   try{
+    const [app,au,fs]=await Promise.all([import(BASE+'firebase-app.js'),import(BASE+'firebase-auth.js'),import(BASE+'firebase-firestore.js')]);
+    sdk={app,au,fs};
+    const instance=app.getApps().find(a=>a.name==='chronicle-classes')||app.initializeApp(CONFIG,'chronicle-classes');
+    auth=au.getAuth(instance);db=fs.getFirestore(instance);
+    await new Promise((resolve,reject)=>{
+     let initial=true;
+     au.onAuthStateChanged(auth,u=>{
+      if(initial){initial=false;state.ready=true;state.loading=false;resolve();}
+      handleAuth(u);
+     },e=>{if(initial){initial=false;reject(e);}else{state.error=explain(e);draw();}});
+    });
+   }catch(e){state.ready=false;state.loading=false;state.error=explain(e);draw();}
+   finally{connecting=null;}
+  })();
+  return connecting;
+ }
+ function handleAuth(u){
+  const prior=state.user,changed=prior?.uid!==u?.uid;
+  state.user=u||null;
+  if(changed){
+   authGeneration++;closeBoard();state.groups=[];lastSent.clear();lastSync=0;dirty=false;
+   if(syncTimer!==null)clearTimeout(syncTimer);syncTimer=null;
+  }
+  if(u){setFlag(true);if(changed)loadGroups().catch(e=>{state.error=explain(e);draw();});}
+  else setFlag(false);
+  draw();
+ }
+ async function loadGroups(){
+  if(!state.user||!state.ready)return;
+  const uid=state.user.uid,generation=authGeneration,loading=++loadGeneration;
+  const index=await sdk.fs.getDocsFromServer(sdk.fs.query(sdk.fs.collection(db,'chronicleUsers',uid,'groups'),sdk.fs.limit(20)));
+  const next=await Promise.all(index.docs.map(async item=>{
+   try{
+    const [g,m]=await Promise.all([sdk.fs.getDocFromServer(rGroup(item.id)),sdk.fs.getDocFromServer(rMember(item.id,uid))]);
+    return g.exists()&&m.exists()?{id:g.id,...g.data(),myNickname:m.data().nickname,myStats:m.data().stats}:null;
+   }catch(e){if(e?.code==='permission-denied'||e?.code==='not-found')return null;throw e;}
+  }));
+  if(generation!==authGeneration||loading!==loadGeneration||uid!==state.user?.uid)return;
+  state.groups=next.filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name));
+  if(state.active&&!state.groups.some(g=>g.id===state.active))closeBoard();
+  draw();scheduleSync();
+ }
+ async function perform(fn){
+  if(state.busy)return;
+  if(!isOnline()){state.error=explain({code:'unavailable'});draw();return;}
+  state.busy=true;state.error='';draw();
+  try{await fn();}catch(e){state.error=explain(e);}
+  finally{state.busy=false;draw();}
+ }
+ async function signInGuest(){
+  if(!state.ready)fail('Wait for Firebase to connect.');
+  await sdk.au.signInAnonymously(auth);
+  handleAuth(auth.currentUser);
+ }
+ async function signInGoogle(existing=false){
+  if(!state.ready)fail('Wait for Firebase to connect.');
+  const provider=new sdk.au.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  // Upgrade the current guest account without losing its group memberships.
+  if(auth.currentUser?.isAnonymous&&!existing)await sdk.au.linkWithPopup(auth.currentUser,provider);
+  else await sdk.au.signInWithPopup(auth,provider);
+  handleAuth(auth.currentUser);
+ }
+ async function signOut(){
+  if(state.user?.isAnonymous&&!window.confirm('Guest groups are tied to this browser. Signing out may permanently lose access. Link Google first if you want to keep them. Sign out anyway?'))return;
+  await sdk.au.signOut(auth);handleAuth(null);setFlag(false);
+ }
+ async function createGroup(name,kind,nickname,consent){
+  name=name.trim();nickname=nickname.trim();
+  if(!name||name.length>48||!nickname||nickname.length>24||!consent)fail('Enter a group name, nickname and confirm score sharing.');
+  if(!['friends','class'].includes(kind))fail('Choose a group type.');
+  if(kind==='class'&&!googleUser())fail('Sign in with Google before creating a teacher-led class.');
+  if(state.groups.length>=20)fail('You can have up to 20 groups in Chronicle.');
+  const uid=state.user.uid,ref=sdk.fs.doc(sdk.fs.collection(db,'chronicleGroups')),gid=ref.id;
+  // Transaction reads the exact invitation first; create-only rules also prevent accidental overwrites.
+  const code=await sdk.fs.runTransaction(db,async tx=>{
+   const candidate=newCode(),invite=rInvite(candidate),old=await tx.get(invite);
+   if(old.exists())fail('That random code is already taken. Please try creating the group again.');
+   const group={name,kind,owner:uid,code:candidate,accepting:true,createdAt:stamp(),goalCourse:'all',goalTarget:0};
+   tx.set(ref,group);tx.set(invite,{groupId:gid,owner:uid});
+   tx.set(rMember(gid,uid),{nickname,inviteCode:candidate,joinedAt:stamp(),updatedAt:stamp(),stats:kind==='class'?noScore():scoreSnapshot()});
+   tx.set(rIndex(gid,uid),{joinedAt:stamp()});return candidate;
+  });
+  state.draft.createName='';state.draft.createConsent=false;state.groups.push({id:gid,name,kind,owner:uid,code,accepting:true,goalCourse:'all',goalTarget:0,myNickname:nickname});
+  toast('Group created. Share the join code!');openGroup(gid);await loadGroups();
+ }
+ async function joinGroup(raw,nickname,consent){
+  const code=normalizeCode(raw);nickname=nickname.trim();
+  if(!validCode(code))fail('Enter the eight-character join code.');
+  if(!nickname||nickname.length>24||!consent)fail('Enter a nickname and confirm score sharing.');
+  const uid=state.user.uid,invite=await sdk.fs.getDocFromServer(rInvite(code));
+  if(!invite.exists())fail('No group found for that code. Check it with the group creator.');
+  const gid=invite.data().groupId;
+  if(state.groups.some(g=>g.id===gid)){openGroup(gid);return;}
+  if(state.groups.length>=20)fail('You can have up to 20 groups in Chronicle.');
+  const existing=await sdk.fs.getDocFromServer(rMember(gid,uid));
+  if(!existing.exists()){
+   const batch=sdk.fs.writeBatch(db);
+   batch.set(rMember(gid,uid),{nickname,inviteCode:code,joinedAt:stamp(),updatedAt:stamp(),stats:scoreSnapshot()});
+   batch.set(rIndex(gid,uid),{joinedAt:stamp()});
+   await batch.commit();
+  }
+  state.draft.joinCode='';state.draft.joinConsent=false;
+  await loadGroups();if(!state.groups.some(g=>g.id===gid))fail('Group joined, but it is not visible yet. Refresh your groups.');
+  openGroup(gid);toast('Joined group!');
+ }
+ function openGroup(gid){
+  if(!state.user||!state.groups.some(g=>g.id===gid))return;
+  closeBoard();const generation=boardGeneration;
+  state.active=gid;state.room=state.groups.find(g=>g.id===gid);state.members=[];state.boardLoading=true;state.boardError='';state.boardMetric='weeklyXp';
+  state.draft.goalCourse=state.room.goalCourse||'all';state.draft.goalTarget=String(state.room.goalTarget??0);state.draft.nick=state.room.myNickname||'';
+  draw();
+  const handleError=e=>{if(generation!==boardGeneration)return;state.boardLoading=false;state.boardError=explain(e);draw();};
+  boardOff.push(sdk.fs.onSnapshot(rGroup(gid),snap=>{
+   if(generation!==boardGeneration)return;
+   if(!snap.exists()){state.boardError='Group no longer available.';draw();return;}
+   const old=state.room;state.room={...old,id:gid,...snap.data()};state.groups=state.groups.map(g=>g.id===gid?{...g,...snap.data()}:g);
+   if(old?.goalTarget!==state.room.goalTarget||old?.goalCourse!==state.room.goalCourse){state.draft.goalCourse=state.room.goalCourse;state.draft.goalTarget=String(state.room.goalTarget??0);}
+   draw();
+  },handleError));
+  boardOff.push(sdk.fs.onSnapshot(sdk.fs.query(sdk.fs.collection(db,'chronicleGroups',gid,'members'),sdk.fs.limit(100)),snap=>{
+   if(generation!==boardGeneration)return;
+   state.members=snap.docs.map(d=>({uid:d.id,...d.data()}));state.boardLoading=false;state.boardError='';
+   const me=state.members.find(m=>m.uid===state.user?.uid);
+   if(me&&!state.draft.nick)state.draft.nick=me.nickname;
+   drawMembers();updateGoalPanel();
+  },handleError));
+  scheduleSync();
+ }
+ function isOwner(){return state.room?.owner===state.user?.uid;}
+ async function toggleAccept(){
+  if(!isOwner())fail('Only the group creator can change invitations.');
+  await sdk.fs.updateDoc(rGroup(state.active),{accepting:!state.room.accepting});toast('Invitation settings saved.');
+ }
+ async function rotateCode(){
+  if(!isOwner())fail('Only the group creator can change the code.');
+  if(!window.confirm('Replace the join code? Existing members stay, but the old code will stop working.'))return;
+  const gid=state.active,uid=state.user.uid;
+  await sdk.fs.runTransaction(db,async tx=>{
+   const g=await tx.get(rGroup(gid)),candidate=newCode(),invite=rInvite(candidate),old=await tx.get(invite);
+   if(old.exists())fail('That code is taken. Try again.');
+   tx.set(invite,{groupId:gid,owner:uid});tx.update(rGroup(gid),{code:candidate});tx.delete(rInvite(g.data().code));
+  });toast('New join code created.');
+ }
+ async function removeMember(uid){
+  if(!isOwner()||uid===state.user.uid)fail('Only the group creator can remove other members.');
+  const m=state.members.find(v=>v.uid===uid);if(!m)return;
+  if(!window.confirm('Remove '+m.nickname+' and block this account from rejoining? Their private revision will not be deleted.'))return;
+  const gid=state.active,b=sdk.fs.writeBatch(db);
+  b.set(sdk.fs.doc(db,'chronicleGroups',gid,'blocked',uid),{at:stamp()});b.delete(rMember(gid,uid));b.delete(rIndex(gid,uid));await b.commit();toast('Member removed.');
+ }
+ async function leaveGroup(){
+  if(isOwner())fail('Group creators can close invitations but cannot leave their own group in this version.');
+  if(!window.confirm('Leave this group? Your shared score will be removed; your private revision is unaffected.'))return;
+  const gid=state.active,b=sdk.fs.writeBatch(db);b.delete(rMember(gid));b.delete(rIndex(gid));await b.commit();
+  closeBoard();state.groups=state.groups.filter(g=>g.id!==gid);lastSent.delete(gid);toast('Left group.');await loadGroups();
+ }
+ async function setGoal(course,target){
+  if(!isOwner())fail('Only the group creator can set challenges.');
+  if(!['all','germany','tudors','italy'].includes(course)||!Number.isInteger(target)||target<0||target>1000)fail('Choose a target between 0 and 1,000 correct answers.');
+  await sdk.fs.updateDoc(rGroup(state.active),{goalCourse:course,goalTarget:target});toast(target?'Weekly challenge updated.':'Weekly challenge removed.');
+ }
+ async function changeNickname(nickname){
+  nickname=nickname.trim();if(!nickname||nickname.length>24)fail('Use a nickname from 1 to 24 characters.');
+  await sdk.fs.updateDoc(rMember(state.active),{nickname,updatedAt:stamp()});toast('Class nickname saved.');
+ }
+ async function copyCode(){
+  const code=state.room?.code;if(!code)return;
+  try{await navigator.clipboard.writeText(code);toast('Join code copied.');}
+  catch{window.prompt('Copy this join code:',code);}
+ }
+ function scheduleSync(){
+  if(!state.ready||!state.user||!state.groups.length)return;
+  dirty=true;
+  if(syncing||syncTimer!==null||!isOnline())return;
+  syncTimer=setTimeout(()=>{syncTimer=null;syncScores();},Math.max(1200,WAIT-(Date.now()-lastSync)));
+ }
+ async function syncScores(force=false,only=null){
+  if(syncing){dirty=true;return;}
+  if(!state.user||!state.ready||!isOnline()){status('Offline · score will sync when connected.');return;}
+  if(syncTimer!==null){clearTimeout(syncTimer);syncTimer=null;}
+  const uid=state.user.uid,generation=authGeneration,score=scoreSnapshot(),groups=state.groups.filter(g=>(!only||g.id===only)&&!(g.kind==='class'&&g.owner===uid));
+  const todo=groups.filter(g=>force||!equalScore(lastSent.get(g.id),score));
+  if(!todo.length){dirty=false;status('Scores up to date.');return;}
+  syncing=true;dirty=false;lastSync=Date.now();status('Syncing score…');
+  let failed=0,older=0;
+  for(const g of todo){
+   if(generation!==authGeneration)break;
+   try{
+    const result=await sdk.fs.runTransaction(db,async tx=>{
+     const snap=await tx.get(rMember(g.id,uid));
+     if(!snap.exists())return 'missing';
+     const previous=snap.data().stats;
+     if(!force&&Number(previous?.xp)>score.xp)return 'older';
+     if(equalScore(previous,score))return 'same';
+     tx.update(rMember(g.id,uid),{stats:score,updatedAt:stamp()});return 'updated';
+    });
+    if(result==='missing'){state.groups=state.groups.filter(v=>v.id!==g.id);if(state.active===g.id)closeBoard();}
+    else if(result==='older'){older++;lastSent.set(g.id,score);}
+    else lastSent.set(g.id,score);
+   }catch(e){failed++;}
+  }
+  syncing=false;
+  if(generation!==authGeneration){if(dirty)scheduleSync();return;}
+  status(failed?'Score sync unavailable. Your local progress is safe.':older?'This browser has less XP than a saved group score. Import your progress, or use Sync my score.':'Scores up to date.');
+  if(dirty)scheduleSync();
+ }
+ async function manualSync(){
+  if(!state.active)return;
+  if(!window.confirm('Share this browser’s current score with this group? This can replace a higher score previously synced from another device.'))return;
+  await syncScores(true,state.active);
+ }
+ function classButton(label,action,cls='',data='',disabled=false){
+  return '<button type="button" class="btn '+cls+'" data-class-action="'+action+'" '+data+' '+(disabled||state.busy?'disabled':'')+'>'+label+'</button>';
+ }
+ const val=k=>esc(state.draft[k]??'');
+ function formInput(id,label,valueKey,max,placeholder){
+  return '<label class="field-label" for="'+id+'">'+label+'</label><input id="'+id+'" data-class-draft="'+valueKey+'" type="text" maxlength="'+max+'" value="'+val(valueKey)+'" placeholder="'+placeholder+'" autocomplete="off" required>';
+ }
+ function consent(key){return '<label class="class-consent"><input data-class-draft="'+key+'" type="checkbox" '+(state.draft[key]?'checked':'')+' required><span>I agree to share my nickname and, if playing, score summaries with group members. My detailed answers stay private.</span></label>';}
+ function submitButton(label){return '<button class="btn primary block mt" type="submit" '+(state.busy?'disabled':'')+'>'+label+'</button>';}
+ function authPanel(){
+  if(state.loading)return '<section class="card class-auth"><h2>Connecting to Chronicle Classes…</h2><p class="muted">You can keep revising while we connect.</p></section>';
+  if(!state.ready)return '<section class="card class-auth"><h2>Multiplayer is unavailable</h2><p>Solo revision still works. Check your internet connection or Firebase setup.</p>'+classButton('Retry connection','connect','primary')+'</section>';
+  return '<section class="card class-auth"><div class="class-emblem">♟</div><h2>Revise together</h2><p class="muted">Join friends or a teacher’s class. Use a nickname, not your full name. No account is needed for solo revision.</p><div class="row wrap">'+classButton('Continue as guest','guest','primary')+classButton('Sign in with Google','google')+'</div><small>Guest access is tied to this browser. Google is recommended for group creators and required for teacher-led classes. Your detailed revision remains on this device.</small></section>';
+ }
+ function lobby(){
+  const d=state.draft,authText=state.user.isAnonymous?'Guest · this browser':'Google account';
+  return '<section class="card class-account"><div><strong>'+authText+'</strong><p class="muted small">Groups are optional. Only group score summaries are shared.</p></div><div class="row wrap">'+(state.user.isAnonymous?classButton('Link Google account','google','small')+classButton('Switch to existing Google account','existing-google','small ghost'):'')+classButton('Sign out','signout','small ghost')+'</div></section>'+
+   '<div class="section-head"><h2>Your groups</h2>'+classButton('↻ Refresh','refresh','small ghost')+'</div>'+
+   (state.groups.length?'<div class="class-group-grid">'+state.groups.map(g=>'<article class="card class-group"><div class="row between"><span class="class-group-icon">'+(g.kind==='class'?'▤':'♟')+'</span>'+badge(g.owner===state.user.uid?'Creator':g.kind==='class'?'Class':'Friends','active')+'</div><h3>'+esc(g.name)+'</h3><p class="muted">'+esc(g.myNickname||'Member')+' · '+(g.accepting?'Invitations open':'Invitations closed')+'</p>'+classButton('Open leaderboard →','open','primary block','data-group="'+esc(g.id)+'"')+'</article>').join('')+'</div>':'<section class="card class-empty">No groups yet. Create a group or enter a code below.</section>')+
+   '<div class="class-form-grid"><section class="card class-form"><h2>Create a group</h2><form id="class-create">'+formInput('class-name','Group name','createName',48,'e.g. History revision')+
+   '<label class="field-label" for="class-kind">Group type</label><select class="select" id="class-kind" data-class-draft="createKind"><option value="friends" '+(d.createKind==='friends'?'selected':'')+'>Friends group</option><option value="class" '+(d.createKind==='class'?'selected':'')+'>Teacher-led class</option></select>'+
+   (d.createKind==='class'&&!googleUser()?'<p class="notice">Link Google before creating a class.</p>':'')+formInput('class-create-nick','Your nickname','createNick',24,'Nickname')+consent('createConsent')+submitButton('Create group')+'</form></section>'+
+   '<section class="card class-form"><h2>Join a group</h2><form id="class-join">'+formInput('class-code','Join code','joinCode',12,'8-character code')+formInput('class-join-nick','Your nickname','joinNick',24,'Nickname')+consent('joinConsent')+submitButton('Join group')+'</form></section></div>';
+ }
+ const metrics=[['weeklyXp','This week’s XP'],['xp','Total XP'],['streak','Streak'],['mastery','Average mastery'],['germany','Germany mastery'],['tudors','Tudors mastery'],['italy','Italy mastery']];
+ const courseNames={all:'All courses',germany:'Germany',tudors:'Tudors',italy:'Italy'};
+ const formattedMetric=(s,k)=>fmt(actualMetric(s,k))+(k==='streak'?' days':['mastery','germany','tudors','italy'].includes(k)?'%':' XP');
+ function goalPanel(){
+  const room=state.room;if(!room?.goalTarget)return '';
+  const me=state.members.find(m=>m.uid===state.user?.uid),n=me?goalScore(me.stats,room.goalCourse):0;
+  const players=sortedMembers(state.members,room,'weeklyXp');
+  const completed=players.filter(m=>goalScore(m.stats,room.goalCourse)>=room.goalTarget).length;
+  return '<div class="class-goal"><div><span class="smallcaps">WEEKLY CHALLENGE</span><h3>'+fmt(room.goalTarget)+' correct answers · '+esc(courseNames[room.goalCourse])+'</h3><small>Resets on Monday. Only independent correct answers count, including repeated practice.</small></div><div class="class-goal-progress">'+(isOwner()&&room.kind==='class'?'<strong>'+completed+' / '+players.length+' completed</strong>': '<strong>'+fmt(n)+' / '+fmt(room.goalTarget)+'</strong>')+progressBar(isOwner()&&room.kind==='class'?(players.length?completed/players.length*100:0):n/room.goalTarget*100,'Weekly challenge','good')+'</div></div>';
+ }
+ function updateGoalPanel(){const e=document.getElementById('class-goal-panel');if(e)e.innerHTML=goalPanel();}
+ function memberTable(){
+  if(state.boardError)return '<p class="notice">'+esc(state.boardError)+'</p>';
+  if(state.boardLoading)return '<p class="muted">Loading members…</p>';
+  const room=state.room;if(!room)return '';
+  const list=sortedMembers(state.members,room,state.boardMetric);
+  if(!list.length)return '<p class="muted">No students have joined yet. Share the join code.</p>';
+  const ranking=list.map((m,i)=>{
+   const s=m.stats||noScore(),you=m.uid===state.user?.uid;
+   return '<div class="class-rank '+(you?'me':'')+'"><div class="class-rank-num">'+(i===0?'♛':i+1)+'</div><div class="class-rank-avatar">'+esc(m.nickname.slice(0,1).toUpperCase())+'</div><div class="class-rank-name"><strong>'+esc(m.nickname)+(you?' <span class="class-you">You</span>':'')+'</strong><small>Level '+(1+Math.floor((s.xp||0)/250))+' · '+fmt(s.streak||0)+' day streak</small></div><div class="class-rank-value"><strong>'+formattedMetric(s,state.boardMetric)+'</strong><small>'+fmt(s.germany||0)+'% Germany · '+fmt(s.tudors||0)+'% Tudors · '+fmt(s.italy||0)+'% Italy</small>'+(room.goalTarget?'<small>Challenge '+fmt(goalScore(s,room.goalCourse))+'/'+fmt(room.goalTarget)+'</small>':'')+'</div>'+(isOwner()&&!you?classButton('Remove','remove','small ghost','data-uid="'+esc(m.uid)+'"'):'')+'</div>';
+  }).join('');
+  return '<div class="class-ranks">'+ranking+'</div>'+(state.members.length>=100?'<p class="muted small">Displaying up to 100 group members.</p>':'');
+ }
+ function board(){
+  const g=state.room;if(!g)return '<section class="card">Loading group…</section>';
+  const teacher=isOwner()&&g.kind==='class';
+  return '<div class="row between wrap">'+classButton('← All groups','back','small ghost')+badge(isOwner()?(teacher?'Teacher':'Creator'):'Member','active')+'</div>'+
+   '<section class="card class-hero"><div><span class="smallcaps">'+(g.kind==='class'?'CLASSROOM':'FRIENDS GROUP')+'</span><h2>'+esc(g.name)+'</h2><p class="muted">'+(g.accepting?'Invitations open':'Invitations closed')+' · '+fmt(state.members.length)+' members</p></div>'+(isOwner()||g.accepting?'<div class="class-code"><small>JOIN CODE</small><strong>'+esc(g.code)+'</strong>'+classButton('Copy code','copy','small ghost')+'</div>':'')+'</section>'+
+   '<div id="class-goal-panel">'+goalPanel()+'</div><section class="card class-board"><div class="row between wrap"><div><h2>Leaderboard</h2><small class="muted">Live score summaries · weekly stats reset Monday</small></div><select id="class-metric" class="select" aria-label="Leaderboard ranking">'+metrics.map(([k,l])=>'<option value="'+k+'" '+(state.boardMetric===k?'selected':'')+'>'+l+'</option>').join('')+'</select></div><div id="class-members">'+memberTable()+'</div><div class="class-board-foot"><span class="muted small" id="class-sync-status">'+esc(state.syncText)+'</span>'+(!teacher?classButton('Sync my score','sync','small ghost'):'')+'</div><p class="muted small">Weekly XP uses tracked answer XP; total XP includes all rewards. Scores come from each player’s device and are for friendly competition, not grades.</p></section>'+
+   '<div class="class-form-grid"><section class="card class-form"><h3>My membership</h3><form id="class-nickname">'+formInput('class-nickname-input','Nickname in this group','nick',24,'Nickname')+submitButton('Save nickname')+'</form>'+(!isOwner()?classButton('Leave group','leave','danger block mt'):'<p class="muted small mt">As creator, you can close invitations and remove members. Keep the code within your intended group.</p>')+'</section>'+
+   (isOwner()?'<section class="card class-form"><h3>Manage group</h3><div class="row wrap mt">'+classButton(g.accepting?'Close invitations':'Open invitations','toggle','small')+classButton('New join code','rotate','small ghost')+'</div><form id="class-goal" class="mt"><label class="field-label" for="goal-course">Weekly challenge course</label><select class="select" id="goal-course" data-class-draft="goalCourse">'+Object.entries(courseNames).map(([k,l])=>'<option value="'+k+'" '+(state.draft.goalCourse===k?'selected':'')+'>'+l+'</option>').join('')+'</select><label class="field-label" for="goal-target">Correct answers per week (0 = off)</label><input id="goal-target" data-class-draft="goalTarget" type="number" min="0" max="1000" step="1" value="'+val('goalTarget')+'" required>'+submitButton('Save challenge')+'</form></section>':'')+'</div>';
+ }
+ function renderClasses(){
+  if(!state.draft.createNick)state.draft.createNick=store.name;
+  if(!state.draft.joinNick)state.draft.joinNick=store.name;
+  return heading('Classes & friends','Create a group, share its code and compare your revision progress.')+
+   (state.error?'<div class="notice class-error" role="alert">'+esc(state.error)+'</div>':'')+
+   (state.busy?'<div class="class-working" role="status">Working…</div>':'')+
+   (!state.ready||!state.user?authPanel():state.active?board():lobby());
+ }
+ function onPage(target){
+  if(target!=='classes'){closeBoard();return;}
+  if(!state.ready)connect();
+  else if(state.user)loadGroups().catch(e=>{state.error=explain(e);draw();});
+ }
+ document.addEventListener('click',event=>{
+  const b=event.target.closest('[data-class-action]');if(!b||b.disabled)return;
+  const action=b.dataset.classAction;
+  if(action==='connect'){connect();return;}
+  if(action==='open'){state.error='';openGroup(b.dataset.group);return;}
+  if(action==='back'){closeBoard();state.error='';draw();return;}
+  if(action==='copy'){copyCode();return;}
+  const handlers={guest:signInGuest,google:()=>signInGoogle(), 'existing-google':()=>{if(state.user?.isAnonymous&&!window.confirm('Switching accounts may lose access to your guest groups. Continue?'))return;return signInGoogle(true);},signout:signOut,refresh:loadGroups,toggle:toggleAccept,rotate:rotateCode,remove:()=>removeMember(b.dataset.uid),leave:leaveGroup,sync:manualSync};
+  if(handlers[action])perform(handlers[action]);
+ });
+ function draftInput(event){
+  const t=event.target,k=t.dataset?.classDraft;
+  if(k&&Object.prototype.hasOwnProperty.call(state.draft,k))state.draft[k]=t.type==='checkbox'?t.checked:t.value;
+  if(t.id==='class-kind'&&event.type==='change')draw();
+  if(t.id==='class-metric'){state.boardMetric=t.value;drawMembers();}
+ }
+ document.addEventListener('input',draftInput);
+ document.addEventListener('change',draftInput);
+ document.addEventListener('submit',event=>{
+  const d=state.draft;
+  const handlers={'class-create':()=>createGroup(d.createName,d.createKind,d.createNick,d.createConsent),'class-join':()=>joinGroup(d.joinCode,d.joinNick,d.joinConsent),'class-goal':()=>setGoal(d.goalCourse,Number(d.goalTarget)),'class-nickname':()=>changeNickname(d.nick)};
+  if(handlers[event.target.id]){event.preventDefault();perform(handlers[event.target.id]);}
+ });
+ window.addEventListener('online',()=>{if(readFlag()||page==='classes'){if(!state.ready)connect();else if(state.user){loadGroups().catch(e=>{state.error=explain(e);draw();});scheduleSync();}}});
+ window.ChronicleClasses={render:renderClasses,onPage,scheduleSync};
+ if(readFlag())connect();
+})();
 </script>
 </body>
 </html>
