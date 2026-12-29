@@ -105,7 +105,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 @media(max-width:600px){.topbar{gap:7px}.breadcrumb{font-size:11px}.pill{padding:6px 8px;min-height:31px;font-size:10px}.pill b{font-size:12px}.top-stats{gap:4px}.main{padding-inline:12px}.v4-hero{padding:20px 16px;min-height:240px;align-items:flex-start;gap:10px}.hero-text h1{font-size:30px}.hero-text p{font-size:12px}.hero-player{min-width:82px;max-width:92px;padding-top:15px;gap:6px}.player-orbit{width:80px;height:80px}.player-orbit .avatar{width:56px;height:56px;font-size:24px;border-radius:15px}.level-orb{width:26px;height:26px;min-width:26px;font-size:12px}.hero-player>strong{font-size:9px}.hero-xp{width:83px}.hero-xp small{font-size:9px}.hero-companion{font-size:25px;right:-6px;bottom:38px}.hero-actions{margin-top:18px;gap:6px}.hero-actions .btn{font-size:12px;padding:11px 12px;min-height:40px}.v4-stats{gap:8px}.v4-stats .stat{min-height:86px;padding:12px}.v4-stats .stat strong{font-size:23px}.v4-courses{grid-template-columns:1fr;gap:9px}.campaign-art{height:105px}.campaign-body{padding:12px}.campaign-symbol{font-size:75px}.campaign-card.tudors .campaign-symbol{font-size:85px}.campaign-art h3{font-size:24px}.topic-row .rank-tag{display:none}.topic-row .topic-info h3{font-size:13px}.topic-row small{font-size:10px}.filter-row .scope-select,.filter-row .search-input{width:100%;max-width:none}.dev-heading{padding:18px 15px;gap:5px}.dev-heading h1{font-size:25px}.dev-steps{gap:4px}.dev-steps span{height:29px;width:29px;font-size:14px;border-radius:8px}.dev-steps i{width:8px}.dev-evidence,.dev-analysis{padding:17px 15px}.dev-evidence .evidence-sentence{font-size:16px;line-height:2}.dev-evidence .inline-gap input{min-height:39px}.dev-step .muted{font-size:10px}.dev-step h2{font-size:15px}.dev-evidence-actions .btn,.dev-analysis .question-actions .btn{font-size:13px;min-height:43px;padding:10px 12px}.dev-evidence-actions{gap:6px}.game-hud{padding:9px 10px}.hud-top{gap:7px}.hud-stat{font-size:11px;gap:2px}.hud-top .btn{font-size:11px;padding:6px;min-height:32px}.dev-breadcrumb{font-size:11px}.dev-footer{font-size:10px}.dev-analysis .choice{font-size:13px;min-height:59px}.dev-next{padding:15px}.dev-analysis.waiting{padding:12px 15px}.dev-analysis .question-actions{gap:7px}:root[data-page="quiz"] .main{padding-inline:10px}:root[data-page="quiz"] .topbar{height:53px}.mastery-hero{align-items:flex-start;flex-direction:column;gap:10px}.mastery-explainer{width:100%}.achievement-grid{grid-template-columns:1fr 1fr;gap:9px}.achievement-item{padding:13px;min-height:200px}.achievement-item h3{font-size:13px}.achievement-item .row{flex-wrap:wrap}.achievement-item .muted{font-size:12px}.achievement-medal{width:53px;height:53px;font-size:28px}.vault-hero{padding:17px;min-height:135px;flex-wrap:wrap;gap:15px}.vault-player{gap:11px}.vault-player .avatar{width:55px;height:55px;font-size:26px}.vault-player h2{font-size:23px}.vault-player p{font-size:12px}.loadout-stats{min-width:0;flex:1;text-align:left}.loadout-stats .btn{justify-self:start}.loadout-stats strong{font-size:22px}.loadout-companion{font-size:34px}.vault-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.preview-button .shop-preview{height:95px}.item-body{padding:10px;gap:6px}.item-body h3{font-size:13px}.item-body p{font-size:11px;min-height:35px}.item-body .btn{font-size:10px}.item-body .label-chip{font-size:9px;padding:3px 5px}.item-body .coin-text{font-size:11px}.companion-art{font-size:49px}.rarity-label{font-size:9px}.vault-dialog .shop-preview{height:150px}.banner-preview{padding:10px}.banner-preview .avatar{width:37px;height:37px;font-size:18px}.banner-preview strong{font-size:12px}.preview-hint{font-size:8px;right:4px;top:4px}.hero-text h1{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 
-/* v0.6 adaptive modes, achievements and essay workspace */
+/* v0.6 adaptive modes and achievements */
 .adaptive-panel{margin:22px 0 26px;padding:20px;display:grid;gap:18px;background:linear-gradient(130deg,var(--surface),var(--surface2));border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
 .adaptive-intro{display:flex;align-items:center;gap:14px}
 .adaptive-icon{height:48px;width:48px;display:grid;place-items:center;border-radius:15px;font-size:30px;font-weight:750;background:var(--accentbg);color:var(--accent);flex:none}
@@ -147,26 +147,10 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 .activity-bar{width:100%;background:var(--accent2);display:flex;align-items:flex-end;border-radius:3px 3px 0 0;overflow:hidden}
 .activity-bar i{display:block;background:var(--green);width:100%}
 .speed-records{display:grid;gap:9px}
-.essay-intro,.essay-conclusion{display:grid;gap:10px;margin-bottom:15px}
-.essay-intro .row h2{font-size:18px;margin-top:5px}
-.essay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.essay-paragraph{display:flex;flex-direction:column;gap:9px;min-width:0;padding:17px}
-.essay-paragraph-heading{display:flex;align-items:center;gap:8px;margin:0 0 7px}
-.essay-paragraph-heading h2{font-size:17px;flex:1}
-.essay-number{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--accentbg);color:var(--accent);font-weight:800;flex:none}
-.essay-input{resize:vertical;min-width:0;width:100%;padding:10px 12px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;color:var(--text);line-height:1.5}
-.essay-input::placeholder{color:var(--muted)}
-.essay-evidence{background:var(--surface2);border-radius:9px;border-left:2px solid var(--accent);padding:10px;line-height:1.5;font-size:13px;overflow-wrap:anywhere}
-.essay-analysis{display:grid;gap:8px;margin:4px 0;min-width:0}
-.essay-analysis .select{white-space:normal;width:100%;max-width:100%;text-overflow:ellipsis}
-.essay-paragraph .select{max-width:100%;min-width:0}
-.essay-conclusion .impact-line{margin:8px 0}
-.essay-paragraph .feedback{font-size:13px;overflow-wrap:anywhere;padding:10px}
-@media(max-width:1100px){.essay-grid{grid-template-columns:1fr}.essay-paragraph{padding:18px}.essay-analysis .select{max-width:100%}}
-@media(max-width:700px){.adaptive-courses,.insight-grid{grid-template-columns:1fr}.adaptive-panel{padding:14px;margin:14px 0}.adaptive-course{padding:10px}.adaptive-intro h2{font-size:17px}.adaptive-intro p{font-size:12px}.rank-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.mode-hud{padding:9px 11px;margin-bottom:8px}.activity-chart{gap:3px}.activity-col small{font-size:9px}.topic-trophy{font-size:15px}.essay-grid{gap:10px}.essay-paragraph{padding:14px}}
-.essay-choice{height:auto;min-height:42px;padding:10px 11px;text-align:left;font-size:12px;line-height:1.5;align-items:flex-start;overflow-wrap:anywhere}
-.essay-choice>span{min-width:0;white-space:normal}
-.essay-analysis .choices{gap:7px}
+@media(max-width:700px){.adaptive-courses,.insight-grid{grid-template-columns:1fr}.adaptive-panel{padding:14px;margin:14px 0}.adaptive-course{padding:10px}.adaptive-intro h2{font-size:17px}.adaptive-intro p{font-size:12px}.rank-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.mode-hud{padding:9px 11px;margin-bottom:8px}.activity-chart{gap:3px}.activity-col small{font-size:9px}.topic-trophy{font-size:15px}}
+
+/* Optional first-character hints, one per active evidence gap. */
+.hint-button{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;font-size:11px;line-height:1.2;padding:5px 10px;min-height:28px;border-radius:7px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-weight:600;box-shadow:none}.hint-button:hover{color:var(--text);border-color:var(--accent)}.first-hint{font-size:12px;line-height:1.4;color:var(--muted);font-weight:500;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.first-hint strong{color:var(--text);font-size:14px}.assisted-note{font-size:12px;color:var(--muted);font-weight:600}.standalone-hint{margin-top:8px;display:flex;align-items:center;justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -212,13 +196,12 @@ const SCOPES=[
 ...['Liberal Italy','Rise of Fascism','Fascist dictatorship','War & collapse'].map((era,i)=>({id:'i-era-'+i,title:era,course:'italy',era})),
 ...['Liberal government & WWI','Rise & consolidation of Fascism','Regime, society & economy','Foreign policy & war','Collapse & democracy'].map((theme,i)=>({id:'i-theme-'+i,title:theme,course:'italy',theme}))
 ];
-const BROWSER_VERSION='v0.6';
+const BROWSER_VERSION='v0.6.1';
 const REVIEW_DAY=86400000,REVIEW_INTERVALS=[1,3,7,14,30];
 const HISTORIAN_RANKS=[{level:1,name:'Apprentice',glyph:'✧'},{level:5,name:'Researcher',glyph:'⌕'},{level:15,name:'Scholar',glyph:'▤'},{level:30,name:'Archivist',glyph:'◈'},{level:50,name:'Master Historian',glyph:'★'},{level:100,name:'Grand Historian',glyph:'♛'}];
 const DEVELOPMENTS=BANK.developments||[];
 const DEV_BY_TOPIC=new Map(TOPICS.map(t=>[t.id,DEVELOPMENTS.filter(d=>d.topic===t.id)]));
 const DEV_BY_ID=new Map(DEVELOPMENTS.map(d=>[d.id,d]));
-const DEV_BY_ROW=new Map(DEVELOPMENTS.map(d=>[d.rowId,d]));
 const topicOrder=(a,b)=>{const ea=['Weimar Republic','Nazi Germany','Federal Republic','Historical interpretations'],eb=['Henry VII','Henry VIII','Edward VI','Elizabeth I','Tudor government'],ec=['Liberal Italy','Rise of Fascism','Fascist dictatorship','War & collapse'];return a.course.localeCompare(b.course)||(a.course==='germany'?ea.indexOf(a.era)-ea.indexOf(b.era):a.course==='italy'?ec.indexOf(a.era)-ec.indexOf(b.era):eb.indexOf(a.era)-eb.indexOf(b.era))||Number(a.year)-Number(b.year)||a.sourceNumber-b.sourceNumber};
 function scopeTopics(id){const sc=SCOPES.find(x=>x.id===id);return TOPICS.filter(t=>id==='all-courses'||t.id===id||sc&&sc.course===t.course&&(!sc.era||sc.era===t.era)&&(!sc.theme||sc.theme===t.theme));}
 function courseInfo(id){return COURSES.find(c=>c.id===id)||COURSES[0];}
@@ -229,7 +212,6 @@ const MODES=[
  {id:'spaced',name:'Spaced practice',icon:'↻',desc:'New material and reviews that adapt to your recall'},
  {id:'boss',name:'Boss battle',icon:'♜',desc:'Conquer an entire essay plan and earn its trophy'},
  {id:'speedrun',name:'Speedrun',icon:'⚡',desc:'Get as many distinct answers right as you can before time runs out'},
- {id:'essay',name:'Essay builder',icon:'▤',desc:'Plan three arguments, evidence, analysis and a judgement'},
  {id:'evidence',name:'Full recall',icon:'✦',desc:'Evidence → analysis, one development at a time'},
  {id:'evidence-only',name:'Evidence only',icon:'✎',desc:'Fill in the important facts'},
  {id:'analysis',name:'Analysis',icon:'↗',desc:'Choose the strongest reasoning'},
@@ -343,11 +325,10 @@ const ACHIEVEMENTS=[
 {id:'italy100',name:'Italy Master',glyph:'◫',desc:'Master every Italy recall point.',goal:100,key:'italy'},
 {id:'boss1',name:'First boss defeated',glyph:'♜',desc:'Conquer one essay plan boss.',goal:1,key:'bosses'},
 {id:'boss10',name:'Essay Conqueror',glyph:'🏆',desc:'Conquer ten different essay plans.',goal:10,key:'bosses'},
-{id:'retention50',name:'Timeproof Memory',glyph:'↻',desc:'Recall 50 answers after a gap of at least seven days.',goal:50,key:'retention'},
-{id:'essay5',name:'Essay Architect',glyph:'▤',desc:'Complete five different essay plans in Essay Builder.',goal:5,key:'essays'}
+{id:'retention50',name:'Timeproof Memory',glyph:'↻',desc:'Recall 50 answers after a gap of at least seven days.',goal:50,key:'retention'}
 ];
 const DAILY_QUESTS=[{id:'recall',name:'Recall sprint',desc:'Recall 8 new or due evidence gaps today',key:'facts',goal:8,coins:10},{id:'analyse',name:'Think deeper',desc:'Recall 5 new or due analysis points today',key:'analysis',goal:5,coins:12},{id:'xp',name:'Daily momentum',desc:'Earn 100 XP today',key:'xp',goal:100,coins:15}];
-const DEFAULT=()=>({version:1,xp:0,coins:0,days:[],bestCombo:0,history:{},activity:{},bossRecords:{},speedRecords:{},essayDrafts:{},essayRecords:{},name:'Historian',owned:['midnight','classic-icon','classic-frame','classic-title','classic-effect','plain-background','plain-banner','no-companion'],theme:'midnight',frame:'classic-frame',title:'classic-title',icon:'classic-icon',effect:'classic-effect',background:'plain-background',banner:'plain-banner',companion:'no-companion',totalAnswered:0,achievements:[],daily:{},records:{bestSessionXP:0,fastestMs:0},preferences:{topic:'all',mode:'spaced',order:'chronological',duration:60}});
+const DEFAULT=()=>({version:1,xp:0,coins:0,days:[],bestCombo:0,history:{},activity:{},bossRecords:{},speedRecords:{},name:'Historian',owned:['midnight','classic-icon','classic-frame','classic-title','classic-effect','plain-background','plain-banner','no-companion'],theme:'midnight',frame:'classic-frame',title:'classic-title',icon:'classic-icon',effect:'classic-effect',background:'plain-background',banner:'plain-banner',companion:'no-companion',totalAnswered:0,achievements:[],daily:{},records:{bestSessionXP:0,fastestMs:0},preferences:{topic:'all',mode:'spaced',order:'chronological',duration:60}});
 let storageOK=true;
 function validateStore(raw){
  const d=DEFAULT();
@@ -389,8 +370,14 @@ function validateStore(raw){
   const [scope,duration]=key.split('|');
   if((SCOPES.some(x=>x.id===scope)||TOPIC_BY_ID.has(scope))&&[60,180,300].includes(+duration)&&r&&typeof r==='object')d.speedRecords[key]={correct:Math.max(0,Math.floor(Number(r.correct)||0)),attempted:Math.max(0,Math.floor(Number(r.attempted)||0)),at:Math.max(0,Number(r.at)||0)};
  }
- if(raw.essayRecords&&typeof raw.essayRecords==='object')for(const [id,r] of Object.entries(raw.essayRecords))if(TOPIC_BY_ID.has(id)&&r&&typeof r==='object')d.essayRecords[id]={best:Math.max(0,Math.min(3,Number(r.best)||0)),attempts:Math.max(0,Math.floor(Number(r.attempts)||0)),at:Math.max(0,Number(r.at)||0)};
- if(raw.essayDrafts&&typeof raw.essayDrafts==='object')for(const [id,draft] of Object.entries(raw.essayDrafts))if(TOPIC_BY_ID.has(id))d.essayDrafts[id]=validateEssayDraft(id,draft);
+ // Keep any previous written plans in exported progress backups, with no active
+ // mode or scoring for them. All existing XP and recall history have already migrated.
+ const archivedDrafts=raw.legacyEssay?.drafts||raw.essayDrafts;
+ const archivedRecords=raw.legacyEssay?.records||raw.essayRecords;
+ const keepArchive=source=>Object.fromEntries(Object.entries(source&&typeof source==='object'?source:{}).filter(([id,value])=>TOPIC_BY_ID.has(id)&&value&&typeof value==='object'));
+ const drafts=keepArchive(archivedDrafts),records=keepArchive(archivedRecords);
+ const earnedAchievement=raw.legacyEssay?.earnedAchievement===true||(Array.isArray(raw.achievements)&&raw.achievements.includes('essay5'));
+ if(Object.keys(drafts).length||Object.keys(records).length||earnedAchievement)d.legacyEssay={drafts,records,earnedAchievement};
  if(raw.preferences&&typeof raw.preferences==='object'){
   const p=raw.preferences;
   if([...SCOPES.map(t=>t.id),...TOPICS.map(t=>t.id)].includes(p.topic))d.preferences.topic=p.topic;
@@ -424,7 +411,7 @@ function filteredTopic(id){return scopeTopics(id).flatMap(t=>qtopic(t.id));}
 function pool(settings=setup){
  const qs=filteredTopic(settings.topic);
  if(['mixed','spaced'].includes(settings.mode))return qs;
- if(settings.mode==='boss'||settings.mode==='essay')return qs.filter(q=>['evidence','analysis','judgement'].includes(q.kind));
+ if(settings.mode==='boss')return qs.filter(q=>['evidence','analysis','judgement'].includes(q.kind));
  if(settings.mode==='speedrun')return qs.filter(q=>['evidence','analysis','judgement'].includes(q.kind));
  if(settings.mode==='evidence')return qs.filter(q=>['evidence','analysis'].includes(q.kind));
  if(settings.mode==='evidence-only')return qs.filter(q=>q.kind==='evidence');
@@ -474,7 +461,6 @@ function achievementValue(a){
  case 'italy':return filteredTopic('all-italy').every(q=>markFor(q).strength===2)?100:Math.min(99,mastery(filteredTopic('all-italy')));
  case 'bosses':return Object.values(store.bossRecords).filter(r=>r.won).length;
  case 'retention':return Object.values(store.history).reduce((n,r)=>n+(r.delayedCorrect||0),0);
- case 'essays':return Object.keys(store.essayRecords).length;
  default:return 0;
  }
 }
@@ -492,11 +478,11 @@ function avatar(){const icon=SHOP.find(x=>x.id===store.icon);const glyph=icon?.g
 function toast(msg){let e=document.getElementById('toast');e.textContent=msg;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),3200);}
 function renderShell(){
  const root=document.documentElement;root.dataset.theme=store.theme;root.dataset.effect=store.effect;root.dataset.background=store.background;root.dataset.page=page;
- const crumb={home:'Command centre',courses:'Campaign',setup:'Prepare session',quiz:'In session',summary:'Session results',progress:'Mastery map',shop:'The Vault',profile:'Your profile',study:'Original study notes',achievements:'Achievements',essay:'Essay builder'};
+ const crumb={home:'Command centre',courses:'Campaign',setup:'Prepare session',quiz:'In session',summary:'Session results',progress:'Mastery map',shop:'The Vault',profile:'Your profile',study:'Original study notes',achievements:'Achievements'};
  document.getElementById('breadcrumb').textContent=(crumb[page]||'Chronicle')+' · '+BROWSER_VERSION;
  document.getElementById('top-stats').innerHTML='<span class="pill fire" title="Daily streak">🔥 <b>'+streak()+'</b></span><span class="pill xp" title="Total experience">✦ <b>'+fmt(store.xp)+'</b> XP</span><button class="pill coin wallet-btn" data-action="nav" data-page="shop" title="Visit shop">◉ <b>'+fmt(store.coins)+'</b></button>';
  const nav=[['home','⌂','Home'],['courses','▦','Campaign'],['progress','◈','Mastery'],['achievements','★','Achievements'],['shop','◇','The Vault'],['profile','◉','Profile']];
- document.getElementById('nav').innerHTML=nav.map(([id,ic,label])=>'<button type="button" class="nav-btn '+(page===id||(['setup','quiz','summary','study','essay'].includes(page)&&id==='courses')?'active':'')+'" data-action="nav" data-page="'+id+'" '+(page===id?'aria-current="page"':'')+'><span class="nav-icon" aria-hidden="true">'+ic+'</span><span>'+label+'</span></button>').join('');
+ document.getElementById('nav').innerHTML=nav.map(([id,ic,label])=>'<button type="button" class="nav-btn '+(page===id||(['setup','quiz','summary','study'].includes(page)&&id==='courses')?'active':'')+'" data-action="nav" data-page="'+id+'" '+(page===id?'aria-current="page"':'')+'><span class="nav-icon" aria-hidden="true">'+ic+'</span><span>'+label+'</span></button>').join('');
  document.getElementById('side-profile').innerHTML='<button class="side-player" data-action="nav" data-page="profile">'+avatar()+'<span><strong>'+esc(store.name)+'</strong><small>Level '+level()+' · '+esc(title())+'</small></span></button><span class="app-version">Chronicle '+BROWSER_VERSION+'</span>';
  updateStorageNote();
 }
@@ -518,7 +504,7 @@ function renderHome(){
  const companion=SHOP.find(i=>i.id===store.companion),hasPet=store.companion!=='no-companion';
  const hero='<section class="hero v4-hero '+esc(store.banner)+'"><div class="hero-text"><div class="hero-kicker"><span class="live-dot"></span> YOUR NEXT SESSION</div><h1>Ready, '+esc(store.name)+'?</h1><p>'+esc(topicName(store.preferences.topic))+' · '+esc(MODES.find(m=>m.id===store.preferences.mode)?.name||'Full recall')+'</p><div class="hero-actions">'+btn('▶  Continue revision','resume','primary large')+btn('Choose a campaign','nav','ghost','data-page="courses"')+'</div></div><div class="hero-player"><div class="player-orbit">'+avatar()+'<span class="level-orb">'+level()+'</span></div><strong>LEVEL '+level()+' · '+esc(normalRank().name)+'</strong><div class="hero-xp">'+progressBar(xp/250*100,'XP to next level')+'<small>'+fmt(250-xp)+' XP to next level</small></div>'+(hasPet?'<div class="hero-companion" title="'+esc(companion?.name)+'">'+esc(companion?.glyph)+'</div>':'')+'</div></section>';
  const stats='<div class="stats-grid v4-stats"><section class="card stat"><span class="stat-icon">🔥 Streak</span><strong>'+streak()+' <small>days</small></strong></section><section class="card stat"><span class="stat-icon">⚡ Best combo</span><strong>'+store.bestCombo+'×</strong></section><section class="card stat"><span class="stat-icon">◈ Mastery</span><strong>'+mastery(qs)+'%</strong><small>'+c.name+'</small></section><section class="card stat"><span class="stat-icon">★ Achievements</span><strong>'+store.achievements.length+'<small> / '+ACHIEVEMENTS.length+'</small></strong></section></div>';
- return hero+stats+reviewDashboard()+'<div class="section-head"><div><h2>Your campaigns</h2><p class="muted">'+TOPICS.length+' original essay plans</p></div>'+btn('All topics →','nav','small ghost','data-page="courses"')+'</div>'+courseCards()+'<div class="dashboard-lower"><section class="card daily-card"><div class="row between"><h2>Daily quests</h2>'+badge('Optional','active')+'</div>'+dailyQuestCards()+'</section><section class="card quick-card"><h2>Quick play</h2>'+btn('⚡ Speedrun','quick-speed','primary block mt','data-topic="'+c.scope+'"')+btn('♜ Boss battle','quick-boss','block mt','data-topic="'+c.scope+'"')+btn('▤ Essay builder','quick-essay','block mt','data-topic="'+c.scope+'"')+btn('◎ Train weaknesses','quick-weak','block mt')+btn('▤ Study notes','study','block mt')+'<div class="mini-record"><small>Best session</small><strong>'+fmt(store.records.bestSessionXP)+' XP</strong></div></section></div>';
+ return hero+stats+reviewDashboard()+'<div class="section-head"><div><h2>Your campaigns</h2><p class="muted">'+TOPICS.length+' original essay plans</p></div>'+btn('All topics →','nav','small ghost','data-page="courses"')+'</div>'+courseCards()+'<div class="dashboard-lower"><section class="card daily-card"><div class="row between"><h2>Daily quests</h2>'+badge('Optional','active')+'</div>'+dailyQuestCards()+'</section><section class="card quick-card"><h2>Quick play</h2>'+btn('⚡ Speedrun','quick-speed','primary block mt','data-topic="'+c.scope+'"')+btn('♜ Boss battle','quick-boss','block mt','data-topic="'+c.scope+'"')+btn('◎ Train weaknesses','quick-weak','block mt')+btn('▤ Study notes','study','block mt')+'<div class="mini-record"><small>Best session</small><strong>'+fmt(store.records.bestSessionXP)+' XP</strong></div></section></div>';
 }
 let courseScope='all',progressScope='all',studyScope='all';
 function scopeSelect(id,selected){
@@ -534,12 +520,13 @@ function renderCourses(){
 }
 function optionsTopics(){
  const option=t=>'<option value="'+t.id+'" '+(setup.topic===t.id?'selected':'')+'>'+esc(t.title)+'</option>';
- if(['boss','essay'].includes(setup.mode))return COURSES.map(c=>'<optgroup label="'+c.name+'">'+TOPICS.filter(t=>t.course===c.id).sort(topicOrder).map(t=>option({...t,title:t.title+' ('+t.period+')'})).join('')+'</optgroup>').join('');
+ if(setup.mode==='boss')return COURSES.map(c=>'<optgroup label="'+c.name+'">'+TOPICS.filter(t=>t.course===c.id).sort(topicOrder).map(t=>option({...t,title:t.title+' ('+t.period+')'})).join('')+'</optgroup>').join('');
  return option(SCOPES[0])+COURSES.map(c=>'<optgroup label="'+c.name+' · scopes">'+SCOPES.filter(x=>x.course===c.id).map(x=>option({...x,title:x.title+' — '+scopeTopics(x.id).length+' cards'})).join('')+'</optgroup><optgroup label="'+c.name+' · individual cards">'+TOPICS.filter(t=>t.course===c.id).sort(topicOrder).map(t=>option({...t,title:t.title+' ('+t.period+')'})).join('')+'</optgroup>').join('');
 }
 function selectMode(mode){
+ if(!MODES.some(m=>m.id===mode))mode='spaced';
  setup.mode=mode;
- if(['boss','essay'].includes(mode)&&!TOPIC_BY_ID.has(setup.topic)){
+ if(mode==='boss'&&!TOPIC_BY_ID.has(setup.topic)){
   setup.topic=(scopeTopics(setup.topic).sort(topicOrder)[0]||TOPICS[0]).id;
  }
  if(![60,180,300].includes(setup.duration))setup.duration=60;
@@ -547,12 +534,12 @@ function selectMode(mode){
 function renderSetup(){
  selectMode(setup.mode);
  const qs=pool(),m=MODES.find(x=>x.id===setup.mode)||MODES[0],scope=filteredTopic(setup.topic),mode=setup.mode;
- const single=['boss','essay'].includes(mode),count=mode==='spaced'?'continuous review':mode==='essay'?'build your plan':mode==='speedrun'?formatClock(setup.duration*1000):poolLabel(qs);
- const orderControl=['spaced','speedrun','boss','essay'].includes(mode)?'':'<div><div class="field-label">Order</div><div class="segmented" role="group" aria-label="Question order">'+[['chronological','Chronological'],['random','Randomised'],['source','Original PDF']].map(([id,label])=>'<button type="button" class="'+(setup.order===id?'selected':'')+'" aria-pressed="'+(setup.order===id)+'" data-action="order-mode" data-order="'+id+'">'+label+'</button>').join('')+'</div></div>';
+ const single=mode==='boss',count=mode==='spaced'?'continuous review':mode==='speedrun'?formatClock(setup.duration*1000):poolLabel(qs);
+ const orderControl=['spaced','speedrun','boss'].includes(mode)?'':'<div><div class="field-label">Order</div><div class="segmented" role="group" aria-label="Question order">'+[['chronological','Chronological'],['random','Randomised'],['source','Original PDF']].map(([id,label])=>'<button type="button" class="'+(setup.order===id?'selected':'')+'" aria-pressed="'+(setup.order===id)+'" data-action="order-mode" data-order="'+id+'">'+label+'</button>').join('')+'</div></div>';
  const timed=mode==='speedrun'?'<div><div class="field-label">Duration</div><div class="segmented" role="group" aria-label="Speedrun duration">'+[60,180,300].map(d=>'<button class="'+(setup.duration===d?'selected':'')+'" data-action="speed-duration" data-duration="'+d+'">'+d/60+' min</button>').join('')+'</div></div>':'';
- const details=mode==='spaced'?'<div class="review-counts">'+reviewStatus(scope)+'</div><p class="muted">Correct answers return after 1, 3, 7, 14 and 30 days. Mistakes return sooner.</p>':mode==='boss'?'<div class="info-line"><span>♜</span><div><strong>Earn the trophy</strong>Complete the whole plan with at least 85% correct and the correct overall judgement.</div></div>':mode==='speedrun'?'<div class="info-line"><span>⚡</span><div><strong>Personal best</strong>'+fmt(store.speedRecords[speedRecordKey(setup)]?.correct||0)+' correct in '+setup.duration/60+' min. Each recall point appears once per run.</div></div>':mode==='essay'?'<div class="info-line"><span>▤</span><div><strong>Three paragraphs</strong>Choose factors, evidence and analysis. Write your own argument and judgement.</div></div>':'';
+ const details=mode==='spaced'?'<div class="review-counts">'+reviewStatus(scope)+'</div><p class="muted">Correct answers return after 1, 3, 7, 14 and 30 days. Mistakes return sooner.</p>':mode==='boss'?'<div class="info-line"><span>♜</span><div><strong>Earn the trophy</strong>Complete the whole plan with at least 85% correct and the correct overall judgement.</div></div>':mode==='speedrun'?'<div class="info-line"><span>⚡</span><div><strong>Personal best</strong>'+fmt(store.speedRecords[speedRecordKey(setup)]?.correct||0)+' correct in '+setup.duration/60+' min. Each recall point appears once per run.</div></div>':'';
  return heading('Your next session','Choose what to revise. Everything is unlocked.',btn('← Campaign','nav','ghost small','data-page="courses"'))+
- '<div class="setup"><section class="card setup-card"><div><label class="field-label" for="topic-select">'+(single?'Choose an essay plan':'Course, era, theme or topic')+'</label><select class="select" id="topic-select">'+optionsTopics()+'</select></div><div><div class="field-label" id="mode-label">Play style</div><div class="mode-grid v4-modes" role="group" aria-labelledby="mode-label">'+MODES.map(x=>'<button type="button" class="mode-btn '+(x.id===mode?'selected':'')+'" aria-pressed="'+(x.id===mode)+'" data-action="mode" data-mode="'+x.id+'"><span class="mode-icon">'+x.icon+'</span><div><strong>'+esc(x.name)+'</strong><small>'+esc(x.desc)+'</small></div></button>').join('')+'</div></div>'+orderControl+timed+btn('▶ '+(mode==='essay'?'Open essay builder':'Start session · '+count),'start','primary block',qs.length?'':'disabled')+'</section><div class="setup-side"><section class="card session-preview"><div class="session-icon">'+m.icon+'</div><h2>'+esc(m.name)+'</h2><p class="muted">'+esc(topicName(setup.topic))+'</p><div class="mt">'+masteryLine(scope,'Topic mastery')+'</div>'+details+'<div class="info-line"><span>∞</span><div><strong>'+(mode==='speedrun'?'Timed challenge':'Play at your pace')+'</strong>Progress saves automatically.</div></div><div class="info-line"><span>◉</span><div><strong>Earn cosmetics</strong>Coins reward new and due recall; style unlocks only.</div></div></section><section class="card"><h3>Want to read the original notes?</h3>'+btn('Study first →','study','block mt')+'</section></div></div>';
+ '<div class="setup"><section class="card setup-card"><div><label class="field-label" for="topic-select">'+(single?'Choose an essay plan':'Course, era, theme or topic')+'</label><select class="select" id="topic-select">'+optionsTopics()+'</select></div><div><div class="field-label" id="mode-label">Play style</div><div class="mode-grid v4-modes" role="group" aria-labelledby="mode-label">'+MODES.map(x=>'<button type="button" class="mode-btn '+(x.id===mode?'selected':'')+'" aria-pressed="'+(x.id===mode)+'" data-action="mode" data-mode="'+x.id+'"><span class="mode-icon">'+x.icon+'</span><div><strong>'+esc(x.name)+'</strong><small>'+esc(x.desc)+'</small></div></button>').join('')+'</div></div>'+orderControl+timed+btn('▶ '+('Start session · '+count),'start','primary block',qs.length?'':'disabled')+'</section><div class="setup-side"><section class="card session-preview"><div class="session-icon">'+m.icon+'</div><h2>'+esc(m.name)+'</h2><p class="muted">'+esc(topicName(setup.topic))+'</p><div class="mt">'+masteryLine(scope,'Topic mastery')+'</div>'+details+'<div class="info-line"><span>∞</span><div><strong>'+(mode==='speedrun'?'Timed challenge':'Play at your pace')+'</strong>Progress saves automatically.</div></div><div class="info-line"><span>◉</span><div><strong>Earn cosmetics</strong>Coins reward new and due recall; style unlocks only.</div></div></section><section class="card"><h3>Want to read the original notes?</h3>'+btn('Study first →','study','block mt')+'</section></div></div>';
 }
 // Offline, deterministic marking. No AI or network requests.
 function normal(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/[’']/g,'').replace(/[^a-z0-9%]+/g,' ').trim().replace(/\s+/g,' ').replace(/^(the|a|an) /,'');}
@@ -634,7 +621,7 @@ function grade(q,input){
 function currentQ(){return session?.units?.[session.index]||null;}
 function startSession(settings=setup,override=null){
  settings={duration:60,...settings};
- if(settings.mode==='essay'){startEssay(settings.topic);return;}
+ if(!MODES.some(m=>m.id===settings.mode))settings.mode='spaced';
  if(settings.mode==='boss'&&!TOPIC_BY_ID.has(settings.topic)){goSetup(settings);return;}
  if(settings.mode==='boss')settings.order='source';
  if(settings.mode==='speedrun')settings.order='random';
@@ -656,10 +643,34 @@ function startSession(settings=setup,override=null){
  if(window.innerWidth>850)document.getElementById('answer-input')?.focus();
 }
 function loadQuestion(){
- const q=currentQ();session.feedback=null;session.selection=null;session.choices=q.choices?shuffle(q.choices):[];session.gapAnswers={};session.rowFeedback={};session.rowStarted={};session.lastCheckedRow=null;session.analysisIndex=0;session.analysisDone=[];session.phase=q.kind==='development'?(q.row.active.length?'evidence':q.analysisIds.length?'analysis':'context'):'question';
+ const q=currentQ();session.feedback=null;session.selection=null;session.choices=q.choices?shuffle(q.choices):[];session.gapAnswers={};session.hints={};session.singleAnswer='';session.rowFeedback={};session.rowStarted={};session.lastCheckedRow=null;session.analysisIndex=0;session.analysisDone=[];session.phase=q.kind==='development'?(q.row.active.length?'evidence':q.analysisIds.length?'analysis':'context'):'question';
  if(q.kind==='development'&&session.phase==='analysis')session.choices=shuffle(BY_ID.get(q.analysisIds[0]).choices);
  if(q.items){session.orderItems=shuffle(q.items);if(session.orderItems.every((v,i)=>v===q.items[i]))[session.orderItems[0],session.orderItems[1]]=[session.orderItems[1],session.orderItems[0]];}else session.orderItems=[];
  session.questionStarted=Date.now();
+}
+// A hint reveals only the first alphanumeric character of one active gap.
+// Hinted correct answers count as assisted (close), and remain due for review.
+function firstHint(q){return String(q.answer).match(/[\p{L}\p{N}]/u)?.[0]||'';}
+function hintMarkup(q){
+ const hint=session.hints[q.id];
+ return hint?'<span class="first-hint" role="status">Starts with <strong>'+esc(hint)+'</strong></span>':btn('Hint','first-hint','hint-button','data-question="'+esc(q.id)+'" aria-label="Show first letter or digit for this gap" title="Correct answers with hints count as close recall"');
+}
+function showFirstHint(id){
+ if(!session||page!=='quiz'||speedExpired()||session.feedback||session.hints[id])return;
+ const u=currentQ(),q=BY_ID.get(id);
+ if(q?.kind!=='evidence'||!firstHint(q))return;
+ if(u.kind==='development'){
+  if(session.phase!=='evidence'||!u.row.active.includes(id)||session.rowFeedback[u.row.id])return;
+ }else{
+  if(u.id!==id)return;
+  session.singleAnswer=document.getElementById('answer-input')?.value||'';
+ }
+ session.hints[id]=firstHint(q);render();
+ document.getElementById(u.kind==='development'?'gap-'+id:'answer-input')?.focus({preventScroll:true});
+}
+function recallGrade(q,input){
+ const result=grade(q,input);
+ return q.kind==='evidence'&&session?.hints[q.id]&&result.outcome==='correct'?{...result,outcome:'close',assisted:true,note:'Correct with a hint. Try it without help next time.'}:result;
 }
 function applyResult(q,result,submitted){
  if(!session||session.feedback||speedExpired())return;
@@ -676,7 +687,7 @@ function applyResult(q,result,submitted){
  }else if(outcome==='close'){earned=5;session.combo=0;}else session.combo=0;
  store.xp+=earned;store.coins+=coins;
  session[outcome]++;session.xp+=earned;session.coins+=coins;
- session.results.push({id:q.id,outcome,submitted,earned});session.feedback={...result,earned,bonus,coins,submitted};
+ session.results.push({id:q.id,outcome,submitted,earned,...(result.assisted?{assisted:true}:{})});session.feedback={...result,earned,bonus,coins,submitted};
  dailyCredit(q.kind,outcome==='correct'?credit.coins:0,earned);
  if(outcome==='correct'&&elapsed>0){const ms=Math.round(elapsed*1000);if(!store.records.fastestMs||ms<store.records.fastestMs)store.records.fastestMs=ms;}
  syncAchievements();persist();render();
@@ -687,7 +698,7 @@ function checkAnswer(){
  const q=currentQ()?.kind==='development'?currentLinkedAnalysis():currentQ();if(!q)return;
  let input=q.kind==='evidence'?document.getElementById('answer-input')?.value.trim()||'':q.kind==='chronology'?session.orderItems:session.selection;
  if(!input){toast('Enter or select an answer first.');return;}
- const result=grade(q,input);
+ const result=recallGrade(q,input);
  applyResult(q,result,q.kind==='chronology'?input.join(' → '):input);
 }
 function skipQuestion(){const q=currentQ()?.kind==='development'?currentLinkedAnalysis():currentQ();if(session&&!session.feedback&&q)applyResult(q,{outcome:'skipped',note:'Answer revealed. We’ll keep this available in weakness practice.'},'');}
@@ -704,11 +715,12 @@ function gapMarkup(part,r,fb){
  const q=BY_ID.get(part.gap);
  if(!r.active.includes(q.id))return '<strong class="given-answer">'+esc(q.answer)+'</strong>';
  const gr=fb?.grades[q.id],value=session.gapAnswers[q.id]||'';
- return '<span class="inline-gap '+fmtWidth(q)+' '+(gr?.outcome||'')+'"><input type="text" aria-label="'+esc('Gap '+(r.active.indexOf(q.id)+1)+' — '+q.format)+'" data-row="'+r.id+'" data-gap="'+q.id+'" autocomplete="off" spellcheck="false" placeholder="'+esc(formatForGap(q))+'" value="'+esc(value)+'" '+(fb?'disabled':'')+'><small class="gap-format">'+esc(formatForGap(q))+'</small>'+(gr&&gr.outcome!=='correct'?'<small class="gap-correction">↳ '+esc(q.answer)+'</small>':'')+'</span>';
+ return '<span class="inline-gap '+fmtWidth(q)+' '+(gr?.outcome||'')+'"><input id="gap-'+esc(q.id)+'" type="text" aria-label="'+esc('Gap '+(r.active.indexOf(q.id)+1)+' — '+q.format)+'" data-row="'+r.id+'" data-gap="'+q.id+'" autocomplete="off" spellcheck="false" placeholder="'+esc(formatForGap(q))+'" value="'+esc(value)+'" '+(fb?'disabled':'')+'><small class="gap-format">'+esc(formatForGap(q))+'</small>'+(!fb?hintMarkup(q):gr?.assisted?'<small class="assisted-note">Correct with hint</small>':'')+(gr&&gr.outcome!=='correct'&&!gr.assisted?'<small class="gap-correction">↳ '+esc(q.answer)+'</small>':'')+'</span>';
 }
 function feedbackForRow(r,fb,paired=true){
- const label={correct:'✓ Evidence correct!',close:'≈ Partly correct',wrong:'Not quite',skipped:'Evidence revealed'}[fb.outcome];
- return '<div class="feedback '+fb.outcome+' row-feedback" role="status" aria-live="polite"><div class="feedback-top"><strong>'+label+'</strong>'+(fb.earned?'<span class="label-chip">+'+fb.earned+' XP · '+fb.coins+' ◉'+(fb.bonus?' ⚡':'')+'</span>':'')+'</div><p class="row-answer">'+r.parts.map(p=>p.text!==undefined?esc(p.text):'<strong>'+esc(BY_ID.get(p.gap).answer)+'</strong>').join('')+'</p>'+(session.settings.mode==='spaced'?'<p class="muted">'+(fb.outcome==='correct'?'Correct gaps are scheduled for future review.':'Missed gaps return soon; correct ones are scheduled separately.')+'</p>':'')+(!paired?'<div class="impact-line"><span>↗</span><div><strong>Why it matters</strong><p>'+esc(r.impact)+'</p></div></div>':'')+'</div>';
+ const assisted=Object.values(fb.grades).filter(g=>g.assisted).length;
+ const label=assisted&&Object.values(fb.grades).every(g=>g.outcome==='correct'||g.assisted)?'✓ Correct with hint':{correct:'✓ Evidence correct!',close:'≈ Partly correct',wrong:'Not quite',skipped:'Evidence revealed'}[fb.outcome];
+ return '<div class="feedback '+fb.outcome+' row-feedback" role="status" aria-live="polite"><div class="feedback-top"><strong>'+label+'</strong>'+(fb.earned?'<span class="label-chip">+'+fb.earned+' XP · '+fb.coins+' ◉'+(fb.bonus?' ⚡':'')+'</span>':'')+'</div><p class="row-answer">'+r.parts.map(p=>p.text!==undefined?esc(p.text):'<strong>'+esc(BY_ID.get(p.gap).answer)+'</strong>').join('')+'</p>'+(assisted?'<p class="assisted-note">Hint-assisted gaps stay due for review and earn no coins.</p>':'')+(session.settings.mode==='spaced'?'<p class="muted">'+(fb.outcome==='correct'?'Correct gaps are scheduled for future review.':'Missed gaps return soon; correct ones are scheduled separately.')+'</p>':'')+(!paired?'<div class="impact-line"><span>↗</span><div><strong>Why it matters</strong><p>'+esc(r.impact)+'</p></div></div>':'')+'</div>';
 }
 function analysisOptions(q){
  const f=session.feedback;
@@ -739,13 +751,13 @@ function checkEvidenceRow(id,reveal=false,quiet=false){
  if(!reveal&&row.active.some(g=>!(session.gapAnswers[g]||'').trim())){if(!quiet)toast('Fill every gap in this evidence point, or select Reveal.');return false;}
  let grades={},correct=0,close=0,wrong=0,skipped=0,coins=0,allRepeat=true;
  for(const gid of row.active){
-   const q=BY_ID.get(gid),value=session.gapAnswers[gid]||'',gr=reveal?{outcome:'skipped',note:'Answer revealed.'}:grade(q,value);
+   const q=BY_ID.get(gid),value=session.gapAnswers[gid]||'',gr=reveal?{outcome:'skipped',note:'Answer revealed.'}:recallGrade(q,value);
    grades[gid]=gr;
    if(gr.outcome==='correct')correct++;else if(gr.outcome==='close')close++;else if(gr.outcome==='wrong')wrong++;else skipped++;
    const old=markFor(q);
    if(!old.attempts||old.lastOutcome!=='correct'||dayKey(new Date(old.lastAt))!==dayKey())allRepeat=false;
    coins+=recordRecall(q,gr.outcome).coins;
-   session[gr.outcome]++;session.results.push({id:gid,outcome:gr.outcome,submitted:value,earned:0});
+   session[gr.outcome]++;session.results.push({id:gid,outcome:gr.outcome,submitted:value,earned:0,...(gr.assisted?{assisted:true}:{})});
 
  }
  const allCorrect=correct===row.active.length,partly=(correct+close)>0;
@@ -778,7 +790,7 @@ function renderQuiz(){
  const safeHeading=value=>q.kind==='evidence'&&!f&&q.answer.length>=3?value.split(q.answer).join('…'):value;
  let controls;
  if(q.kind==='evidence'){
-  controls='<label for="answer-input" class="format-note">Answer format: <strong>'+esc(q.format)+'</strong></label><input id="answer-input" class="answer-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer…" '+(f?'disabled value="'+esc(f.submitted)+'"':'')+'>';
+  controls='<label for="answer-input" class="format-note">Answer format: <strong>'+esc(q.format)+'</strong></label><input id="answer-input" class="answer-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer…" value="'+esc(f?f.submitted:session.singleAnswer)+'" '+(f?'disabled':'')+'>'+(!f?'<div class="standalone-hint">'+hintMarkup(q)+'</div>':'');
  }else if(q.kind==='chronology'){
   controls='<p class="format-note">Use the arrows to reorder, earliest first.</p><div class="order-list">'+session.orderItems.map((v,i)=>'<div class="order-row"><div class="order-num">'+(i+1)+'</div><div class="order-text">'+esc(v)+'</div><div class="order-controls">'+btn('↑','move-up','icon','data-index="'+i+'" aria-label="Move '+esc(v)+' earlier" '+(f||i===0?'disabled':''))+btn('↓','move-down','icon','data-index="'+i+'" aria-label="Move '+esc(v)+' later" '+(f||i===session.orderItems.length-1?'disabled':''))+'</div></div>').join('')+'</div>';
  }else{
@@ -786,7 +798,7 @@ function renderQuiz(){
  }
  let feedback='';
  if(f){
-  const label={correct:'✓ Correct!',close:'≈ Close!',wrong:'Not quite',skipped:'Answer revealed'}[f.outcome];
+  const label=f.assisted?'✓ Correct with hint':{correct:'✓ Correct!',close:'≈ Close!',wrong:'Not quite',skipped:'Answer revealed'}[f.outcome];
   feedback='<div id="feedback" class="feedback '+f.outcome+'" tabindex="-1" role="status" aria-live="polite"><div class="feedback-top"><strong>'+label+'</strong>'+(f.earned?'<span class="label-chip">+'+f.earned+' XP'+(f.bonus?' · +'+f.bonus+' speed':'')+'</span>':'')+'</div><p class="correct-answer">Answer: '+esc(q.answer)+'</p><p>'+esc(f.note)+'</p><p>'+esc(q.explanation)+'</p>'+(session.settings.mode==='spaced'?'<p class="muted">'+esc(reviewFeedback(q))+'</p>':'')+'</div>';
  }
  const actions=f?btn(session.settings.mode!=='spaced'&&session.index+1===session.queue.length?'View results →':'Next question →','next','primary'):btn('Reveal answer','skip','ghost')+'<button type="submit" class="btn primary" id="check-answer" '+(!session.selection&&['analysis','judgement'].includes(q.kind)?'disabled':'')+'>Check answer</button>';
@@ -825,7 +837,7 @@ function reviewList(results,limit=10){
 function renderSummary(){
  const s=lastSummary;if(!s)return heading('Session results','No completed session yet.')+btn('Start practice','resume','primary');
  const missed=s.results.filter(r=>r.outcome!=='correct');let total=s.results.length;
- return '<div class="summary">'+specialSummary(s)+'<section class="card summary-head"><div class="summary-medal" aria-hidden="true">✦</div><h1>Session complete</h1><p class="muted">'+esc(topicName(s.settings.topic))+' · '+total+' recall point'+(total===1?'':'s')+' attempted</p><div class="score-big">+'+fmt(s.xp)+' XP</div><div class="muted">+'+s.coins+' coins · Best combo '+s.bestCombo+'×</div><div class="summary-stats"><div class="summary-stat correct"><strong>'+s.correct+'</strong><small>Correct</small></div><div class="summary-stat close"><strong>'+s.close+'</strong><small>Close</small></div><div class="summary-stat wrong"><strong>'+s.wrong+'</strong><small>Incorrect</small></div></div><p class="muted mt">'+(s.skipped?s.skipped+' revealed · ':'')+'All completed answers have been saved.</p><div class="summary-actions">'+btn('Keep practising →','keep-practising','primary')+(missed.length?btn('Retry missed questions','retry-missed'):'')+btn('Return home','nav','ghost','data-page="home"')+'</div></section><section class="card"><h2>Review your misses</h2>'+reviewList(missed,14)+'</section><section class="card"><h3>Course mastery</h3><div class="mt">'+masteryLine(filteredTopic(s.settings.topic),'Selected scope')+'</div>'+btn('See topic mastery','nav','block mt','data-page="progress"')+'</section></div>';
+ return '<div class="summary">'+specialSummary(s)+'<section class="card summary-head"><div class="summary-medal" aria-hidden="true">✦</div><h1>Session complete</h1><p class="muted">'+esc(topicName(s.settings.topic))+' · '+total+' recall point'+(total===1?'':'s')+' attempted</p><div class="score-big">+'+fmt(s.xp)+' XP</div><div class="muted">+'+s.coins+' coins · Best combo '+s.bestCombo+'×</div><div class="summary-stats"><div class="summary-stat correct"><strong>'+s.correct+'</strong><small>Correct</small></div><div class="summary-stat close"><strong>'+s.close+'</strong><small>Close / assisted</small></div><div class="summary-stat wrong"><strong>'+s.wrong+'</strong><small>Incorrect</small></div></div><p class="muted mt">'+(s.results.some(r=>r.assisted)?s.results.filter(r=>r.assisted).length+' correct with hints · ':'')+(s.skipped?s.skipped+' revealed · ':'')+'All completed answers have been saved.</p><div class="summary-actions">'+btn('Keep practising →','keep-practising','primary')+(missed.length?btn('Retry missed questions','retry-missed'):'')+btn('Return home','nav','ghost','data-page="home"')+'</div></section><section class="card"><h2>Review your misses</h2>'+reviewList(missed,14)+'</section><section class="card"><h3>Course mastery</h3><div class="mt">'+masteryLine(filteredTopic(s.settings.topic),'Selected scope')+'</div>'+btn('See topic mastery','nav','block mt','data-page="progress"')+'</section></div>';
 }
 function renderProgress(){
  const qs=filteredTopic(progressScope),misses=qs.filter(q=>markFor(q).attempts>0&&markFor(q).lastOutcome!=='correct').sort((a,b)=>markFor(b).lastAt-markFor(a).lastAt);
@@ -834,7 +846,7 @@ function renderProgress(){
 }
 function renderAchievements(){
  syncAchievements();
- return heading('Achievements',store.achievements.length+' of '+ACHIEVEMENTS.length+' earned.')+rankRoadmap()+'<div class="achievement-grid">'+ACHIEVEMENTS.map(a=>{const val=Math.min(a.goal,achievementValue(a)),earned=store.achievements.includes(a.id),prize=SHOP.find(x=>x.requires===a.id);return '<article class="card achievement-item '+(earned?'earned':'')+'"><div class="achievement-medal">'+a.glyph+'</div><div class="row between"><h3>'+esc(a.name)+'</h3>'+badge(earned?'Earned':'In progress',earned?'good':'')+'</div><p class="muted">'+esc(a.desc)+'</p>'+progressBar(earned?100:val/a.goal*100,a.name,earned?'good':'')+'<small>'+ (earned?a.goal:val)+' / '+a.goal+'</small>'+(prize?'<div class="reward-strip">Reward · '+esc(prize.name)+' title</div>':'')+'</article>';}).join('')+'</div><div class="section-head"><h2>Personal records</h2></div><div class="stats-grid"><section class="card stat"><span class="stat-icon">Best combo</span><strong>'+store.bestCombo+'×</strong></section><section class="card stat"><span class="stat-icon">Best session</span><strong>'+fmt(store.records.bestSessionXP)+' XP</strong></section><section class="card stat"><span class="stat-icon">Fastest correct choice</span><strong>'+(store.records.fastestMs?(store.records.fastestMs/1000).toFixed(1)+'s':'—')+'</strong></section><section class="card stat"><span class="stat-icon">Lifetime answers</span><strong>'+fmt(store.totalAnswered)+'</strong></section></div><div class="section-head"><h2>Campaign accomplishments</h2></div><div class="insight-grid">'+COURSES.map(c=>'<section class="card insight-card"><h3>'+c.symbol+' '+c.name+'</h3><div class="review-counts"><span>🏆 '+scopeTopics(c.scope).filter(t=>store.bossRecords[t.id]?.won).length+' / '+c.count+' bosses</span><span>▤ '+scopeTopics(c.scope).filter(t=>store.essayRecords[t.id]).length+' plans</span></div><div class="speed-records">'+[60,180,300].map(d=>'<div class="row between"><small>'+d/60+' min speedrun</small><strong>'+(store.speedRecords[c.scope+'|'+d]?.correct??'—')+'</strong></div>').join('')+'</div>'+btn('Play speedrun','quick-speed','small block','data-topic="'+c.scope+'"')+'</section>').join('')+'</div>';
+ return heading('Achievements',store.achievements.length+' of '+ACHIEVEMENTS.length+' earned.')+rankRoadmap()+'<div class="achievement-grid">'+ACHIEVEMENTS.map(a=>{const val=Math.min(a.goal,achievementValue(a)),earned=store.achievements.includes(a.id),prize=SHOP.find(x=>x.requires===a.id);return '<article class="card achievement-item '+(earned?'earned':'')+'"><div class="achievement-medal">'+a.glyph+'</div><div class="row between"><h3>'+esc(a.name)+'</h3>'+badge(earned?'Earned':'In progress',earned?'good':'')+'</div><p class="muted">'+esc(a.desc)+'</p>'+progressBar(earned?100:val/a.goal*100,a.name,earned?'good':'')+'<small>'+ (earned?a.goal:val)+' / '+a.goal+'</small>'+(prize?'<div class="reward-strip">Reward · '+esc(prize.name)+' title</div>':'')+'</article>';}).join('')+'</div><div class="section-head"><h2>Personal records</h2></div><div class="stats-grid"><section class="card stat"><span class="stat-icon">Best combo</span><strong>'+store.bestCombo+'×</strong></section><section class="card stat"><span class="stat-icon">Best session</span><strong>'+fmt(store.records.bestSessionXP)+' XP</strong></section><section class="card stat"><span class="stat-icon">Fastest correct choice</span><strong>'+(store.records.fastestMs?(store.records.fastestMs/1000).toFixed(1)+'s':'—')+'</strong></section><section class="card stat"><span class="stat-icon">Lifetime answers</span><strong>'+fmt(store.totalAnswered)+'</strong></section></div><div class="section-head"><h2>Campaign accomplishments</h2></div><div class="insight-grid">'+COURSES.map(c=>'<section class="card insight-card"><h3>'+c.symbol+' '+c.name+'</h3><div class="review-counts"><span>🏆 '+scopeTopics(c.scope).filter(t=>store.bossRecords[t.id]?.won).length+' / '+c.count+' bosses</span></div><div class="speed-records">'+[60,180,300].map(d=>'<div class="row between"><small>'+d/60+' min speedrun</small><strong>'+(store.speedRecords[c.scope+'|'+d]?.correct??'—')+'</strong></div>').join('')+'</div>'+btn('Play speedrun','quick-speed','small block','data-topic="'+c.scope+'"')+'</section>').join('')+'</div>';
 }
 const SHOP_FILTERS=[['featured','Featured'],['all','All items'],['theme','Themes'],['background','Backgrounds'],['banner','Banners'],['icon','Icons'],['frame','Frames'],['companion','Companions'],['effect','Effects'],['title','Titles']];
 function equipped(item){return store[item.type]===item.id;}
@@ -874,7 +886,7 @@ function renderStudy(){return heading('Study notes','Read the original essay pla
  const t=TOPIC_BY_ID.get(card.topic),qs=qtopic(t.id);
  return '<details class="card study-block" '+(i===0?'open':'')+'><summary>'+esc(t.title)+' · '+esc(t.period)+'</summary><div>'+card.sections.map(sec=>'<section class="study-section"><h3>'+esc(sec.name)+'</h3><ul>'+sec.rows.map(r=>'<li>'+r.parts.map(p=>p.text!==undefined?esc(p.text):'<strong>'+esc(BY_ID.get(p.gap).answer)+'</strong>').join('')+'<p class="study-impact"><strong>Significance:</strong> '+esc(r.impact)+'</p></li>').join('')+'</ul></section>').join('')+'<section class="study-section"><h3>Analysis &amp; evaluation</h3><ul>'+qs.filter(q=>q.kind==='analysis'&&!q.linked).map(q=>'<li>'+esc(q.explanation)+'</li>').join('')+'</ul></section><section class="study-section"><h3>Overall judgement</h3><p>'+esc(qs.find(q=>q.kind==='judgement')?.answer||'')+'</p></section>'+btn('Practise this card','topic','primary','data-topic="'+t.id+'"')+'</div></details>';
  }).join('');}
-function render(){syncAchievements();renderShell();const functions={home:renderHome,courses:renderCourses,setup:renderSetup,quiz:renderQuiz,summary:renderSummary,progress:renderProgress,shop:renderShop,profile:renderProfile,study:renderStudy,achievements:renderAchievements,essay:renderEssay};content.innerHTML=(functions[page]||renderHome)();}
+function render(){syncAchievements();renderShell();const functions={home:renderHome,courses:renderCourses,setup:renderSetup,quiz:renderQuiz,summary:renderSummary,progress:renderProgress,shop:renderShop,profile:renderProfile,study:renderStudy,achievements:renderAchievements};content.innerHTML=(functions[page]||renderHome)();}
 function leaveSession(){if(page==='quiz'&&session){if(!window.confirm('Finish this session and leave? Completed answers are saved.'))return false;stopSpeedTimer();finishSpecial(session,'manual');store.records.bestSessionXP=Math.max(store.records.bestSessionXP,session.xp);syncAchievements();persist();lastSummary={...session};session=null;}return true;}
 function navigate(target){if(!leaveSession())return;shopPreview=null;page=target;render();window.scrollTo(0,0);}
 function goSetup(overrides={}){if(!leaveSession())return;setup={...store.preferences,...overrides};selectMode(setup.mode);page='setup';render();window.scrollTo(0,0);}
@@ -899,15 +911,7 @@ document.addEventListener('click',event=>{
   case 'quick-spaced':startSession({topic:b.dataset.topic||store.preferences.topic,mode:'spaced',order:'chronological',duration:60});break;
   case 'quick-speed':goSetup({topic:b.dataset.topic,mode:'speedrun'});break;
   case 'quick-boss':goSetup({topic:b.dataset.topic,mode:'boss'});break;
-  case 'quick-essay':goSetup({topic:b.dataset.topic,mode:'essay'});break;
   case 'speed-duration':setup.duration=+b.dataset.duration;render();break;
-  case 'essay-exit':goSetup({topic:essayTopic,mode:'essay'});break;
-  case 'essay-check':checkEssay();break;
-  case 'essay-choice':{const d=essayDraft(),p=d.paragraphs[+b.dataset.index],q=p&&essayAnalysis(p.rows[0]);if(q&&!d.checked){p.analysis=[...q.choices].sort((a,b)=>a.localeCompare(b))[+b.dataset.choice]||'';persist();render();}break;}
-  case 'essay-edit':essayDraft().checked=null;persist();render();break;
-  case 'essay-move':{const d=essayDraft(),i=+b.dataset.index;if(i>0&&!d.checked){[d.paragraphs[i-1],d.paragraphs[i]]=[d.paragraphs[i],d.paragraphs[i-1]];persist();render();}break;}
-  case 'essay-export':exportEssay();break;
-  case 'essay-new':if(confirm('Start a new draft for this topic? Your mastery and completed-plan record are kept.')){store.essayDrafts[essayTopic]=newEssayDraft(essayTopic);persist();render();}break;
   case 'quick-weak':goSetup({topic:b.dataset.topic||store.preferences.topic,mode:'weak'});break;
   case 'quick-random':goSetup({topic:store.preferences.topic,mode:'evidence',order:'random'});break;
   case 'mode':selectMode(b.dataset.mode);render();break;
@@ -915,6 +919,7 @@ document.addEventListener('click',event=>{
   case 'start':startSession();break;
   case 'select-answer':if(session&&!session.feedback&&!speedExpired()){session.selection=session.choices[Number(b.dataset.index)];render();}break;
   case 'move-up':case 'move-down':{if(!session||session.feedback)break;let i=+b.dataset.index,j=i+(action==='move-up'?-1:1);if(j>=0&&j<session.orderItems.length){[session.orderItems[i],session.orderItems[j]]=[session.orderItems[j],session.orderItems[i]];render();}break;}
+  case 'first-hint':showFirstHint(b.dataset.question);break;
   case 'skip':skipQuestion();break;
   case 'check-row':checkEvidenceRow(b.dataset.row);break;
   case 'reveal-row':checkEvidenceRow(b.dataset.row,true);break;
@@ -932,7 +937,6 @@ document.addEventListener('click',event=>{
  }
 });
 document.addEventListener('input',event=>{
- if(event.target.dataset?.essayField!==undefined&&updateEssayField(event))return;
  if(event.target.id==='course-search'){courseSearch=event.target.value;const el=document.getElementById('course-results');if(el)el.innerHTML=renderTopicResults();return;}
  const id=event.target.dataset?.gap;if(session&&currentQ()?.kind==='development'&&id){session.gapAnswers[id]=event.target.value;const row=event.target.dataset.row;if(!session.rowStarted[row])session.rowStarted[row]=Date.now();}
 });
@@ -942,7 +946,6 @@ document.addEventListener('submit',event=>{
  if(event.target.id==='profile-form'){event.preventDefault();const n=document.getElementById('display-name').value.trim();if(n){store.name=n.slice(0,24);persist();render();toast('Display name saved.');}}
 });
 document.addEventListener('change',async event=>{
- if(updateEssayField(event))return;
  if(event.target.id==='topic-select'){setup.topic=event.target.value;render();}
  if(event.target.id==='course-select'){setup.topic=event.target.value;render();}
  if(event.target.id==='course-scope'){courseScope=event.target.value;courseSearch='';render();}
@@ -1145,135 +1148,6 @@ function renderInsights(qs){
  return '<div class="section-head"><div><h2>Revision insights</h2><p class="muted">Recall quality and what to study next.</p></div>'+btn('Spaced practice →','quick-spaced','primary small','data-topic="'+progressScope+'"')+'</div><div class="insight-grid"><section class="card insight-card"><h3>Review queue</h3><div class="insight-big"><strong>'+fmt(counts.due)+'</strong> <span>due now</span></div><div class="review-counts"><span>'+fmt(counts.new)+' new</span><span>'+fmt(counts.secure)+' secure</span></div><small>Secure means two or more successful spaced stages; these still return.</small></section><section class="card insight-card"><h3>Long-term recall</h3><div class="insight-big"><strong>'+(counts.delayedAttempts?pct(counts.delayedCorrect/counts.delayedAttempts*100)+'%':'—')+'</strong></div><p class="muted">'+(counts.delayedAttempts?counts.delayedCorrect+' / '+counts.delayedAttempts+' correct after a gap of at least 7 days.':'Revisit material after at least 7 days to measure retention.')+'</p></section><section class="card insight-card"><h3>Recommended essay plan</h3>'+(weak?'<h2>'+esc(weak.t.title)+'</h2><p class="muted">'+weak.r.due+' recall points due.</p>'+btn('Review →','quick-spaced','small primary','data-topic="'+weak.t.id+'"'):'<p class="muted">Start practising to build your recommendations.</p>')+'</section></div>'+
  (showChart?'<section class="card activity-card"><div class="row between"><h3>Last 14 days</h3><span class="muted">'+days.reduce((n,d)=>n+d.total,0)+' answers tracked</span></div><div class="activity-chart" role="img" aria-label="'+esc(days.map(d=>d.date+': '+d.correct+' correct out of '+d.total).join('; '))+'">'+days.map(d=>'<div class="activity-col" title="'+d.date+' · '+d.correct+'/'+d.total+' correct"><div class="activity-track"><span class="activity-bar" style="height:'+Math.max(2,d.total/max*100)+'%"><i style="height:'+(d.total?d.correct/d.total*100:0)+'%"></i></span></div><small>'+d.date.slice(8)+'</small></div>').join('')+'</div><div class="muted small">Green = correct · Purple = close or incorrect</div></section>':'')+
  (kind.length?'<section class="card insight-accuracy"><h3>Accuracy by question type</h3>'+kind.map(k=>'<div class="mt"><div class="progress-label"><span>'+esc(k.label)+'</span><strong>'+pct(k.r.correct/k.r.attempts*100)+'% · '+k.r.attempts+' answers</strong></div>'+progressBar(k.r.correct/k.r.attempts*100,k.label,'good')+'</div>').join('')+'</section>':'');
-}
-
-// A source-based essay planning workspace. Free-text arguments are deliberately
-// self-assessed; only the existing multiple-choice analysis is automatically marked.
-function essayCard(topic){return EVIDENCE_CARDS.find(c=>c.topic===topic);}
-function essayQuestion(topic){
- const t=TOPIC_BY_ID.get(topic),name=t.title;
- return /^(why|how|to what extent|how far)\b/i.test(name)?name.replace(/[.?]+$/,'')+'?':'Assess the main factors and their relative significance in '+name+'.';
-}
-function newEssayDraft(topic){
- return {question:essayQuestion(topic),thesis:'',conclusion:'',most:'',paragraphs:Array.from({length:3},()=>({section:'',rows:['',''],analysis:'',link:''})),checked:null};
-}
-function essayAnalysis(rowId){
- const d=DEV_BY_ROW.get(rowId);return d?BY_ID.get(d.analysisId):null;
-}
-function validateEssayDraft(topic,raw){
- const d=newEssayDraft(topic),card=essayCard(topic);
- if(!raw||typeof raw!=='object'||!card)return d;
- for(const key of ['question','thesis','conclusion','most'])if(typeof raw[key]==='string')d[key]=raw[key].slice(0,key==='question'?300:2000);
- if(!d.question.trim())d.question=essayQuestion(topic);
- const used=new Set(),rowsUsed=new Set();
- d.paragraphs=d.paragraphs.map((fallback,i)=>{
-  const p=raw.paragraphs?.[i],section=card.sections.find(s=>s.name===p?.section&&!used.has(s.name));
-  if(!section)return fallback;
-  used.add(section.name);
-  const rows=[0,1].map(k=>{
-   const id=p.rows?.[k];if(!section.rows.some(r=>r.id===id)||rowsUsed.has(id))return '';
-   rowsUsed.add(id);return id;
-  });
-  const q=essayAnalysis(rows[0]);
-  return {section:section.name,rows,analysis:q?.choices.includes(p.analysis)?p.analysis:'',link:typeof p.link==='string'?p.link.slice(0,2000):''};
- });
- if(!used.has(d.most))d.most='';
- if(raw.checked&&essayReady(d)){
-  d.checked={at:Math.max(0,Number(raw.checked.at)||0),correct:d.paragraphs.filter(p=>essayAnalysis(p.rows[0])?.answer===p.analysis).length,xp:Math.max(0,Math.floor(Number(raw.checked.xp)||0)),coins:Math.max(0,Math.floor(Number(raw.checked.coins)||0))};
- }
- return d;
-}
-let essayTopic=null;
-function essayDraft(){return store.essayDrafts[essayTopic]||(store.essayDrafts[essayTopic]=newEssayDraft(essayTopic));}
-function essayReady(d){
- return !!(d.question.trim()&&d.thesis.trim()&&d.conclusion.trim()&&d.most&&d.paragraphs.every(p=>p.section&&p.rows[0]&&p.analysis&&p.link.trim()));
-}
-function startEssay(topic){
- if(!TOPIC_BY_ID.has(topic)){toast('Choose an individual essay plan first.');return;}
- if(!leaveSession())return;
- essayTopic=topic;setup={...setup,topic,mode:'essay'};store.preferences={...setup};essayDraft();persist();page='essay';render();window.scrollTo(0,0);
-}
-function fullEvidence(row){
- return row.parts.map(p=>p.text!==undefined?p.text:BY_ID.get(p.gap).answer).join('');
-}
-function essayField(label,id,value,placeholder,rows=3){
- return '<label class="field-label" for="'+id+'">'+esc(label)+'</label><textarea id="'+id+'" class="essay-input" data-essay-field="'+id+'" rows="'+rows+'" maxlength="2000" placeholder="'+esc(placeholder)+'">'+esc(value)+'</textarea>';
-}
-function essayParagraph(p,i,d,card){
- const section=card.sections.find(s=>s.name===p.section),q=essayAnalysis(p.rows[0]),readonly=!!d.checked;
- const disable=readonly?' disabled':'';
- const available=card.sections.filter(s=>s.name===p.section||!d.paragraphs.some((other,j)=>j!==i&&other.section===s.name));
- const options=(items,value,label)=>'<option value="">'+esc(label)+'</option>'+items.map(([id,name])=>'<option value="'+esc(id)+'" '+(value===id?'selected':'')+'>'+esc(name)+'</option>').join('');
- const factors='<label class="field-label" for="essay-section-'+i+'">Factor / paragraph focus</label><select class="select" id="essay-section-'+i+'" data-essay-section="'+i+'"'+disable+'>'+options(available.map(s=>[s.name,s.name]),p.section,'Choose a factor')+'</select>';
- const evidence=section?[0,1].map(k=>{
-  const current=EVIDENCE_ROWS.get(p.rows[k]),other=p.rows[1-k];
-  const items=section.rows.filter(r=>r.id!==other).map(r=>[r.id,DEV_BY_ROW.get(r.id)?.title||fullEvidence(r).slice(0,90)]);
-  return '<label class="field-label" for="essay-row-'+i+'-'+k+'">Evidence '+(k+1)+(k?' (optional)':'')+'</label><select class="select" id="essay-row-'+i+'-'+k+'" data-essay-row="'+i+'" data-slot="'+k+'"'+disable+'>'+options(items,p.rows[k],'Choose a development')+'</select>'+(current?'<div class="essay-evidence">'+esc(fullEvidence(current))+'</div>':'');
- }).join(''):'<p class="muted">Choose a factor to see evidence from your flashcard.</p>';
- let analysis='';
- if(q){
-  // Deterministic option order per question avoids jumping as the learner edits.
-  const choices=[...q.choices].sort((a,b)=>a.localeCompare(b));
-  analysis='<div class="essay-analysis"><div class="field-label">Match the source analysis to evidence 1</div><div class="choices" role="group" aria-label="Paragraph '+(i+1)+' analysis">'+choices.map((choice,k)=>{
-   const style=readonly?(choice===q.answer?'good':p.analysis===choice?'bad':''):p.analysis===choice?'selected':'';
-   return '<button type="button" class="choice essay-choice '+style+'" data-action="essay-choice" data-index="'+i+'" data-choice="'+k+'" aria-pressed="'+(p.analysis===choice)+'"'+disable+'><span>'+esc(choice)+'</span></button>';
-  }).join('')+'</div>'+(readonly?'<div class="feedback '+(q.answer===p.analysis?'correct':'wrong')+'"><strong>'+(q.answer===p.analysis?'✓ Matched source analysis':'Compare with the source analysis')+'</strong><p>'+esc(q.answer)+'</p></div>':'')+'</div>';
- }
- return '<section class="card essay-paragraph"><div class="essay-paragraph-heading"><span class="essay-number">'+(i+1)+'</span><h2>Paragraph '+(i+1)+'</h2>'+(i>0&&!readonly?btn('↑','essay-move','small ghost','data-index="'+i+'" aria-label="Move paragraph '+(i+1)+' up"'):'')+'</div>'+factors+evidence+analysis+essayField('Link to your argument','link-'+i,p.link,'Explain why this factor matters and weigh its significance.',3).replace('<textarea','<textarea'+disable)+'</section>';
-}
-function renderEssay(){
- if(!essayTopic||!TOPIC_BY_ID.has(essayTopic))return heading('Essay builder','Choose an individual essay plan.')+btn('Choose topic','resume','primary');
- const t=TOPIC_BY_ID.get(essayTopic),d=essayDraft(),card=essayCard(essayTopic),readOnly=d.checked?' disabled':'';
- const judgement=qtopic(essayTopic).find(q=>q.kind==='judgement');
- const complete=d.paragraphs.filter(p=>p.section&&p.rows[0]&&p.analysis&&p.link.trim()).length;
- const selectionOptions=d.paragraphs.filter(p=>p.section).map(p=>'<option value="'+esc(p.section)+'" '+(d.most===p.section?'selected':'')+'>'+esc(p.section)+'</option>').join('');
- const head=heading('Essay builder',courseInfo(t.course).name+' · '+t.title,btn('← Practice setup','essay-exit','ghost small'));
- return head+'<section class="card essay-intro"><div class="row between"><div><span class="smallcaps">YOUR ESSAY QUESTION</span><h2>'+esc(t.title)+'</h2></div><span class="label-chip">'+complete+'/3 paragraphs</span></div>'+essayField('Question (editable practice prompt)','question',d.question,'Type an exam-style question',2).replace('<textarea','<textarea'+readOnly)+essayField('Introduction / line of argument','thesis',d.thesis,'What is your overall argument?',3).replace('<textarea','<textarea'+readOnly)+'<p class="muted">Use your own judgement. You can organise the factors in any defensible order.</p></section><div class="essay-grid">'+d.paragraphs.map((p,i)=>essayParagraph(p,i,d,card)).join('')+'</div><section class="card essay-conclusion"><h2>Overall judgement</h2><label class="field-label" for="essay-most">Which factor carries the most weight?</label><select id="essay-most" class="select" data-essay-most="true"'+readOnly+'><option value="">Choose a factor</option>'+selectionOptions+'</select>'+essayField('Conclusion','conclusion',d.conclusion,'Weigh the factors and justify your judgement.',4).replace('<textarea','<textarea'+readOnly)+(d.checked?'<div class="feedback correct"><strong>'+d.checked.correct+'/3 source analysis matches · +'+d.checked.xp+' XP · '+d.checked.coins+' coins</strong><p>Compare your plan with the source judgement below. Your written argument is self-assessed.</p></div><div class="impact-line"><div><strong>Original overall judgement</strong><p>'+esc(judgement?.answer||t.description)+'</p></div></div><div class="row wrap">'+btn('Edit plan','essay-edit','primary')+btn('Save plan as text','essay-export','ghost')+btn('New plan','essay-new','ghost')+'</div>':'<div class="row wrap">'+btn('Check my plan','essay-check','primary','id="essay-check-button"')+btn('Save plan as text','essay-export','ghost')+'</div><small class="muted">Your draft saves automatically. Source analysis selections contribute to mastery; written arguments and evidence selection are for self-review.</small>')+'</section>';
-}
-function updateEssayField(event){
- if(page!=='essay'||!essayTopic)return false;
- const el=event.target,d=essayDraft(),ds=el.dataset||{};
- if(d.checked)return false;
- if(ds.essayField!==undefined){
-  const field=ds.essayField;
-  if(['question','thesis','conclusion'].includes(field))d[field]=el.value.slice(0,field==='question'?300:2000);
-  else if(/^link-[0-2]$/.test(field))d.paragraphs[+field.slice(-1)].link=el.value.slice(0,2000);
-  persist();return true;
- }
- if(ds.essaySection!==undefined){
-  const p=d.paragraphs[+ds.essaySection];
-  if(p){p.section=el.value;p.rows=['',''];p.analysis='';if(!d.paragraphs.some(x=>x.section===d.most))d.most='';}
- }else if(ds.essayRow!==undefined){
-  const p=d.paragraphs[+ds.essayRow],slot=+ds.slot;
-  if(p){p.rows[slot]=el.value;if(slot===0)p.analysis='';}
- }else if(ds.essayAnalysis!==undefined){
-  const p=d.paragraphs[+ds.essayAnalysis];if(p)p.analysis=el.value;
- }else if(ds.essayMost!==undefined)d.most=el.value;
- else return false;
- persist();render();return true;
-}
-function checkEssay(){
- const d=essayDraft();
- if(d.checked)return;
- if(!essayReady(d)){toast('Complete the question, introduction, three paragraphs with evidence and analysis, and your conclusion.');return;}
- let correct=0,xp=0,coins=0;
- for(const p of d.paragraphs){
-  const q=essayAnalysis(p.rows[0]);
-  if(!q)return;
-  const previous=markFor(q),outcome=p.analysis===q.answer?'correct':'wrong',credit=recordRecall(q,outcome);
-  if(outcome==='correct'){const earned=previous.attempts&&dayKey(new Date(previous.lastAt))===dayKey()&&previous.lastOutcome==='correct'?5:BASE_XP.analysis;correct++;xp+=earned;coins+=credit.coins;dailyCredit(q.kind,credit.coins,earned);}
- }
- if(!store.essayRecords[essayTopic]){xp+=30;coins+=10;}
- const prev=store.essayRecords[essayTopic];
- store.essayRecords[essayTopic]={best:Math.max(prev?.best||0,correct),attempts:(prev?.attempts||0)+1,at:Date.now()};
- store.xp+=xp;store.coins+=coins;d.checked={at:Date.now(),correct,xp,coins};syncAchievements();persist();render();
- toast('Essay plan checked and saved.');
-}
-function exportEssay(){
- const d=essayDraft(),t=TOPIC_BY_ID.get(essayTopic);
- const body=[t.title,d.question,'Introduction: '+d.thesis,...d.paragraphs.flatMap((p,i)=>['Paragraph '+(i+1)+': '+p.section,...p.rows.filter(Boolean).map(id=>'Evidence: '+fullEvidence(EVIDENCE_ROWS.get(id))),'Analysis: '+p.analysis,'Link: '+p.link]),'Most important factor: '+d.most,'Conclusion: '+d.conclusion].join('\n\n');
- const blob=new Blob([body],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
- a.href=URL.createObjectURL(blob);a.download='chronicle-essay-'+essayTopic+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 
 render();
