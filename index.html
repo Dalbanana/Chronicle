@@ -1150,6 +1150,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .summary-time strong{font-size:17px}
 .hud-top{flex-wrap:wrap}
 @media(max-width:600px){.session-clock{font-size:10px}.session-clock strong{font-size:12px}.quiz-toolbar .quiz-toolbar-actions{gap:.3rem}.hud-top .session-clock{margin-left:auto}}
+
+/* Paused sessions hide the whole challenge, retaining only its frozen clock. */
+.hud-top>.pause-control{margin-left:0;margin-right:0;padding:4px 9px;border:1px solid var(--line);border-radius:5px;color:var(--accent);font-weight:600;white-space:nowrap}
+.hud-top>.pause-control:hover:not(:disabled){border-color:var(--accent);text-decoration:none}
+.quiz-toolbar-actions>.pause-control{white-space:nowrap;color:var(--accent)}
+.pause-wrap{max-width:720px;margin:2rem auto}
+.pause-card{padding:clamp(24px,5vw,54px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.pause-symbol{border:1px solid var(--line);width:54px;height:54px;display:grid;place-items:center;color:var(--accent);font-size:28px;border-radius:50%}
+.pause-card h1{margin:0;font-size:clamp(28px,5vw,42px)}
+.pause-card .smallcaps{margin:4px 0 0;color:var(--muted)}
+.pause-time{display:grid;gap:2px;margin:8px 0}
+.pause-time strong{font-variant-numeric:tabular-nums;font-family:var(--number-font);font-weight:400;font-size:clamp(35px,7vw,56px);line-height:1.1}
+.pause-time small{color:var(--muted);font-size:11px}
+.pause-card p.muted{max-width:340px;margin:0 0 5px}
+.pause-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;width:100%}
+.spelling-note{font-size:10px;color:var(--muted)}
+@media(max-width:560px){.pause-wrap{margin:1rem auto}.pause-actions .primary{flex:1 1 100%}.hud-top>.pause-control{min-height:32px;padding:4px 8px}}
 </style>
 <!-- Historical image credits and image licence:
 Germany — Brandenburg Gate from the east, Berlin, 1928. Photograph by Albert Radtke, Family Archives Norbert Radtke; used under CC BY-SA 3.0 (also marked public domain on Commons). Original fetched image is unaltered; displayed cropped and warm-monochrome graded using CSS. Source: https://commons.wikimedia.org/wiki/File:Berlin-Brandenburger_Tor-1928.jpg
@@ -1209,7 +1226,7 @@ const SCOPES=[
 ...['Liberal Italy','Rise of Fascism','Fascist dictatorship','War & collapse'].map((era,i)=>({id:'i-era-'+i,title:era,course:'italy',era})),
 ...['Liberal government & WWI','Rise & consolidation of Fascism','Regime, society & economy','Foreign policy & war','Collapse & democracy'].map((theme,i)=>({id:'i-theme-'+i,title:theme,course:'italy',theme}))
 ];
-const BROWSER_VERSION='2.5';
+const BROWSER_VERSION='2.5.1';
 const REVIEW_DAY=86400000,REVIEW_INTERVALS=[1,3,7,14,30];
 // Initial attempt + two retries. Wait a minimum number of intervening
 // challenges; the ordinary due-date schedule remains independent.
@@ -1697,7 +1714,20 @@ function renderSetup(){
 }
 // Offline, deterministic marking. No AI or network requests.
 function normal(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/[’']/g,'').replace(/[^a-z0-9%]+/g,' ').trim().replace(/\s+/g,' ').replace(/^(the|a|an) /,'');}
-function distance(a,b){const dp=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=dp[0];dp[0]=i;for(let j=1;j<=b.length;j++){const old=dp[j];dp[j]=Math.min(dp[j]+1,dp[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=old;}}return dp[b.length];}
+// Optimal string alignment: an adjacent letter swap is one typo, not two.
+// Numeric and Roman-numeral tokens are checked separately before fuzzy matching.
+function distance(a,b){
+ let older=null,prev=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  const row=[i];
+  for(let j=1;j<=b.length;j++){
+   row[j]=Math.min(prev[j]+1,row[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+   if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]&&/^[a-z]{2}$/.test(a.slice(i-2,i)))row[j]=Math.min(row[j],older[j-2]+1);
+  }
+  older=prev;prev=row;
+ }
+ return prev[b.length];
+}
 function parseNumber(raw){
  let s=String(raw).trim().toLowerCase().replace(/[−–]/g,'-').replace(/,/g,'').replace(/^(?:[£$€]|(?:dm|rm)\b)\s*/,'').replace(/\s+(?:gold marks|marks|reichsmarks|deutschmarks|dm|rm|pounds|dollars|tonnes|tons)$/,'').replace(/^(approximately|approx\.?|about|around|roughly|just over|over|more than|article|~|§)\s*/,'').replace(/\s*(percentage points|percent|per cent|%|people|workers|members|personnel|votes|seats|decrees|laws|days|years|months|cases|governments)$/,'').trim();
  const words={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,twenty:20};
@@ -1769,12 +1799,19 @@ function grade(q,input){
    if(spec.month===null&&Math.abs(d.year-spec.year)===1)return {outcome:'close',note:'One year away.'};
    return {outcome:'wrong',note:'The date does not match the requested details.'};
  }
- const ans=normal(s),allowed=[q.answer,...(q.aliases||[])].map(normal).filter(Boolean);
- const signature=v=>v.split(' ').filter(t=>/^\d+$/.test(t)||/^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)$/.test(t)).join('|');
+ const ans=normal(s),rawAllowed=[q.answer,...(q.aliases||[])],allowed=rawAllowed.map(normal).filter(Boolean);
+ const signature=v=>(v.match(/\d+|\b(?:i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)\b/g)||[]).join('|');
  if(allowed.includes(ans))return {outcome:'correct',note:'Correct recall.'};
- // Only allow small edit distances for longer names/terms, never ambiguous short acronyms.
- const near=allowed.some(a=>{const len=Math.max(a.length,ans.length);return signature(a)===signature(ans)&&Math.min(a.length,ans.length)>=5&&distance(a,ans)<=Math.max(1,Math.floor(len*.13))&&(a[0]===ans[0]||len>=9);});
- if(near)return {outcome:'correct',note:'Correct — minor spelling variation accepted.'};
+ // Accept a small typo (including swapped letters) in longer names/terms.
+ // Keep abbreviations, years, numbered articles and monarch numerals distinct.
+ const near=rawAllowed.some(raw=>{
+  if(/^[A-Z0-9]{2,7}$/.test(raw))return false;
+  const a=normal(raw),len=Math.max(a.length,ans.length),limit=Math.max(1,Math.floor(len*.13));
+  return signature(a)===signature(ans)&&Math.min(a.length,ans.length)>=5&&Math.abs(a.length-ans.length)<=limit&&(a[0]===ans[0]||len>=9)&&distance(a,ans)<=limit;
+ });
+ // An exact different term in the same essay plan is not merely a typo.
+ const conflicting=near&&q.topic&&ALL_QUESTIONS.some(other=>other.kind==='evidence'&&other.topic===q.topic&&other.id!==q.id&&normal(other.answer)===ans&&!allowed.includes(ans));
+ if(near&&!conflicting)return {outcome:'correct',spelling:true,note:'Correct — minor spelling variation accepted.'};
  return {outcome:'wrong',note:'Check the expected name or term. Recognised equivalent spellings are accepted.'};
 }
 function currentQ(){return session?.units?.[session.index]||null;}
@@ -1790,7 +1827,7 @@ function startSession(settings=setup,override=null){
  setup={...settings};store.preferences={...settings};persist();
  let ordered=unitsFor(list,settings);if(settings.mode==='boss')ordered=fullCoverageUnits(ordered);if(!ordered.length){toast('No questions available for this selection.');return;}
  stopSpeedTimer();stopElapsedTimer();
- session={settings:{...settings},units:ordered,queue:ordered.map(q=>q.id),index:0,xp:0,coins:0,correct:0,close:0,wrong:0,skipped:0,combo:0,bestCombo:0,results:[],startedAt:Date.now(),elapsedMs:0,visibleSince:null,remaining:0,feedback:null,selection:null,orderItems:[],choices:[]};
+ session={settings:{...settings},units:ordered,queue:ordered.map(q=>q.id),index:0,xp:0,coins:0,correct:0,close:0,wrong:0,skipped:0,combo:0,bestCombo:0,results:[],startedAt:Date.now(),elapsedMs:0,visibleSince:null,pausedAt:null,remaining:0,feedback:null,selection:null,orderItems:[],choices:[]};
  if(settings.mode==='spaced'){
   session.reviewUnits=ordered;session.reviewShown={};session.reviewCycle=Object.create(null);session.units=[];session.queue=[];
   const first=nextReviewUnit(session);
@@ -1817,7 +1854,7 @@ function hintMarkup(q){
  return hint?'<span class="first-hint" role="status">Starts with <strong>'+esc(hint)+'</strong></span>':btn('Hint','first-hint','hint-button','data-question="'+esc(q.id)+'" aria-label="Show first letter or digit for this gap" title="Correct answers with hints count as close recall"');
 }
 function showFirstHint(id){
- if(!session||page!=='quiz'||speedExpired()||session.feedback||session.hints[id])return;
+ if(!session||page!=='quiz'||sessionPaused()||speedExpired()||session.feedback||session.hints[id])return;
  const u=currentQ(),q=BY_ID.get(id);
  if(q?.kind!=='evidence'||!firstHint(q))return;
  if(u.kind==='development'){
@@ -1834,7 +1871,7 @@ function recallGrade(q,input){
  return q.kind==='evidence'&&session?.hints[q.id]&&result.outcome==='correct'?{...result,outcome:'close',assisted:true,note:'Correct with a hint. Try it without help next time.'}:result;
 }
 function applyResult(q,result,submitted){
- if(!session||session.feedback||speedExpired())return;
+ if(!session||sessionPaused()||session.feedback||speedExpired())return;
  const outcome=result.outcome,elapsed=(Date.now()-session.questionStarted)/1000;
  const existing=markFor(q),credit=recordRecall(q,outcome);
  trackLearningCycle(session,q,existing,outcome);
@@ -1856,7 +1893,7 @@ function applyResult(q,result,submitted){
  document.getElementById('feedback')?.focus({preventScroll:true});
 }
 function checkAnswer(){
- if(!session||session.feedback||speedExpired())return;
+ if(!session||sessionPaused()||session.feedback||speedExpired())return;
  const q=currentQ()?.kind==='development'?currentLinkedAnalysis():currentQ();if(!q)return;
  let input=q.kind==='evidence'?document.getElementById('answer-input')?.value.trim()||'':q.kind==='chronology'?session.orderItems:session.selection;
  if(!input){toast('Enter or select an answer first.');return;}
@@ -1885,7 +1922,7 @@ function gapMarkup(part,r,fb){
  const q=BY_ID.get(part.gap);
  if(!r.active.includes(q.id))return '<strong class="given-answer">'+esc(fb?q.answer:visibleGiven(q.answer,r.active))+'</strong>';
  const gr=fb?.grades[q.id],value=session.gapAnswers[q.id]||'';
- return '<span class="inline-gap '+fmtWidth(q)+' '+(gr?.outcome||'')+'"><input id="gap-'+esc(q.id)+'" type="text" aria-label="'+esc('Gap '+(r.active.indexOf(q.id)+1)+' — '+formatForGap(q))+'" data-row="'+r.id+'" data-gap="'+q.id+'" autocomplete="off" spellcheck="false" placeholder="'+esc(formatForGap(q))+'" value="'+esc(value)+'" '+(fb?'disabled':'')+'><span class="gap-meta"><small class="gap-format">'+esc(formatForGap(q))+'</small>'+(!fb?hintMarkup(q):gr?.assisted?'<small class="assisted-note">Correct with hint</small>':'')+'</span>'+(gr&&gr.outcome!=='correct'&&!gr.assisted?'<small class="gap-correction">↳ '+esc(q.answer)+'</small>':'')+'</span>';
+ return '<span class="inline-gap '+fmtWidth(q)+' '+(gr?.outcome||'')+'"><input id="gap-'+esc(q.id)+'" type="text" aria-label="'+esc('Gap '+(r.active.indexOf(q.id)+1)+' — '+formatForGap(q))+'" data-row="'+r.id+'" data-gap="'+q.id+'" autocomplete="off" spellcheck="false" placeholder="'+esc(formatForGap(q))+'" value="'+esc(value)+'" '+(fb?'disabled':'')+'><span class="gap-meta"><small class="gap-format">'+esc(formatForGap(q))+'</small>'+(!fb?hintMarkup(q):gr?.assisted?'<small class="assisted-note">Correct with hint</small>':gr?.spelling?'<small class="spelling-note">Spelling accepted</small>':'')+'</span>'+(gr&&gr.outcome!=='correct'&&!gr.assisted?'<small class="gap-correction">↳ '+esc(q.answer)+'</small>':'')+'</span>';
 }
 function feedbackForRow(r,fb,paired=true){
  const assisted=Object.values(fb.grades).filter(g=>g.assisted).length;
@@ -1917,10 +1954,10 @@ function renderDevelopment(){
  const bar=session.settings.mode==='spaced'?'':progressBar(session.index/session.queue.length*100,'Session progress');
  const maskedLabel=label=>done?label:visibleGiven(label,r.active,'…');
  const topicLabel='<span class="dev-course">'+(courseInfo(t.course).symbol+' '+courseInfo(t.course).name)+'</span><span class="dev-divider">/</span><span>'+esc(maskedLabel(t.title))+'</span>';
- return reviewHud()+'<div class="development-shell"><header class="game-hud"><div class="hud-top"><button class="btn small ghost" data-action="finish">← Finish session</button><div class="hud-stat combo-stat"><span>Combo</span> <strong>'+session.combo+'×</strong></div><div class="hud-stat"><strong>+'+fmt(session.xp)+' XP</strong></div><div class="hud-stat coin-text">◉ '+session.coins+' coins</div>'+sessionClockMarkup()+'</div><div class="hud-progress">'+bar+'<span>'+ (session.settings.mode==='spaced'?'Step '+(session.index+1):(session.index+1)+' / '+session.queue.length)+'</span></div></header><div class="dev-breadcrumb">'+topicLabel+'</div><article class="card development-card"><header class="dev-heading"><div><div class="row wrap"><span class="dev-period">'+esc(maskedLabel(t.period))+'</span><span class="muted">'+esc(maskedLabel(unit.section))+'</span></div><h1>'+esc(maskedLabel(unit.title).replace(/[…\s–-]/g,'')?maskedLabel(unit.title):maskedLabel(unit.section)||'Recall the development')+'</h1><small>Development '+sourceIdx+' of '+topicDevs.length+' in this essay plan'+(unit.extraRound?' · Final recall':'')+'</small></div><div class="dev-steps" aria-label="Revision steps"><span class="'+(done?'step-completed':'step-active')+'">Evidence</span>'+(paired?'<i></i><span class="'+(done?'step-active':'')+'">Analysis</span>':'')+'</div></header>'+evidence+analysisHTML+'</article><footer class="dev-footer"><span>Progress saved automatically.</span><span>No time limit</span></footer></div>';
+ return reviewHud()+'<div class="development-shell"><header class="game-hud"><div class="hud-top"><button class="btn small ghost" data-action="finish">← Finish session</button><div class="hud-stat combo-stat"><span>Combo</span> <strong>'+session.combo+'×</strong></div><div class="hud-stat"><strong>+'+fmt(session.xp)+' XP</strong></div><div class="hud-stat coin-text">◉ '+session.coins+' coins</div>'+sessionClockMarkup()+pauseControl()+'</div><div class="hud-progress">'+bar+'<span>'+ (session.settings.mode==='spaced'?'Step '+(session.index+1):(session.index+1)+' / '+session.queue.length)+'</span></div></header><div class="dev-breadcrumb">'+topicLabel+'</div><article class="card development-card"><header class="dev-heading"><div><div class="row wrap"><span class="dev-period">'+esc(maskedLabel(t.period))+'</span><span class="muted">'+esc(maskedLabel(unit.section))+'</span></div><h1>'+esc(maskedLabel(unit.title).replace(/[…\s–-]/g,'')?maskedLabel(unit.title):maskedLabel(unit.section)||'Recall the development')+'</h1><small>Development '+sourceIdx+' of '+topicDevs.length+' in this essay plan'+(unit.extraRound?' · Final recall':'')+'</small></div><div class="dev-steps" aria-label="Revision steps"><span class="'+(done?'step-completed':'step-active')+'">Evidence</span>'+(paired?'<i></i><span class="'+(done?'step-active':'')+'">Analysis</span>':'')+'</div></header>'+evidence+analysisHTML+'</article><footer class="dev-footer"><span>Progress saved automatically.</span><span>No time limit</span></footer></div>';
 }
 function checkEvidenceRow(id,reveal=false,quiet=false){
- if(!session||speedExpired()||currentQ()?.kind!=='development'||session.rowFeedback[id])return false;
+ if(!session||sessionPaused()||speedExpired()||currentQ()?.kind!=='development'||session.rowFeedback[id])return false;
  const row=evidenceRows().find(r=>r.id===id);if(!row)return false;
  if(!reveal&&row.active.some(g=>!(session.gapAnswers[g]||'').trim())){if(!quiet)toast('Fill every gap in this evidence point, or select Reveal.');return false;}
  let grades={},correct=0,close=0,wrong=0,skipped=0,coins=0,allRepeat=true;
@@ -1954,11 +1991,13 @@ function checkEvidenceRow(id,reveal=false,quiet=false){
  persist();if(!quiet)render();return true;
 }
 function checkFilledRows(){
+ if(!session||sessionPaused())return;
  let count=0;for(const r of evidenceRows())if(!session.rowFeedback[r.id]&&r.active.every(id=>(session.gapAnswers[id]||'').trim())){if(checkEvidenceRow(r.id,false,true))count++;}
  if(count){render();toast(count+' evidence point'+(count===1?'':'s')+' checked.');}else toast('Fill a complete evidence point first.');
 }
 
 function renderQuiz(){
+ if(sessionPaused())return renderPausedSession();
  if(currentQ()?.kind==='development')return renderDevelopment();
  if(!session||!currentQ())return '<div class="empty">No active session. '+btn('Start practice','resume','primary')+'</div>';
  const q=currentQ(),f=session.feedback,t=TOPIC_BY_ID.get(q.topic),completed=session.results.length;
@@ -1977,17 +2016,17 @@ function renderQuiz(){
   feedback='<div id="feedback" class="feedback '+f.outcome+'" tabindex="-1" role="status" aria-live="polite"><div class="feedback-top"><strong>'+label+'</strong>'+(f.earned?'<span class="label-chip">+'+f.earned+' XP'+(f.bonus?' · +'+f.bonus+' speed':'')+'</span>':'')+'</div><p class="correct-answer">Answer: '+esc(q.answer)+'</p><p>'+esc(f.note)+'</p><p>'+esc(q.explanation)+'</p>'+(session.settings.mode==='spaced'?'<p class="muted">'+esc(reviewFeedback(q))+'</p>':'')+'</div>';
  }
  const actions=f?btn(session.settings.mode!=='spaced'&&session.index+1===session.queue.length?'View results →':'Next question →','next','primary'):btn('Reveal answer','skip','ghost')+'<button type="submit" class="btn primary" id="check-answer" '+(!session.selection&&['analysis','judgement'].includes(q.kind)?'disabled':'')+'>Check answer</button>';
- return reviewHud()+'<div class="quiz-wrap"><div class="quiz-toolbar"><div>'+badge(MODES.find(x=>x.id===session.settings.mode)?.name||'Practice','active')+'<span class="section-name">Question '+(session.index+1)+(session.settings.mode==='spaced'?'':' of '+session.queue.length)+'</span></div><div class="quiz-toolbar-actions">'+sessionClockMarkup()+btn('Finish session','finish','small ghost')+'</div></div><div class="quiz-stats"><div class="quiz-stat"><small>Session XP</small><strong class="mono">'+fmt(session.xp)+'</strong></div><div class="quiz-stat combo"><small>Combo</small><strong>'+session.combo+'×</strong></div><div class="quiz-stat"><small>Answered</small><strong>'+completed+'</strong></div></div><article class="card quiz-card"><div class="question-meta">'+badge(KIND_NAMES[q.kind],'active')+'<span class="section-name">'+esc(safeHeading(t.title))+' · '+esc(safeHeading(q.section))+'</span></div><h1 class="question-title" id="question-title">'+esc(q.kind==='evidence'&&!f?visibleGiven(q.prompt,[q.id]):q.prompt).replace(/\n\n/g,'</h1><p class="analysis-evidence">').replace(/<p class="analysis-evidence">([\s\S]+)$/,'<p class="analysis-evidence">$1</p>')+(q.prompt.includes('\n\n')?'':'</h1>')+'<form id="answer-form" aria-labelledby="question-title">'+controls+(!f&&['analysis','judgement'].includes(q.kind)?'<small class="keyboard-help">A–D to choose · Enter to check</small>':'')+feedback+'<div class="question-actions">'+actions+'</div></form></article><div class="quiz-bottom"><span>'+(session.settings.mode==='speedrun'?'Timed · ':'')+'Progress saves after each answer</span><span>'+(session.settings.mode==='spaced'?'Continuous review':Math.round((session.index+1)/session.queue.length*100)+'% of this selection')+'</span></div></div>';
+ return reviewHud()+'<div class="quiz-wrap"><div class="quiz-toolbar"><div>'+badge(MODES.find(x=>x.id===session.settings.mode)?.name||'Practice','active')+'<span class="section-name">Question '+(session.index+1)+(session.settings.mode==='spaced'?'':' of '+session.queue.length)+'</span></div><div class="quiz-toolbar-actions">'+sessionClockMarkup()+pauseControl()+btn('Finish session','finish','small ghost')+'</div></div><div class="quiz-stats"><div class="quiz-stat"><small>Session XP</small><strong class="mono">'+fmt(session.xp)+'</strong></div><div class="quiz-stat combo"><small>Combo</small><strong>'+session.combo+'×</strong></div><div class="quiz-stat"><small>Answered</small><strong>'+completed+'</strong></div></div><article class="card quiz-card"><div class="question-meta">'+badge(KIND_NAMES[q.kind],'active')+'<span class="section-name">'+esc(safeHeading(t.title))+' · '+esc(safeHeading(q.section))+'</span></div><h1 class="question-title" id="question-title">'+esc(q.kind==='evidence'&&!f?visibleGiven(q.prompt,[q.id]):q.prompt).replace(/\n\n/g,'</h1><p class="analysis-evidence">').replace(/<p class="analysis-evidence">([\s\S]+)$/,'<p class="analysis-evidence">$1</p>')+(q.prompt.includes('\n\n')?'':'</h1>')+'<form id="answer-form" aria-labelledby="question-title">'+controls+(!f&&['analysis','judgement'].includes(q.kind)?'<small class="keyboard-help">A–D to choose · Enter to check</small>':'')+feedback+'<div class="question-actions">'+actions+'</div></form></article><div class="quiz-bottom"><span>'+(session.settings.mode==='speedrun'?'Timed · ':'')+'Progress saves after each answer</span><span>'+(session.settings.mode==='spaced'?'Continuous review':Math.round((session.index+1)/session.queue.length*100)+'% of this selection')+'</span></div></div>';
 }
 function finishSession(reason='manual'){
  if(!session){navigate('setup');return;}
- if(session.settings.mode==='speedrun'&&Date.now()>=session.deadline)reason='time';
+ if(session.settings.mode==='speedrun'&&speedRemaining(session)<=0)reason='time';
  stopSpeedTimer();finishElapsed(session);finishSpecial(session,reason);
  store.records.bestSessionXP=Math.max(store.records.bestSessionXP,session.xp);syncAchievements();persist();
  lastSummary={...session};session=null;page='summary';render();window.ChronicleCloud?.onPage('summary');window.scrollTo(0,0);
 }
 function nextQuestion(){
- if(!session||speedExpired())return;
+ if(!session||sessionPaused()||speedExpired())return;
  const unit=currentQ();
  if(unit?.kind==='development'){
   if(unit.row.active.length&&!session.rowFeedback[unit.row.id]){toast('Check or reveal the evidence first.');return;}
@@ -2070,6 +2109,7 @@ function buy(id){let item=SHOP.find(x=>x.id===id);if(!item||store.owned.includes
 function backup(){const blob=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='chronicle-progress.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Backup exported.');}
 document.addEventListener('click',event=>{
  const b=event.target.closest('[data-action]');if(!b||b.disabled)return;const action=b.dataset.action;
+ if(sessionPaused()&&!['resume-session','finish','nav'].includes(action))return;
  switch(action){
   case 'nav':navigate(b.dataset.page);break;
   case 'choose-germany':goSetup({topic:'all'});break;
@@ -2103,6 +2143,8 @@ document.addEventListener('click',event=>{
   case 'reveal-row':checkEvidenceRow(b.dataset.row,true);break;
   case 'check-filled':checkFilledRows();break;
   case 'next':nextQuestion();break;
+  case 'pause-session':pauseSession();break;
+  case 'resume-session':resumeSession();break;
   case 'finish':finishSession();break;
   case 'keep-practising':if(lastSummary)startSession(lastSummary.settings);break;
   case 'retry-missed':if(lastSummary){let retry=[...new Set(lastSummary.results.filter(r=>r.outcome!=='correct').map(r=>r.id))].map(id=>BY_ID.get(id));if(retry.length)startSession({...lastSummary.settings,mode:'mixed'},retry);}break;
@@ -2116,9 +2158,11 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('input',event=>{
  if(event.target.id==='course-search'){courseSearch=event.target.value;const el=document.getElementById('course-results');if(el)el.innerHTML=renderTopicResults();return;}
+ if(sessionPaused())return;
+ if(session&&page==='quiz'&&event.target.id==='answer-input'&&!session.feedback){session.singleAnswer=event.target.value;return;}
  const id=event.target.dataset?.gap;if(session&&currentQ()?.kind==='development'&&id){session.gapAnswers[id]=event.target.value;const row=event.target.dataset.row;if(!session.rowStarted[row])session.rowStarted[row]=Date.now();}
 });
-document.addEventListener('focusin',event=>{const row=event.target.dataset?.row;if(event.target.dataset?.gap&&session&&currentQ()?.kind==='development'&&!session.rowStarted[row])session.rowStarted[row]=Date.now();});
+document.addEventListener('focusin',event=>{const row=event.target.dataset?.row;if(event.target.dataset?.gap&&session&&!sessionPaused()&&currentQ()?.kind==='development'&&!session.rowStarted[row])session.rowStarted[row]=Date.now();});
 document.addEventListener('submit',event=>{
  if(event.target.classList?.contains('evidence-form')){event.preventDefault();checkEvidenceRow(event.target.dataset.row);}else if(event.target.id==='answer-form'){event.preventDefault();if(session?.feedback)nextQuestion();else checkAnswer();}
  if(event.target.id==='profile-form'){event.preventDefault();const n=document.getElementById('display-name').value.trim();if(n){store.name=n.slice(0,24);persist();render();toast('Display name saved.');}}
@@ -2137,6 +2181,7 @@ document.addEventListener('change',async event=>{
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&shopPreview){shopPreview=null;render();return;}
  if(event.key==='Tab'&&shopPreview&&document.querySelector){const focus=Array.from(document.querySelectorAll('.vault-dialog button:not([disabled])'));if(focus.length&&(event.shiftKey&&document.activeElement===focus[0]||!event.shiftKey&&document.activeElement===focus[focus.length-1])){event.preventDefault();(event.shiftKey?focus[focus.length-1]:focus[0]).focus();}return;}
+ if(sessionPaused()){if(event.key==='Escape'){event.preventDefault();resumeSession();}return;}
  if(page==='quiz'&&session&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.repeat&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){
   const active=currentQ()?.kind==='development'?currentLinkedAnalysis():currentQ();
   if(active&&['analysis','judgement'].includes(active.kind)&&!session.feedback&&!speedExpired()){
@@ -2315,7 +2360,7 @@ function reviewHud(){
  const q=currentQ(),mode=session.settings.mode;
  if(mode==='spaced')return '<div class="mode-hud"><div><strong>↻ Spaced practice</strong><span class="review-count">'+esc(q?.reviewLabel||'Review')+'</span></div><span>'+fmt(session.index+1)+' challenges · '+fmt(session.results.length)+' answers</span></div>';
  if(mode==='boss')return '<div class="mode-hud boss-hud"><div><strong>♜ Boss battle</strong><span>85% accuracy + correct judgement</span></div><span>'+fmt(session.correct)+' correct of '+fmt(session.results.length)+'</span></div>';
- if(mode==='speedrun')return '<div class="mode-hud speed-hud"><div><strong>⚡ Speedrun</strong><span>'+fmt(session.correct)+' correct · '+fmt(session.results.length)+' attempted</span></div><strong role="timer" id="speed-clock" class="speed-clock">'+formatClock(Math.max(0,session.deadline-Date.now()))+'</strong></div>';
+ if(mode==='speedrun')return '<div class="mode-hud speed-hud"><div><strong>⚡ Speedrun</strong><span>'+fmt(session.correct)+' correct · '+fmt(session.results.length)+' attempted</span></div><strong role="timer" id="speed-clock" class="speed-clock">'+formatClock(speedRemaining(session))+'</strong></div>';
  return '';
 }
 // Count visible time in a revision session. The timer updates only its own
@@ -2327,18 +2372,18 @@ function formatElapsed(ms){
 function sessionElapsed(s=session,now=Date.now()){
  if(!s)return 0;
  if(Number.isFinite(s.finishedElapsedMs))return s.finishedElapsedMs;
- if(s.settings.mode==='speedrun')return Math.max(0,Math.min(s.settings.duration*1000,now-(s.deadline-s.settings.duration*1000)));
+ if(s.settings.mode==='speedrun')return Math.max(0,Math.min(s.settings.duration*1000,s.settings.duration*1000-speedRemaining(s,now)));
  return Math.max(0,(s.elapsedMs||0)+(s.visibleSince==null?0:now-s.visibleSince));
 }
 function sessionClockMarkup(){
  if(!session||session.settings.mode==='speedrun')return '';
- return '<span class="session-clock" title="Time spent in this session. Pauses when the tab is hidden."><span>Elapsed</span> <strong role="timer" aria-label="Elapsed revision time" id="elapsed-clock">'+formatElapsed(sessionElapsed())+'</strong></span>';
+ return '<span class="session-clock" title="Active revision time. Pauses manually or when the tab is hidden."><span>Elapsed</span> <strong role="timer" aria-label="Elapsed revision time" id="elapsed-clock">'+formatElapsed(sessionElapsed())+'</strong></span>';
 }
 let elapsedTimer=null;
 function stopElapsedTimer(){if(elapsedTimer!==null){clearTimeout(elapsedTimer);elapsedTimer=null;}}
 function tickElapsed(){
  stopElapsedTimer();
- if(!session||page!=='quiz'||session.settings.mode==='speedrun')return;
+ if(!session||page!=='quiz'||sessionPaused()||session.settings.mode==='speedrun')return;
  const clock=document.getElementById('elapsed-clock');if(clock)clock.textContent=formatElapsed(sessionElapsed());
  if(session.visibleSince!=null&&!document.hidden)elapsedTimer=setTimeout(tickElapsed,500);
 }
@@ -2347,24 +2392,63 @@ function pauseElapsed(s=session,now=Date.now()){
 }
 function finishElapsed(s){s.finishedElapsedMs=sessionElapsed(s);s.visibleSince=null;stopElapsedTimer();}
 document.addEventListener('visibilitychange',()=>{
- if(!session||page!=='quiz'||session.settings.mode==='speedrun')return;
+ if(!session||page!=='quiz'||sessionPaused()||session.settings.mode==='speedrun')return;
  if(document.hidden)pauseElapsed();else if(session.visibleSince==null)session.visibleSince=Date.now();
  tickElapsed();
 });
+function sessionPaused(s=session){return !!s&&s.pausedAt!=null;}
+function speedRemaining(s=session,now=Date.now()){
+ return s?Math.max(0,s.deadline-(sessionPaused(s)?s.pausedAt:now)):0;
+}
+function pauseControl(){return btn('Ⅱ Pause','pause-session','small ghost pause-control','id="session-pause" aria-label="Pause session"');}
+function renderPausedSession(){
+ const speed=session.settings.mode==='speedrun';
+ const mode=MODES.find(x=>x.id===session.settings.mode)?.name||'Practice';
+ const time=speed?formatClock(speedRemaining(session)):formatElapsed(sessionElapsed(session));
+ return '<div class="quiz-wrap pause-wrap"><section class="card pause-card" aria-labelledby="pause-title"><div class="pause-symbol" aria-hidden="true">Ⅱ</div><p class="smallcaps">'+esc(mode)+'</p><h1 id="pause-title">Session paused</h1><div class="pause-time" aria-label="'+(speed?'Time remaining: ':'Active revision time: ')+time+'"><strong>'+time+'</strong><small>'+(speed?'Time remaining':'Active revision time')+'</small></div><p class="muted">Take a break. Your answers and progress will be here when you resume.</p><div class="pause-actions">'+btn('Resume session →','resume-session','primary','id="resume-session"')+btn('Finish session','finish','ghost')+'</div></section></div>';
+}
+function pauseSession(){
+ if(!session||page!=='quiz'||sessionPaused()||speedExpired())return;
+ // Input events maintain the current draft, including standalone speedrun input.
+ // Capture the live input as well before its DOM is replaced.
+ if(currentQ()?.kind==='evidence'&&!session.feedback){
+  const input=document.querySelector?.('#answer-input');
+  if(input)session.singleAnswer=input.value;
+ }
+ const now=Date.now();pauseElapsed(session,now);session.pausedAt=now;
+ stopSpeedTimer();stopElapsedTimer();render();
+ document.getElementById('resume-session')?.focus({preventScroll:true});
+}
+function resumeSession(){
+ if(!session||page!=='quiz'||!sessionPaused())return;
+ const now=Date.now(),delay=Math.max(0,now-session.pausedAt);
+ // Move the scoring start times forward too, so paused time does not remove
+ // quick-recall XP or count toward the fastest-answer record.
+ session.questionStarted+=delay;
+ for(const id of Object.keys(session.rowStarted||{}))session.rowStarted[id]+=delay;
+ if(session.settings.mode==='speedrun')session.deadline+=delay;
+ session.pausedAt=null;
+ if(session.settings.mode!=='speedrun'&&!document.hidden)session.visibleSince=now;
+ render();
+ if(session.settings.mode==='speedrun')tickSpeed();else tickElapsed();
+ const u=currentQ();
+ const id=!session.feedback&&u?.kind==='evidence'?'answer-input':u?.kind==='development'&&session.phase==='evidence'?'gap-'+u.row.active[0]:'session-pause';
+ document.getElementById(window.innerWidth>850?id:'session-pause')?.focus({preventScroll:true});
+}
 function formatClock(ms){const seconds=Math.max(0,Math.ceil(ms/1000));return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');}
 let speedTimer=null;
 function stopSpeedTimer(){if(speedTimer!==null){clearTimeout(speedTimer);speedTimer=null;}}
 function speedExpired(){
- if(!session||session.settings.mode!=='speedrun'||Date.now()<session.deadline)return false;
+ if(!session||sessionPaused()||session.settings.mode!=='speedrun'||speedRemaining(session)>0)return false;
  finishSession('time');return true;
 }
 function tickSpeed(){
  stopSpeedTimer();
- if(!session||session.settings.mode!=='speedrun'||page!=='quiz')return;
+ if(!session||sessionPaused()||session.settings.mode!=='speedrun'||page!=='quiz')return;
  if(speedExpired())return;
  const clock=document.getElementById('speed-clock');
- if(clock){clock.textContent=formatClock(session.deadline-Date.now());}
- speedTimer=setTimeout(tickSpeed,Math.min(250,Math.max(1,session.deadline-Date.now())));
+ if(clock){clock.textContent=formatClock(speedRemaining(session));}
+ speedTimer=setTimeout(tickSpeed,Math.min(250,Math.max(1,speedRemaining(session))));
 }
 function speedRecordKey(settings){return settings.topic+'|'+settings.duration;}
 function finishSpecial(s,reason){
