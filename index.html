@@ -1255,6 +1255,46 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .scope-matrix-theme{font-size:11px;line-height:1.3}
  .spaced-group-grid .scope-toggle{min-height:0;flex-direction:row;align-items:center}
 }
+
+/* Explicit essay-plan context and cumulative, selection-specific coverage. */
+.dev-breadcrumb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:14px 0 10px}
+.dev-breadcrumb .dev-course{font-size:12px;color:var(--muted);font-weight:600}
+.dev-plan-name{font:700 clamp(17px,2vw,21px)/1.35 var(--body-font);color:var(--text);overflow-wrap:anywhere}
+.quiz-card .question-meta{align-items:flex-start;gap:10px;flex-wrap:wrap}
+.standalone-plan{display:grid;gap:4px;min-width:0}
+.standalone-plan strong{font-size:17px;line-height:1.35;color:var(--text)}
+.standalone-plan span{font-size:13px;color:var(--muted)}
+.coverage-tracker{display:grid;gap:7px;min-width:0;padding:12px 16px;border:1px solid var(--line);background:var(--surface);border-radius:3px}
+.coverage-session{max-width:900px;margin:0 auto 12px}
+.coverage-setup{margin:14px 0 10px;padding:12px}
+.coverage-top,.coverage-details{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.coverage-top strong{font-size:13px}
+.coverage-percent{color:var(--accent);font-variant-numeric:tabular-nums}
+.coverage-details{font-size:12px;color:var(--muted)}
+.coverage-tracker small{font-size:11px;color:var(--muted);line-height:1.4}
+.coverage-tracker .progress-track{height:5px}
+.coverage-milestone{max-width:650px;margin:32px auto;padding:clamp(18px,3vw,34px);text-align:center;border-radius:4px}
+.coverage-check{width:56px;height:56px;border:1px solid var(--green);color:var(--green);border-radius:50%;display:grid;place-items:center;font-size:30px;margin:0 auto 16px}
+.coverage-milestone h1{font-family:var(--editorial);font-weight:400;font-size:clamp(28px,4vw,39px);margin:0 0 8px}
+.coverage-milestone p{max-width:53ch;margin:10px auto 18px;line-height:1.55}
+.coverage-milestone .coverage-tracker{text-align:left;margin:20px 0 16px}
+.coverage-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.coverage-metrics>div{display:grid;gap:5px;min-width:0}
+.coverage-metrics strong{font-size:24px;color:var(--text)}
+.coverage-metrics small{font-size:12px;color:var(--muted)}
+.coverage-actions{display:grid;gap:9px}
+.coverage-summary{margin-bottom:12px}
+@media(max-width:600px){
+ .dev-breadcrumb{margin:10px 0 7px;gap:2px}
+ .dev-plan-name{font-size:17px}
+ .coverage-tracker{padding:9px 12px;gap:5px}
+ .coverage-session{margin-bottom:8px}
+ .coverage-top strong,.coverage-details{font-size:11px}
+ .coverage-milestone{margin:12px auto}
+ .coverage-metrics{gap:6px}
+ .coverage-metrics strong{font-size:20px}
+ .coverage-metrics small{font-size:11px}
+}
 </style>
 <!-- Historical image credits and image licence:
 Germany — Brandenburg Gate from the east, Berlin, 1928. Photograph by Albert Radtke, Family Archives Norbert Radtke; used under CC BY-SA 3.0 (also marked public domain on Commons). Original fetched image is unaltered; displayed cropped and warm-monochrome graded using CSS. Source: https://commons.wikimedia.org/wiki/File:Berlin-Brandenburger_Tor-1928.jpg
@@ -1336,7 +1376,7 @@ const SCOPES=[
 ...['Liberal Italy','Rise of Fascism','Fascist dictatorship','War & collapse'].map((era,i)=>({id:'i-era-'+i,title:era,course:'italy',era})),
 ...['Liberal government & WWI','Rise & consolidation of Fascism','Regime, society & economy','Foreign policy & war','Collapse & democracy'].map((theme,i)=>({id:'i-theme-'+i,title:theme,course:'italy',theme}))
 ];
-const BROWSER_VERSION='2.11.3';
+const BROWSER_VERSION='2.11.4';
 const REVIEW_DAY=86400000,REVIEW_INTERVALS=[1,3,7,14,30],FAST_REVIEW_INTERVALS=[2,5,10,21,45];
 // 13 new, 4 mistake and 3 random slots in each 20-development cycle.
 const REVIEW_MIX=['new','new','random','new','mistake','new','new','new','mistake','new','random','new','new','mistake','new','new','random','new','mistake','new'];
@@ -1348,6 +1388,9 @@ const HISTORIAN_RANKS=[{level:1,name:'Apprentice',glyph:'✧'},{level:5,name:'Re
 const DEVELOPMENTS=BANK.developments||[];
 const DEV_BY_TOPIC=new Map(TOPICS.map(t=>[t.id,DEVELOPMENTS.filter(d=>d.topic===t.id)]));
 const DEV_BY_ID=new Map(DEVELOPMENTS.map(d=>[d.id,d]));
+// Context-only headings anchored to the original evidence; no question IDs or content changed.
+const CONTEXT_HEADINGS=Object.freeze({"t-01-s1r4":"Noble loyalties at the Battle of Bosworth","t-01-s2r4":"Henry VII's rewards for loyalty after Bosworth","t-02-s1r1":"Simnel's assumed identity","t-02-s1r2":"The Earl of Lincoln's involvement in Simnel's conspiracy","t-02-s1r3":"Former supporters of Richard III in Simnel's conspiracy","t-02-s1r4":"Henry VII's response to Simnel's claim","t-02-s2r1":"Burgundian support for Simnel's invasion","t-02-s2r2":"Simnel's coronation in Dublin","t-02-s3r1":"The Yorkist army at the Battle of Stoke","t-02-s3r2":"Henry VII's army at the Battle of Stoke","t-02-s3r3":"The battle that ended Simnel's challenge","t-02-s3r4":"Immediate outcomes of the Battle of Stoke","t-02-s3r5":"Henry VII's response after the Battle of Stoke","t-03-s1r1":"Warbeck's assumed identity","t-03-s1r2":"The difficulty of disproving Warbeck's claim","t-03-s1r3":"Disloyalty within Henry VII's household during Warbeck's challenge","t-03-s2r3":"Henry VII's trade response to Burgundian backing for Warbeck","t-03-s2r5":"Duration of Warbeck's challenge and foreign support","t-03-s3r1":"Warbeck's landing attempt at Deal","t-03-s3r2":"Scottish backing for Warbeck's invasion of northern England","t-03-s3r3":"Warbeck's final attempt in Cornwall","t-03-s3r4":"The end of Warbeck's challenge","t-03-s3r5":"The fate of Warbeck and the real Earl of Warwick","t-04-s3r5":"Henry VII's peace settlement with Scotland after Warbeck","t-06-s1r4":"Religious symbolism of the Pilgrimage of Grace","t-06-s4r3":"Opposition to royal advisers in the religious rebellions","t-06-s4r4":"Dynastic grievances in the religious rebellions","t-07-s2r3":"Robert Aske's organisation of the Pilgrimage of Grace","t-07-s3r2":"Henry VIII's response to the Lincolnshire Rising","t-07-s3r3":"The Pilgrimage of Grace and northern royal authority","t-07-s4r4":"The disbanding of the Pilgrimage of Grace","t-07-s5r3":"Why Bigod’s renewed rising failed","t-08-s2r4":"Restoration of monasteries during the religious rebellions","t-09-s2r2":"Government strategy during the Doncaster negotiations","t-11-s1r4":"Kett's rebels and local officials","t-11-s3r2":"Foreign wars and the government's response to Kett's Rebellion","t-12-s2r3":"The Mousehold Heath rebels' demands","t-13-s1r4":"Military disadvantages of Kett's rebels","t-14-s2r3":"The proposed Norfolk marriage and the Northern Earls","t-17-s1r2":"Mobilisation for the Northern Earls' Revolt","t-17-s2r3":"The Northern Earls' advance and challenge to royal authority","t-17-s2r4":"Political limitations of the Northern Earls' capture of Durham","t-18-s1r3":"The Northern Earls' failure to gain control of the North","t-18-s3r1":"Elizabeth's protection of Mary, Queen of Scots, during the Northern Earls' Revolt","t-20-s1r2":"Repression of the Northern Earls' Revolt","t-20-s2r3":"Changes to northern government following the revolt","t-20-s3r3":"Elizabethan recusancy penalties","t-20-s3r4":"Elizabethan legislation against Catholic priests","t-21-s1r2":"Hugh Roe O'Donnell's alliance with O'Neill","t-21-s3r1":"Spain's support for the Irish rebellion","t-24-s3r4":"Elizabeth I's response to the monopolies crisis","t-29-s2r4":"Changes to the principal secretaryship after Cromwell","t-30-s2r2":"The Pilgrimage of Grace and regional military administration","t-33-s1r4":"Edward VI's Protestant doctrinal settlement","t-34-s3r3":"Elizabethan religious enforcement in northern government","t-35-s3r1":"Religious opposition to the Elizabethan settlement","t-35-s3r3":"Elizabethan recusancy fines","t-36-s1r4":"Royal government at Ludlow before the Laws in Wales Acts","t-36-s2r2":"The first Laws in Wales Act and Marcher jurisdictions","t-36-s3r1":"Judicial administration under the second Laws in Wales Act","t-37-s1r4":"Welsh representation in the Tudor Commons","t-38-s1r2":"Grammar schools and the spread of literacy","t-38-s3r4":"Elizabethan poor relief administration","t-39-s1r4":"Henry VII's measures against corrupt jurors and offenders","t-42-s1r4":"Restoration of the Earl of Surrey's position under Henry VII","weimar-armistice":"Germany's withdrawal from the First World War","weimar-pact":"The provisional government's relationship with the army","flaws-kapp":"The army's response to the right-wing coup","government-reichstag":"Parliamentary law-making under the Nazi dictatorship","g-08-s2r4":"The federal presidency under the Basic Law","g-10-s3r2":"The Grand Coalition's economic recovery policy","g-10-s3r4":"Extra-parliamentary opposition under the Grand Coalition","g-11-s2r2":"Schmidt's response to the German Autumn","g-12-s1r3":"The military restrictions of the Treaty of Versailles","g-12-s3r4":"Nazi electoral support during Weimar stabilisation","g-13-s2r3":"The Nazi coup attempt during the hyperinflation crisis","g-13-s2r4":"Hitler's change of strategy after the Munich Putsch","g-14-s2r1":"The republic's legal response to Rathenau's assassination","g-15-s1r1":"Support for democratic parties in the first national election","g-15-s3r2":"Changing Communist electoral support during the Depression","g-17-s2r4":"The effect of wartime defeats on Hitler's image","g-18-s3r2":"Opposition among military leaders during the war","g-20-s1r3":"Military opposition before the outbreak of war","g-20-s2r1":"Resistance networks within military intelligence","g-20-s3r4":"Repression after the failed military conspiracy","g-22-s1r2":"The Protestant clergy's opposition to state interference","g-22-s1r3":"The Confessing Church's statement of opposition","g-22-s3r1":"Jehovah's Witnesses and refusal of Nazi demands","g-22-s3r2":"Underground activity by Jehovah's Witnesses","g-24-s2r2":"Soviet demands concerning Berlin","g-25-s2r4":"The German Autumn and the FRG's internal security crisis","g-25-s2r5":"Federal Republic's response to the German Autumn","g-25-s3r2":"Opposition to NATO nuclear weapons policy","g-27-s3r3":"Anti-terrorism legislation during the German Autumn","g-27-s3r4":"Specialist policing during the German Autumn","g-28-s1r4":"Weimar government finances during the inflation crisis","g-29-s3r4":"Limits of Weimar stabilisation under Stresemann","g-30-s2r2":"The capacity of Weimar unemployment insurance before the Depression","g-30-s2r6":"Communist electoral support as unemployment rose","g-31-s1r2":"The effect of hyperinflation on savings and incomes","g-33-s2r1":"The aims of Nazi economic self-sufficiency","g-33-s3r2":"Nazi spending on rearmament before the war","g-33-s3r4":"The Four Year Plan and the outbreak of war","g-35-s1r3":"Speer's changes to wartime industrial production","g-36-s1r3":"Post-war housing shortages in West Germany","g-36-s1r4":"Breakdown of the currency in occupied Germany","g-37-s1r2":"International demand during the West German economic miracle","g-37-s3r2":"Household consumer goods during the economic miracle","g-37-s3r3":"West German housing programmes after the war","g-37-s3r4":"Migrant workers' housing during the economic miracle","g-38-s1r2":"Federal Republic's economic targets after the recession","g-38-s3r3":"Privatisation under Kohl","g-39-s1r1":"The proposal for European coal and steel cooperation","g-39-s1r2":"The creation of the European Coal and Steel Community","g-39-s3r1":"European monetary cooperation","g-39-s3r2":"West Germany's role in the European Monetary System","g-39-s3r3":"The European internal market","g-40-s3r3":"Employment restrictions on married women under Weimar","g-42-s1r2":"Weimar primary education reform","g-42-s1r4":"Citizenship education under the Weimar Constitution","g-43-s1r3":"Citizenship law and immigration in Weimar Germany","g-46-s1r1":"Creation of the Reich Chamber of Culture","g-46-s2r2":"Nazi pressure on the Bauhaus","g-47-s1r4":"Expropriation of Jewish-owned businesses","g-48-s2r1":"Nazi ideology and the war in the east","g-49-s1r1":"Traditional cultural values in the early Federal Republic","g-49-s3r3":"Generational protest in the Federal Republic","g-51-s1r3":"Legal reform of marriage and property rights in the FRG","g-51-s2r3":"Barriers to women's employment in the Federal Republic","g-52-s1r2":"Representation of Jewish communities in the FRG","g-55-s2r4":"Germany's strategic position after the Nazi–Soviet Pact","g-56-s1r4":"Collective security after the Manchurian and Abyssinian crises","g-56-s2r1":"Mussolini's stance on Austrian independence","g-58-s1r3":"Evidence for Hitler's military and territorial ambitions","g-58-s3r2":"Britain's commitment to Poland before the war","i-01-s1r3":"Limited suffrage in Liberal Italy","i-01-s4r1":"Industrial constraints on Italy's Great Power ambitions","i-02-s1r3":"Giolitti's approach to social reform","i-02-s3r2":"Giolitti's reform of life insurance","i-06-s3r1":"The growth of Socialist electoral support after the war","i-07-s1r4":"Local leadership of Fascist squads","i-08-s1r4":"The early Fascists' electoral performance","i-10-s3r2":"Mussolini's electoral coalition in 1924","i-11-s3r4":"Trade union control under the Fascist dictatorship","i-12-s1r4":"Mussolini's personal control of government decisions","i-12-s2r4":"Relationship between Mussolini and Fascist Party officials","i-13-s1r3":"Fascist youth organisation and indoctrination","i-13-s3r1":"Fascist leisure organisation for workers","i-13-s3r4":"Limitations of Fascist cultural indoctrination","i-14-s1r2":"The Fascist regime's special court for opponents","i-15-s2r2":"Land reclamation around Rome","i-15-s2r4":"Fascist control of industrial relations","i-16-s3r4":"The effectiveness of Fascist population policies","i-18-s2r2":"The settlement of the Fiume dispute","i-22-s2r3":"The dependence of the Salò Republic on Germany"});
+const DEV_FOR_QUESTION=new Map(DEVELOPMENTS.flatMap(d=>[...EVIDENCE_ROWS.get(d.rowId).gaps,d.analysisId,...(d.extraAnalysisIds||[])].filter(Boolean).map(id=>[id,d])));
 const topicOrder=(a,b)=>{const ea=['Weimar Republic','Nazi Germany','Federal Republic','Historical interpretations'],eb=['Henry VII','Henry VIII','Edward VI','Elizabeth I','Tudor government'],ec=['Liberal Italy','Rise of Fascism','Fascist dictatorship','War & collapse'];return a.course.localeCompare(b.course)||(a.course==='germany'?ea.indexOf(a.era)-ea.indexOf(b.era):a.course==='italy'?ec.indexOf(a.era)-ec.indexOf(b.era):eb.indexOf(a.era)-eb.indexOf(b.era))||Number(a.year)-Number(b.year)||a.sourceNumber-b.sourceNumber};
 function scopeTopics(id){const sc=SCOPES.find(x=>x.id===id);return TOPICS.filter(t=>id==='all-courses'||t.id===id||sc&&sc.course===t.course&&(!sc.era||sc.era===t.era)&&(!sc.theme||sc.theme===t.theme)&&(!sc.planIds||sc.planIds.includes(t.id)));}
 function courseInfo(id){return COURSES.find(c=>c.id===id)||COURSES[0];}
@@ -1823,6 +1866,20 @@ function recallPeriod(period,ids){
  // year of a date gap even if the second year is not written in full.
  return ids.some(id=>{const spec=BY_ID.get(id)?.spec;return spec?.type==='date'||spec?.type==='range'&&spec.lo>=1400&&spec.hi<=2100;})?'':recallHeading(period,ids,'');
 }
+// Prefer a curated event anchor, a source's explicit noun-phrase label,
+// or the section. Never print the old machine-truncated evidence fragment.
+function developmentContext(unit,active=[]){
+ const d=DEV_BY_ID.get(unit.sourceDevId||unit.id)||unit,r=EVIDENCE_ROWS.get(d.rowId||unit.row?.id),t=TOPIC_BY_ID.get(d.topic);
+ const clean=(label,fallback='')=>{if(!active.length)return String(label||fallback);const safe=[fallback,'Selected topic','Revision',''].find(x=>!recallMaskSpans(x,active,true).length);return recallHeading(label,active,safe);};
+ const plan=clean(t?.title,'Selected topic'),section=clean(d.section,'Revision topic');
+ const whole=r?.parts.map(p=>p.text??gapAnswer(p.gap)).join('')||'';
+ const sourceLabel=whole.match(/^([^–—:]{2,78})(?:\s+[–—]\s+|:\s+)/u)?.[1]?.trim()||'';
+ const descriptive=label=>!!label&&label.length<=72&&!/^\s*\d|^(?:this|these|they|he|she|it|however|following|after|before|forced|allowed|introduced|established|demonstrated|increased|reduced)\b/i.test(label)&&!/\b(?:and|or|but|of|the|to|with|by|at|from|for|under|in|that|only)\s*$/i.test(label)&&!/[,.!?]\s*$/.test(label);
+ const prefix=sourceLabel.replace(/\s*\((?:[^)]*\d[^)]*)\)\s*$/,'').trim();
+ const oldTitle=String(d.title||'').trim();
+ const title=CONTEXT_HEADINGS[r?.id]||(descriptive(prefix)?prefix:descriptive(oldTitle)&&wordTokens(oldTitle).length<=4?oldTitle:d.section);
+ return {plan,section,title:clean(title,section==='Revision topic'?'Recall the development':section),period:active.length?recallPeriod(t?.period||'',active):t?.period||''};
+}
 function contextualGroup(row,ids){
  if(ids.length<=1)return true;
  if(ids.length>3)return false;
@@ -2142,7 +2199,7 @@ function renderSetup(){
  const response=analysisResponseId(setup.analysisResponse);
  const responseControl=WRITTEN_MODES.has(mode)?'<div class="difficulty-field"><div class="field-label">Analysis response</div><div class="difficulty-options analysis-response-options" role="group" aria-label="Analysis response">'+[['choice','Multiple choice','Select the strongest explanation'],['written','Write &amp; compare','Recall your own analysis, then self-check']].map(([id,name,desc])=>'<button type="button" class="difficulty-option '+(response===id?'selected':'')+'" aria-pressed="'+(response===id)+'" data-action="analysis-response" data-response="'+id+'"><strong>'+name+'</strong><small>'+desc+'</small></button>').join('')+'</div><small class="muted difficulty-note">'+(response==='written'?'Compare against the model answer and mark your own recall. Equivalent wording is fine.':'Quick, automatically marked analysis. Choose Evidence only above to focus on facts without analysis.')+'</small></div>':mode==='boss'||mode==='speedrun'?'<p class="muted difficulty-note">Scored challenges keep automatically marked answers for comparable records.</p>':'';
  const timed=mode==='speedrun'?'<div><div class="field-label">Duration</div><div class="segmented" role="group" aria-label="Speedrun duration">'+[60,180,300].map(d=>'<button class="'+(setup.duration===d?'selected':'')+'" data-action="speed-duration" data-duration="'+d+'">'+d/60+' min</button>').join('')+'</div></div>':'';
- const details=mode==='spaced'?'<div class="review-counts">'+reviewStatus(spacedPool(scope))+'</div><p class="muted">About 65% new content, 20% recent mistakes and 15% random recall of previous material, while all are available. With no mistakes, aim for 85% new and 15% random recall. Correct answers can be sampled again in the same session after 15 more developments, or 25 after fast recall. No fixed daily schedule.</p><button type="button" class="btn small ghost block" data-action="nav" data-page="profile">Restart spaced practice…</button>':mode==='boss'?'<div class="info-line"><span>♜</span><div><strong>Earn the trophy</strong>Complete the whole plan with at least 85% correct and the correct overall judgement.</div></div>':mode==='speedrun'?'<div class="info-line"><span>⚡</span><div><strong>Personal best</strong>'+fmt(store.speedRecords[speedRecordKey(setup)]?.correct||0)+' correct in '+setup.duration/60+' min. Each recall point appears once per run.</div></div>':'';
+ const details=mode==='spaced'?coverageMarkup(coverageForQuestions(qs),'Selected essay plans','setup')+'<div class="review-counts">'+reviewStatus(spacedPool(scope))+'</div><p class="muted">About 65% new content, 20% recent mistakes and 15% random recall of previous material, while all are available. With no mistakes, aim for 85% new and 15% random recall. Correct answers can be sampled again in the same session after 15 more developments, or 25 after fast recall. No fixed daily schedule.</p><button type="button" class="btn small ghost block" data-action="nav" data-page="profile">Restart spaced practice…</button>':mode==='boss'?'<div class="info-line"><span>♜</span><div><strong>Earn the trophy</strong>Complete the whole plan with at least 85% correct and the correct overall judgement.</div></div>':mode==='speedrun'?'<div class="info-line"><span>⚡</span><div><strong>Personal best</strong>'+fmt(store.speedRecords[speedRecordKey(setup)]?.correct||0)+' correct in '+setup.duration/60+' min. Each recall point appears once per run.</div></div>':'';
  return heading('Prepare a session','Everything is unlocked.',btn('← Campaign','nav','ghost small','data-page="courses"'))+
  '<div class="setup"><section class="card setup-card"><div><label class="field-label" for="topic-select">'+(single?'Choose an essay plan':'Course, era, theme or topic')+'</label><select class="select" id="topic-select">'+optionsTopics()+'</select></div>'+renderSpacedSelector()+'<div><div class="field-label" id="mode-label">Play style</div><div class="mode-grid v4-modes" role="group" aria-labelledby="mode-label">'+MODES.map(x=>'<button type="button" class="mode-btn '+(x.id===mode?'selected':'')+'" aria-pressed="'+(x.id===mode)+'" data-action="mode" data-mode="'+x.id+'"><span class="mode-icon">'+x.icon+'</span><div><strong>'+esc(x.name)+'</strong><small>'+esc(x.desc)+'</small></div></button>').join('')+'</div></div>'+(setupOverride?'<p class="muted">Focused retry · '+qs.length+' selected recall points. Changing the topic or play style returns to the full selection.</p>':'')+orderControl+difficultyControl+responseControl+timed+btn('▶ '+('Start session · '+count),'start','primary block',qs.length?'':'disabled')+'</section><div class="setup-side"><section class="card session-preview"><div class="session-icon">'+m.icon+'</div><h2>'+esc(m.name)+'</h2><p class="muted">'+esc(selectedScopeName(setup))+'</p><div class="mt">'+masteryLine(scope,'Topic mastery')+'</div>'+details+'<div class="info-line"><span>∞</span><div><strong>'+(mode==='speedrun'?'Timed challenge':'Play at your pace')+'</strong>Progress saves automatically.</div></div><div class="info-line"><span>◉</span><div><strong>Earn cosmetics</strong>Coins reward new and due recall; style unlocks only.</div></div></section><section class="card"><h3>Want to read the original notes?</h3>'+btn('Study first →','study','block mt')+'</section></div></div>';
 }
@@ -2276,7 +2333,7 @@ function startSession(settings=setup,override=null){
  stopSpeedTimer();stopElapsedTimer();
  session={studyId:makeStudyId(),studySince:null,settings:{...settings},units:ordered,queue:ordered.map(q=>q.id),index:0,xp:0,coins:0,correct:0,close:0,wrong:0,skipped:0,combo:0,bestCombo:0,results:[],startedAt:Date.now(),elapsedMs:0,visibleSince:null,pausedAt:null,remaining:0,feedback:null,selection:null,orderItems:[],choices:[]};
  if(settings.mode==='spaced'){
-  session.reviewUnits=ordered;session.reviewShown={};session.reviewCycle=Object.create(null);session.units=[];session.queue=[];
+  session.reviewUnits=ordered;session.reviewShown={};session.reviewCycle=Object.create(null);session.units=[];session.queue=[];session.coverageIds=[...new Set(ordered.flatMap(unitRecallIds))];session.coverageAcknowledged=spacedCoverage(session).new===0;
   const first=nextReviewUnit(session);
   if(!first){session=null;toast('No recall points available in this selection. Try another topic.');return;}
   session.units.push(first);session.queue.push(first.id);
@@ -2387,7 +2444,7 @@ function reportInfo(){
  const ids=u.kind==='development'&&session.phase!=='analysis'?u.row.active:a?[a.id]:[u.id];
  const heading='Chronicle '+BROWSER_VERSION+' question report';
  const hiding=session.phase==='evidence'&&!session.rowFeedback[u.row?.id]?ids:[];
- return {heading,course:recallHeading(courseInfo(t.course).name,hiding,'Course'),topic:recallHeading(t.title,hiding,'Selected topic'),topicId:t.id,development:recallHeading(u.kind==='development'?u.title:u.section,hiding,'Recall the development'),developmentId:u.kind==='development'?u.sourceDevId||u.id:'',ids:[...ids],phase:u.kind==='development'?session.phase:u.kind,comment:''};
+ return {heading,course:recallHeading(courseInfo(t.course).name,hiding,'Course'),topic:recallHeading(t.title,hiding,'Selected topic'),topicId:t.id,development:u.kind==='development'?developmentContext(u,hiding).title:recallHeading(u.section,hiding,'Recall the development'),developmentId:u.kind==='development'?u.sourceDevId||u.id:'',ids:[...ids],phase:u.kind==='development'?session.phase:u.kind,comment:''};
 }
 function reportText(){
  if(!reportDraft)return '';
@@ -2470,10 +2527,10 @@ function renderDevelopment(){
   }
  }else if(done)analysisHTML='<div class="dev-next">'+btn(last?'View results →':'Next development →','next','primary')+'</div>';
  const bar=session.settings.mode==='spaced'?'':progressBar(session.index/session.queue.length*100,'Session progress');
- const maskedLabel=(label,fallback='')=>done?label:recallHeading(label,r.active,fallback);
- const safeSection=maskedLabel(unit.section,'Revision topic'),safeTitle=maskedLabel(unit.title,safeSection==='Revision topic'?'Recall the development':safeSection);
- const safePeriod=done?t.period:recallPeriod(t.period,r.active);
- const topicLabel='<span class="dev-course">'+esc(courseInfo(t.course).symbol+' '+maskedLabel(courseInfo(t.course).name,'Course'))+'</span><span class="dev-divider">/</span><span>'+esc(maskedLabel(t.title,'Selected topic'))+'</span>';
+ const active=done?[]:r.active,ctx=developmentContext(unit,active);
+ const safeSection=ctx.section,safeTitle=ctx.title,safePeriod=ctx.period;
+ const course=active.length?recallHeading(courseInfo(t.course).name,active,'Course'):courseInfo(t.course).name;
+ const topicLabel='<span class="dev-course">'+esc(courseInfo(t.course).symbol+' '+course)+'</span><span class="dev-plan-name">'+esc(ctx.plan)+'</span>';
  return reviewHud()+'<div class="development-shell"><header class="game-hud"><div class="hud-top"><button class="btn small ghost" data-action="finish">← Finish session</button><div class="hud-stat combo-stat"><span>Combo</span> <strong>'+session.combo+'×</strong></div><div class="hud-stat"><strong>+'+fmt(session.xp)+' XP</strong></div><div class="hud-stat coin-text">◉ '+session.coins+' coins</div>'+sessionClockMarkup()+btn('Report question','report-question','small ghost report-button')+pauseControl()+'</div><div class="hud-progress">'+bar+'<span>'+ (session.settings.mode==='spaced'?'Step '+(session.index+1):(session.index+1)+' / '+session.queue.length)+'</span></div></header><div class="dev-breadcrumb">'+topicLabel+'</div><article class="card development-card"><header class="dev-heading"><div><div class="row wrap"><span class="dev-period">'+esc(safePeriod)+'</span><span class="muted">'+esc(safeSection)+'</span></div><h1>'+esc(safeTitle)+'</h1><small>Development '+sourceIdx+' of '+topicDevs.length+' in this essay plan'+(unit.extraRound?' · Final recall':'')+'</small></div><div class="dev-steps" aria-label="Revision steps"><span class="'+(done?'step-completed':'step-active')+'">Evidence</span>'+(paired?'<i></i><span class="'+(done?'step-active':'')+'">Analysis</span>':'')+'</div></header>'+evidence+analysisHTML+'</article><footer class="dev-footer"><span>Progress saved automatically.</span><span>No time limit</span></footer></div>';
 }
 function checkEvidenceRow(id,reveal=false,quiet=false){
@@ -2516,11 +2573,13 @@ function checkFilledRows(){
 }
 
 function renderQuiz(){
+ if(session?.coverageMilestone)return renderCoverageMilestone();
  if(sessionPaused())return renderPausedSession();
  if(currentQ()?.kind==='development')return renderDevelopment();
  if(!session||!currentQ())return '<div class="empty">No active session. '+btn('Start practice','resume','primary')+'</div>';
  const q=currentQ(),f=session.feedback,t=TOPIC_BY_ID.get(q.topic),completed=session.results.length,written=writtenAnalysis(q);
  const safeHeading=value=>q.kind==='evidence'&&!f?recallHeading(value,[q.id],'Revision topic'):value;
+ const contextDev=DEV_FOR_QUESTION.get(q.id),contextLabel=contextDev?developmentContext(contextDev,q.kind==='evidence'&&!f?[q.id]:[]):null;
  let controls;
  if(q.kind==='evidence'){
   controls='<label for="answer-input" class="format-note">Answer format: <strong>'+esc(f?formatForGap(q):recallHeading(formatForGap(q),[q.id],'Answer'))+'</strong></label><input id="answer-input" class="answer-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer…" value="'+esc(f?f.submitted:session.singleAnswer)+'" '+(f?'disabled':'')+'>'+(!f?'<div class="standalone-hint">'+hintMarkup(q)+'</div>':'');
@@ -2537,7 +2596,7 @@ function renderQuiz(){
   feedback='<div id="feedback" class="feedback '+f.outcome+'" tabindex="-1" role="status" aria-live="polite"><div class="feedback-top"><strong>'+label+'</strong>'+(f.earned?'<span class="label-chip">+'+f.earned+' XP'+(f.bonus?' · +'+f.bonus+' speed':'')+'</span>':'')+'</div><p class="correct-answer">Answer: '+esc(q.answer)+'</p><p>'+esc(f.note)+'</p><p>'+esc(q.explanation)+'</p>'+(session.settings.mode==='spaced'?'<p class="muted">'+esc(reviewFeedback(q))+'</p>':'')+'</div>';
  }
  const actions=f?btn(session.settings.mode!=='spaced'&&session.index+1===session.queue.length?'View results →':'Next question →','next','primary'):written?writtenAnalysisActions():btn('Reveal answer','skip','ghost')+'<button type="submit" class="btn primary" id="check-answer" '+(!session.selection&&['analysis','judgement'].includes(q.kind)?'disabled':'')+'>Check answer</button>';
- return reviewHud()+'<div class="quiz-wrap"><div class="quiz-toolbar"><div>'+badge(MODES.find(x=>x.id===session.settings.mode)?.name||'Practice','active')+'<span class="section-name">Question '+(session.index+1)+(session.settings.mode==='spaced'?'':' of '+session.queue.length)+'</span></div><div class="quiz-toolbar-actions">'+sessionClockMarkup()+btn('Report question','report-question','small ghost report-button')+pauseControl()+btn('Finish session','finish','small ghost')+'</div></div><div class="quiz-stats"><div class="quiz-stat"><small>Session XP</small><strong class="mono">'+fmt(session.xp)+'</strong></div><div class="quiz-stat combo"><small>Combo</small><strong>'+session.combo+'×</strong></div><div class="quiz-stat"><small>Answered</small><strong>'+completed+'</strong></div></div><article class="card quiz-card"><div class="question-meta">'+badge(KIND_NAMES[q.kind],'active')+'<span class="section-name">'+esc(safeHeading(t.title))+' · '+esc(safeHeading(q.section))+'</span></div><h1 class="question-title" id="question-title">'+esc(q.kind==='evidence'&&!f?visibleGiven(q.prompt,[q.id]):q.prompt).replace(/\n\n/g,'</h1><p class="analysis-evidence">').replace(/<p class="analysis-evidence">([\s\S]+)$/,'<p class="analysis-evidence">$1</p>')+(q.prompt.includes('\n\n')?'':'</h1>')+'<form id="answer-form" aria-labelledby="question-title">'+controls+(!f&&!written&&['analysis','judgement'].includes(q.kind)?'<small class="keyboard-help">1–3 to choose · Enter to check</small>':'')+feedback+'<div class="question-actions">'+actions+'</div></form></article><div class="quiz-bottom"><span>'+(session.settings.mode==='speedrun'?'Timed · ':'')+'Progress saves after each answer</span><span>'+(session.settings.mode==='spaced'?'Continuous review':Math.round((session.index+1)/session.queue.length*100)+'% of this selection')+'</span></div></div>';
+ return reviewHud()+'<div class="quiz-wrap"><div class="quiz-toolbar"><div>'+badge(MODES.find(x=>x.id===session.settings.mode)?.name||'Practice','active')+'<span class="section-name">Question '+(session.index+1)+(session.settings.mode==='spaced'?'':' of '+session.queue.length)+'</span></div><div class="quiz-toolbar-actions">'+sessionClockMarkup()+btn('Report question','report-question','small ghost report-button')+pauseControl()+btn('Finish session','finish','small ghost')+'</div></div><div class="quiz-stats"><div class="quiz-stat"><small>Session XP</small><strong class="mono">'+fmt(session.xp)+'</strong></div><div class="quiz-stat combo"><small>Combo</small><strong>'+session.combo+'×</strong></div><div class="quiz-stat"><small>Answered</small><strong>'+completed+'</strong></div></div><article class="card quiz-card"><div class="question-meta">'+badge(KIND_NAMES[q.kind],'active')+'<div class="standalone-plan"><strong>'+esc(contextLabel?.plan||safeHeading(t.title))+'</strong><span>'+esc(contextLabel?.title||safeHeading(q.section))+'</span></div></div><h1 class="question-title" id="question-title">'+esc(q.kind==='evidence'&&!f?visibleGiven(q.prompt,[q.id]):q.prompt).replace(/\n\n/g,'</h1><p class="analysis-evidence">').replace(/<p class="analysis-evidence">([\s\S]+)$/,'<p class="analysis-evidence">$1</p>')+(q.prompt.includes('\n\n')?'':'</h1>')+'<form id="answer-form" aria-labelledby="question-title">'+controls+(!f&&!written&&['analysis','judgement'].includes(q.kind)?'<small class="keyboard-help">1–3 to choose · Enter to check</small>':'')+feedback+'<div class="question-actions">'+actions+'</div></form></article><div class="quiz-bottom"><span>'+(session.settings.mode==='speedrun'?'Timed · ':'')+'Progress saves after each answer</span><span>'+(session.settings.mode==='spaced'?'Continuous review':Math.round((session.index+1)/session.queue.length*100)+'% of this selection')+'</span></div></div>';
 }
 function finishSession(reason='manual'){
  if(!session){navigate('setup');return;}
@@ -2547,7 +2606,7 @@ function finishSession(reason='manual'){
  lastSummary={...session};session=null;page='summary';render();window.ChronicleCloud?.onPage('summary');window.scrollTo(0,0);
 }
 function nextQuestion(){
- if(!session||sessionPaused()||speedExpired())return;
+ if(!session||sessionPaused()||session.coverageMilestone||speedExpired())return;
  checkpointStudyClock();
  const unit=currentQ();
  if(unit?.kind==='development'){
@@ -2559,6 +2618,7 @@ function nextQuestion(){
   }
  }else if(!session.feedback)return;
  if(session.settings.mode==='spaced'){
+  if(openCoverageMilestone())return;
   const next=nextReviewUnit(session);
   if(!next){finishSession('complete');return;}
   session.units.push(next);session.queue.push(next.id);
@@ -2693,6 +2753,8 @@ document.addEventListener('click',event=>{
   case 'reveal-row':checkEvidenceRow(b.dataset.row,true);break;
   case 'check-filled':checkFilledRows();break;
   case 'next':nextQuestion();break;
+  case 'coverage-weak':continueFromCoverage('weak');break;
+  case 'coverage-recap':continueFromCoverage('recap');break;
   case 'pause-session':pauseSession();break;
   case 'resume-session':resumeSession();break;
   case 'finish':finishSession();break;
@@ -2739,6 +2801,7 @@ document.addEventListener('keydown',event=>{
  if(reportDraft){if(event.key==='Escape'){event.preventDefault();closeReport();}else if(event.key==='Tab'&&document.querySelectorAll){const items=Array.from(document.querySelectorAll('.report-dialog button, .report-dialog textarea'));if(items.length&&(event.shiftKey&&document.activeElement===items[0]||!event.shiftKey&&document.activeElement===items.at(-1))){event.preventDefault();(event.shiftKey?items.at(-1):items[0]).focus();}}return;}
  if(event.key==='Escape'&&shopPreview){shopPreview=null;render();return;}
  if(event.key==='Tab'&&shopPreview&&document.querySelector){const focus=Array.from(document.querySelectorAll('.vault-dialog button:not([disabled])'));if(focus.length&&(event.shiftKey&&document.activeElement===focus[0]||!event.shiftKey&&document.activeElement===focus[focus.length-1])){event.preventDefault();(event.shiftKey?focus[focus.length-1]:focus[0]).focus();}return;}
+ if(session?.coverageMilestone)return;
  if(sessionPaused()){if(event.key==='Escape'){event.preventDefault();resumeSession();}return;}
  if(page==='quiz'&&session&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.repeat&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){
   const active=currentQ()?.kind==='development'?currentLinkedAnalysis():currentQ();
@@ -2926,7 +2989,8 @@ function nextReviewUnit(s,now=Date.now()){
  // Unused mistake slots go to new material. Once new material runs out,
  // continue with a varied review mix; no endless repeats of correct points.
  let candidate;
- if(slot==='mistake')candidate=mistake||fresh||recall();
+ if(s.reviewFocus==='mistakes')candidate=mistake;
+ else if(slot==='mistake')candidate=mistake||fresh||recall();
  else if(slot==='random')candidate=recall()||fresh||mistake;
  else candidate=fresh||recall()||mistake;
  if(!candidate)return null;
@@ -2939,6 +3003,36 @@ function nextReviewUnit(s,now=Date.now()){
   const sampled=sampleRecall(projection.analysisIds.map(id=>({unit:candidate.unit,ids:[id]})),now,null,states,index);projection.analysisIds=sampled.ids;
  }
  return practiceProjection(projection,settings);
+}
+function coverageForQuestions(qs){
+ const ids=new Set(qs.filter(q=>q&&spacedEligible(q)).map(q=>q.id));let covered=0,mistakes=0,correct=0;
+ for(const id of ids){const r=reviewMark(BY_ID.get(id));if(!r.attempts)continue;covered++;if(r.lastOutcome==='correct')correct++;else mistakes++;}
+ const total=ids.size;return {total,covered,new:total-covered,mistakes,correct,percent:total?covered===total?100:Math.floor(covered/total*100):0};
+}
+function spacedCoverage(s=session){
+ const ids=s?.coverageIds||[...new Set((s?.reviewUnits||[]).flatMap(unitRecallIds))];
+ return coverageForQuestions(ids.map(id=>BY_ID.get(id)));
+}
+function coverageMarkup(c,label='Selected-plan coverage',variant='session'){
+ return '<section class="coverage-tracker coverage-'+variant+'" aria-label="'+esc(label)+'"><div class="coverage-top"><strong>'+esc(label)+'</strong><strong class="coverage-percent">'+c.percent+'%</strong></div>'+progressBar(c.percent,label)+'<div class="coverage-details"><span>'+fmt(c.covered)+' / '+fmt(c.total)+' points covered</span><span>'+(c.new?fmt(c.new)+' new remaining':c.total?'All content covered':'No recall points selected')+'</span></div>'+(variant==='setup'?'<small>Coverage counts attempted or revealed evidence and analysis, not mastery.</small>':'')+'</section>';
+}
+function renderCoverageMilestone(){
+ const c=spacedCoverage(session),correct=session.results.filter(r=>r.outcome==='correct').length,attempted=session.results.filter(r=>r.outcome!=='skipped').length;
+ return '<div class="quiz-wrap"><section class="card coverage-milestone" aria-labelledby="coverage-title"><div class="coverage-check" aria-hidden="true">✓</div><h1 id="coverage-title" tabindex="-1">All content covered!</h1><p class="muted">'+esc(selectedScopeName(session.settings))+'</p><p>You have now attempted or revealed every evidence and analysis point in this selection. Coverage is complete; mastery is separate.</p>'+coverageMarkup(c,'Selected-plan coverage','milestone')+'<div class="coverage-metrics"><div><strong>'+fmt(c.mistakes)+'</strong><small>Points to practise</small></div><div><strong>'+(attempted?Math.round(correct/attempted*100)+'%':'—')+'</strong><small>Session accuracy</small></div><div><strong>'+fmt(c.correct)+'</strong><small>Last recalled correctly</small></div></div><div class="coverage-actions">'+btn('Finish session','finish','primary block')+(c.mistakes?btn('Practise remaining weaknesses','coverage-weak','block'):'')+btn('Continue recap','coverage-recap','ghost block')+'</div><p class="muted small">Your progress is saved. You can return to recap these plans at any time.</p></section></div>';
+}
+function openCoverageMilestone(){
+ if(!session||session.coverageAcknowledged||session.coverageMilestone)return false;
+ const c=spacedCoverage(session);if(!c.total||c.new)return false;
+ session.coverageAcknowledged=true;session.coverageMilestone=true;session.coverageCompleted=true;
+ checkpointStudyClock(session,true);pauseElapsed(session);stopElapsedTimer();persist();render();document.getElementById('coverage-title')?.focus();window.scrollTo(0,0);return true;
+}
+function continueFromCoverage(focus){
+ if(!session?.coverageMilestone)return;
+ session.coverageMilestone=false;session.reviewFocus=focus==='weak'?'mistakes':null;
+ const next=nextReviewUnit(session);
+ if(!next){finishSession('complete');return;}
+ session.units.push(next);session.queue.push(next.id);session.index++;loadQuestion();beginStudyClock();if(!document.hidden)session.visibleSince=Date.now();render();window.scrollTo(0,0);tickElapsed();
+ if(window.innerWidth>850)document.getElementById(next.kind==='development'&&next.row.active.length?'gap-'+next.row.active[0]:'answer-input')?.focus();
 }
 function reviewStatus(qs){
  const r=reviewStats(qs);
@@ -2953,7 +3047,7 @@ function reviewDashboard(){
 function reviewHud(){
  if(!session)return '';
  const q=currentQ(),mode=session.settings.mode;
- if(mode==='spaced')return '<div class="mode-hud"><div><strong>↻ Spaced practice</strong><span class="review-count">'+esc(q?.reviewLabel||'Review')+'</span></div><span>'+fmt(session.index+1)+' challenges · '+fmt(session.results.length)+' answers</span></div>';
+ if(mode==='spaced')return '<div class="mode-hud"><div><strong>↻ Spaced practice</strong><span class="review-count">'+esc(q?.reviewLabel||'Review')+'</span></div><span>'+fmt(session.index+1)+' challenges · '+fmt(session.results.length)+' answers</span></div>'+coverageMarkup(spacedCoverage(session));
  if(mode==='boss')return '<div class="mode-hud boss-hud"><div><strong>♜ Boss battle</strong><span>85% accuracy + correct judgement</span></div><span>'+fmt(session.correct)+' correct of '+fmt(session.results.length)+'</span></div>';
  if(mode==='speedrun')return '<div class="mode-hud speed-hud"><div><strong>⚡ Speedrun</strong><span>'+fmt(session.correct)+' correct · '+fmt(session.results.length)+' attempted</span></div><strong role="timer" id="speed-clock" class="speed-clock">'+formatClock(speedRemaining(session))+'</strong></div>';
  return '';
@@ -2966,7 +3060,7 @@ function formatElapsed(ms){
 }
 function makeStudyId(){return (typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2)).toLowerCase();}
 function beginStudyClock(s=session,now=Date.now()){
- if(!s||document.hidden||sessionPaused(s))return;
+ if(!s||document.hidden||sessionPaused(s)||s.coverageMilestone)return;
  s.studySince=now;s.studyCourse=TOPIC_BY_ID.get(currentQ()?.topic)?.course||null;
 }
 function checkpointStudyClock(s=session,stop=false,now=Date.now()){
@@ -3001,7 +3095,7 @@ let elapsedTimer=null;
 function stopElapsedTimer(){if(elapsedTimer!==null){clearTimeout(elapsedTimer);elapsedTimer=null;}}
 function tickElapsed(){
  stopElapsedTimer();
- if(!session||page!=='quiz'||sessionPaused()||session.settings.mode==='speedrun')return;
+ if(!session||page!=='quiz'||sessionPaused()||session.coverageMilestone||session.settings.mode==='speedrun')return;
  checkpointIfDue();const clock=document.getElementById('elapsed-clock');if(clock)clock.textContent=formatElapsed(sessionElapsed());
  if(session.visibleSince!=null&&!document.hidden)elapsedTimer=setTimeout(tickElapsed,500);
 }
@@ -3010,7 +3104,7 @@ function pauseElapsed(s=session,now=Date.now()){
 }
 function finishElapsed(s){checkpointStudyClock(s,true);s.finishedElapsedMs=sessionElapsed(s);s.visibleSince=null;stopElapsedTimer();}
 document.addEventListener('visibilitychange',()=>{
- if(!session||page!=='quiz'||sessionPaused())return;
+ if(!session||page!=='quiz'||sessionPaused()||session.coverageMilestone)return;
  if(document.hidden)checkpointStudyClock(session,true);else beginStudyClock();
  if(session.settings.mode==='speedrun')return;
  if(document.hidden)pauseElapsed();else if(session.visibleSince==null)session.visibleSince=Date.now();
@@ -3106,7 +3200,8 @@ function specialSummary(s){
  }
  if(s.settings.mode==='spaced'){
   const parked=Object.values(s.reviewCycle||{}).filter(r=>r.kind==='parked'||r.kind==='retry').length;
-  return '<section class="card result-highlight"><div class="result-mark">↻</div><div><h2>Your recall progress is saved</h2><p class="muted">'+reviewStats(spacedPool(selectedQuestions(s.settings))).mistakes+' points in your mistake pool. '+(parked?parked+' missed or assisted point'+(parked===1?' stays':'s stay')+' in your mistake pool for a future session. ':'')+'Correct answers remain eligible for random recall; your new material and unfinished points remain available.</p></div></section>';
+  const c=spacedCoverage(s);
+  return '<section class="card result-highlight"><div class="result-mark">↻</div><div><h2>'+(c.total&&!c.new?'All selected content covered':'Your recall progress is saved')+'</h2><p class="muted">'+fmt(c.mistakes)+' points in your mistake pool. '+(parked?parked+' missed or assisted point'+(parked===1?' stays':'s stay')+' in your mistake pool for a future session. ':'')+(c.new?fmt(c.new)+' new points remain in this selection. ':'You can revisit these plans for consolidation. ')+(s.reviewFocus==='mistakes'&&c.mistakes?'Remaining mistakes are cooling down or parked for a future session. ':'')+'</p></div></section>'+coverageMarkup(c,'Selected-plan coverage','summary');
  }
  return '';
 }
