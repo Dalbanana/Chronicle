@@ -1319,6 +1319,48 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .papers-links .btn{font-size:12px}
 @media(max-width:850px){.papers-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.papers-row{align-items:flex-start}}
 @media(max-width:480px){.papers-catalogue{padding:15px}.papers-filters{gap:10px}.papers-field select{font-size:12px;padding:9px}.papers-links{width:100%}.papers-links .btn{padding:8px 10px}}
+
+/* The writing desk uses the same Archive typography and palette as the catalogue. */
+.planner-screen{display:grid;gap:18px;min-width:0}
+.planner-screen .page-heading{margin:0}
+.planner-screen .card{min-width:0}
+.planner-top,.planner-bottom,.planner-section-head,.planner-saved-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.planner-saved{margin-bottom:20px}
+.planner-saved h2,.planner-screen h2{font-family:var(--editorial);font-weight:400;margin:0 0 12px}
+.planner-saved-row{padding:12px 0;border-top:1px solid var(--line)}
+.planner-saved-row h3{font:400 17px/1.4 var(--editorial);margin:0 0 3px;overflow-wrap:anywhere}
+.planner-question .planner-section-head{align-items:flex-start}
+.planner-question .planner-section-head h2{flex:1 1 260px;overflow-wrap:anywhere}
+.planner-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.planner-editor{display:grid;gap:16px;min-width:0}
+.planner-bank{position:sticky;top:12px;max-height:calc(100vh - 32px);overflow:auto;scroll-margin-top:16px}
+.planner-field{display:grid;gap:6px;margin:12px 0;min-width:0;color:var(--muted);font-size:12px;font-weight:600}
+.planner-field input,.planner-field textarea,.planner-field select{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--text);font:14px/1.6 var(--body-font);padding:10px}
+.planner-field textarea{resize:vertical;min-height:65px}
+.planner-field input:focus,.planner-field textarea:focus,.planner-field select:focus{outline:1px solid var(--accent);outline-offset:1px}
+.planner-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.planner-tools .btn{font-size:12px}
+.planner-item{border-left:2px solid var(--accent);padding:10px 0 12px 12px;margin:16px 0;border-bottom:1px solid var(--line)}
+.planner-fact small,.planner-result small{font:12px/1.6 var(--number-font);color:var(--accent)}
+.planner-fact p,.planner-result p,.planner-original p{font-size:14px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap;margin:6px 0}
+.planner-result{border-top:1px solid var(--line);padding:12px 0}
+.planner-result h3{font:400 17px/1.45 var(--editorial);margin:4px 0}
+.planner-result details,.planner-original{color:var(--muted);font-size:12px;margin:8px 0}
+.planner-result summary,.planner-original summary{cursor:pointer}
+.planner-result .btn{margin-top:6px}
+.planner-recall-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.planner-recall-controls .planner-field{flex:1 1 160px;margin:0}
+#planner-recall-info{flex:1 1 200px}
+.planner-recall-info{margin-bottom:8px}
+.planner-print{display:none}
+@media(max-width:970px){.planner-layout{grid-template-columns:1fr}.planner-bank{position:static;max-height:none}}
+@media(max-width:480px){.planner-screen{gap:12px}.planner-item{padding-left:9px}.planner-tools .btn{padding:7px 10px}.planner-section-head h2{margin:0}.planner-top .small{font-size:11px}}
+@media print{
+ body:has(.planner-print){background:white!important;color:black!important}
+ body:has(.planner-print) .sidebar,body:has(.planner-print) .topbar,body:has(.planner-print) #storage-note,body:has(.planner-print) .planner-screen>:not(.planner-print),body:has(.planner-print) #toast{display:none!important}
+ body:has(.planner-print) .app,body:has(.planner-print) .main,body:has(.planner-print) .content{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+ .planner-print{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;color:black;background:white;font:11pt/1.5 Georgia,serif; margin:0}
+}
 </style>
 <!-- Historical image credits and image licence:
 Germany — Brandenburg Gate from the east, Berlin, 1928. Photograph by Albert Radtke, Family Archives Norbert Radtke; used under CC BY-SA 3.0 (also marked public domain on Commons). Original fetched image is unaltered; displayed cropped and warm-monochrome graded using CSS. Source: https://commons.wikimedia.org/wiki/File:Berlin-Brandenburger_Tor-1928.jpg
@@ -4397,7 +4439,7 @@ const LEGACY_RELEVANCE_ROWS=BANK.relevanceLegacyRows||{};
 const TOPIC_BY_ID=new Map(TOPICS.map(t=>[t.id,t]));
 // Migrate a copy of the old local profile. A stale 2.2 tab must never
 // overwrite the new IDs or difficulty history in the upgraded local profile.
-const KEY='chronicle.history.v7', V6_KEY='chronicle.history.v6', V5_KEY='chronicle.history.v5', V4_KEY='chronicle.history.v4', PREVIOUS_KEY='chronicle.history.v3', V2_KEY='chronicle.history.v2', LEGACY_KEY='chronicle.history.v1';
+const KEY='chronicle.history.v8', V7_KEY='chronicle.history.v7', V6_KEY='chronicle.history.v6', V5_KEY='chronicle.history.v5', V4_KEY='chronicle.history.v4', PREVIOUS_KEY='chronicle.history.v3', V2_KEY='chronicle.history.v2', LEGACY_KEY='chronicle.history.v1';
 const COURSES=[{id:'germany',scope:'all',name:'Germany',years:'1918–89',symbol:'▦',count:58,image:'Brandenburg Gate · 1928',imageCredit:'Albert Radtke · CC BY-SA 3.0 · archive colour treatment'},{id:'tudors',scope:'all-tudors',name:'Tudors',years:'1485–1603',symbol:'♛',count:43,image:'Hampton Court · 1897',imageCredit:'Hudson & Kearns, 1897 · public domain · archive colour treatment'},{id:'italy',scope:'all-italy',name:'Italy',years:'1911–46',symbol:'◫',count:22,image:'Vittoriano, Rome · 1913',imageCredit:'1913 postcard, Albertomos collection · public domain · archive colour treatment'}];
 // Edexcel groupings: exact bank IDs, not a broad date-only approximation.
 const TUDOR_GROUPS=[
@@ -4438,7 +4480,7 @@ const SCOPES=[
 ...['Liberal Italy','Rise of Fascism','Fascist dictatorship','War & collapse'].map((era,i)=>({id:'i-era-'+i,title:era,course:'italy',era})),
 ...['Liberal government & WWI','Rise & consolidation of Fascism','Regime, society & economy','Foreign policy & war','Collapse & democracy'].map((theme,i)=>({id:'i-theme-'+i,title:theme,course:'italy',theme}))
 ];
-const BROWSER_VERSION='2.13.5';
+const BROWSER_VERSION='2.14.0';
 const REVIEW_DAY=86400000,REVIEW_INTERVALS=[1,3,7,14,30],FAST_REVIEW_INTERVALS=[2,5,10,21,45];
 // 13 new, 4 mistake and 3 random slots in each 20-development cycle.
 const REVIEW_MIX=['new','new','random','new','mistake','new','new','new','mistake','new','random','new','new','mistake','new','new','random','new','mistake','new'];
@@ -4470,7 +4512,7 @@ function customSpacedIds(settings){
 }
 function selectedTopics(settings){const ids=customSpacedIds(settings);return ids===null?scopeTopics(settings.topic):TOPICS.filter(t=>ids.includes(t.id));}
 function selectedQuestions(settings){return selectedTopics(settings).flatMap(t=>qtopic(t.id));}
-function selectedScopeName(settings){const ids=customSpacedIds(settings);return ids===null?topicName(settings.topic):courseInfo(scopeCourse(settings.topic)).name+' · '+ids.length+' essay plans';}
+function selectedScopeName(settings){if(settings.planRecall)return courseInfo(scopeCourse(settings.topic)).name+' · Custom plan recall';const ids=customSpacedIds(settings);return ids===null?topicName(settings.topic):courseInfo(scopeCourse(settings.topic)).name+' · '+ids.length+' essay plans';}
 function validSpacedConfig(raw){
  const out={};
  for(const c of COURSES){
@@ -4671,6 +4713,38 @@ const ACHIEVEMENTS=[
 const DAILY_QUESTS=[{id:'recall',name:'Recall sprint',desc:'Recall 8 new or due evidence gaps today',key:'facts',goal:8,coins:10},{id:'analyse',name:'Think deeper',desc:'Recall 5 new or due analysis points today',key:'analysis',goal:5,coins:12},{id:'xp',name:'Daily momentum',desc:'Earn 40 XP today',key:'xp',goal:40,coins:15}];
 const DEFAULT=()=>({version:1,bankRevision:'2.1.1',xp:0,coins:0,days:[],bestCombo:0,history:{},activity:{},bossRecords:{},speedRecords:{},name:'Historian',owned:['midnight','classic-icon','classic-frame','classic-title','classic-effect','plain-background','plain-banner','no-companion'],theme:'midnight',frame:'classic-frame',title:'classic-title',icon:'classic-icon',effect:'classic-effect',background:'plain-background',banner:'plain-banner',companion:'no-companion',totalAnswered:0,achievements:[],daily:{},records:{bestSessionXP:0,fastestMs:0},preferences:{topic:'all',mode:'spaced',order:'chronological',duration:60}});
 let storageOK=true;
+// Essay plans are private profile data, independent of mastery and preferences.
+// Tombstones prevent a deleted plan reappearing when two devices combine saves.
+const essayPlanText=(v,n=3000)=>typeof v==='string'?v.slice(0,n):'';
+const essayPlanId=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{1,90}$/.test(v);
+function validEssayPlans(raw){
+ const out={};if(!raw||typeof raw!=='object'||Array.isArray(raw))return out;
+ for(const [id,p] of Object.entries(raw)){
+  if(!essayPlanId(id)||!id.startsWith('plan-')||!p||typeof p!=='object'||!Number.isSafeInteger(p.updatedAt)||p.updatedAt<1)continue;
+  if(p.deleted===true){out[id]={updatedAt:p.updatedAt,deleted:true};continue;}
+  if(!essayPlanId(p.qid)||!p.qid.startsWith('pp-'))continue;
+  const paragraphs=[];
+  for(const para of Array.isArray(p.paragraphs)?p.paragraphs:[]){
+   if(!para||!essayPlanId(para.id))continue;
+   const items=[];
+   for(const item of Array.isArray(para.items)?para.items:[]){
+    if(!item||!essayPlanId(item.id))continue;
+    if(item.devId&&typeof item.devId==='string')items.push({id:item.id,devId:essayPlanText(item.devId,160),analysis:essayPlanText(item.analysis),note:essayPlanText(item.note)});
+    else items.push({id:item.id,evidence:essayPlanText(item.evidence),analysis:essayPlanText(item.analysis),note:essayPlanText(item.note)});
+   }
+   paragraphs.push({id:para.id,title:essayPlanText(para.title,240),argument:essayPlanText(para.argument),evaluation:essayPlanText(para.evaluation),items});
+  }
+  out[id]={qid:p.qid,updatedAt:p.updatedAt,title:essayPlanText(p.title,240),wording:essayPlanText(p.wording,3000),intro:essayPlanText(p.intro),sourceNotes:essayPlanText(p.sourceNotes),conclusion:essayPlanText(p.conclusion),paragraphs};
+ }
+ return out;
+}
+function combineEssayPlans(a,b){
+ const out=validEssayPlans(a);
+ for(const [id,p] of Object.entries(validEssayPlans(b))){
+  const old=out[id];if(!old||p.updatedAt>old.updatedAt||(p.updatedAt===old.updatedAt&&(p.deleted||(!old.deleted&&JSON.stringify(p)>JSON.stringify(old)))))out[id]=p;
+ }
+ return out;
+}
 function validateStore(raw){
  const d=DEFAULT();
  if(!raw||typeof raw!=='object'||raw.version!==1)return d;
@@ -4767,17 +4841,18 @@ function validateStore(raw){
  }
  const spacedConfig=validSpacedConfig(raw.spacedConfig);
  if(Object.keys(spacedConfig).length)d.spacedConfig=spacedConfig;
+ const plans=validEssayPlans(raw.essayPlans);if(Object.keys(plans).length)d.essayPlans=plans;
  return d;
 }
 function load(){
  try{const v=localStorage.getItem(KEY);if(v)return validateStore(JSON.parse(v));
-  const previous=localStorage.getItem(V6_KEY)||localStorage.getItem(V5_KEY)||localStorage.getItem(V4_KEY)||localStorage.getItem(PREVIOUS_KEY)||localStorage.getItem(V2_KEY)||localStorage.getItem(LEGACY_KEY);if(!previous)return DEFAULT();
+  const previous=localStorage.getItem(V7_KEY)||localStorage.getItem(V6_KEY)||localStorage.getItem(V5_KEY)||localStorage.getItem(V4_KEY)||localStorage.getItem(PREVIOUS_KEY)||localStorage.getItem(V2_KEY)||localStorage.getItem(LEGACY_KEY);if(!previous)return DEFAULT();
   const migrated=validateStore(JSON.parse(previous));try{localStorage.setItem(KEY,JSON.stringify(migrated));}catch{storageOK=false;}
   return migrated;
  }catch{storageOK=false;return DEFAULT();}
 }
 let store=load();
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch{storageOK=false;} updateStorageNote();window.ChronicleClasses?.scheduleSync();window.ChronicleCloud?.changed();}
+function persist(privateOnly=false){try{localStorage.setItem(KEY,JSON.stringify(store));}catch{storageOK=false;} updateStorageNote();if(privateOnly!==true)window.ChronicleClasses?.scheduleSync();window.ChronicleCloud?.changed();}
 function updateStorageNote(){const e=document.getElementById('storage-note');e.hidden=storageOK;e.textContent=storageOK?'':'Your browser is blocking local storage. Progress will only last until this page is closed. You can export a backup in Profile.';}
 let page='home', setup={...store.preferences}, setupOverride=null, session=null, lastSummary=null, toastTimer, shopFilter='featured', shopPreview=null, shopOwnedOnly=false, courseSearch='', reportDraft=null, historyPeriod=14, historyCourse='all';
 let spacedExpanded=new Set();
@@ -5027,7 +5102,7 @@ function chooseGaps(row,mode,eligible=row.active,now=Date.now(),spaced=false){
  return row.gaps.filter(id=>chosen.includes(id));
 }
 function practiceProjection(unit,settings){
- if(unit.kind!=='development'||!RECALL_MODES.has(settings.mode))return unit;
+ if(settings.planRecall||unit.kind!=='development'||!RECALL_MODES.has(settings.mode))return unit;
  const difficulty=difficultyId(settings.difficulty);
  return {...unit,difficulty,row:{...unit.row,active:chooseGaps(unit.row,difficulty,unit.row.active,Date.now(),settings.mode==='spaced')}};
 }
@@ -5081,7 +5156,7 @@ const LEGACY_COMPLETE_BANK='2.13.0';
 const REFRESH_GAPS=new Set(BANK.gapRefreshIds||[]);
 function completeKey(){
  let owner='';
- try{for(const version of [7,6,5,4,3,2,1]){const raw=localStorage.getItem('chronicle.cloud.meta.v'+version);if(raw){owner=JSON.parse(raw)?.owner||'';break;}}}catch{}
+ try{for(const version of [8,7,6,5,4,3,2,1]){const raw=localStorage.getItem('chronicle.cloud.meta.v'+version);if(raw){owner=JSON.parse(raw)?.owner||'';break;}}}catch{}
  return 'chronicle.complete.v1.'+encodeURIComponent(owner||'local');
 }
 function readCompleteCheckpoint(){
@@ -5512,8 +5587,24 @@ function grade(q,input){
  return {outcome:'wrong',note:'Check the expected name or term. Recognised equivalent spellings are accepted.'};
 }
 function currentQ(){return session?.units?.[session.index]||null;}
-function startSession(settings=setup,override=null){
+// The planner supplies exact development IDs, not a topic-wide pool. Each
+// bank gap and linked analysis is included once in the student's plan order.
+function planRecallUnits(devIds,course,includeAnalysis=true){
+ const seen=new Set(),out=[];
+ for(const id of [...new Set(devIds)]){
+  const d=DEV_BY_ID.get(id);if(!d||TOPIC_BY_ID.get(d.topic)?.course!==course)continue;
+  const row=EVIDENCE_ROWS.get(d.rowId);if(!row)continue;
+  const active=row.gaps.filter(id=>ACTIVE_GAPS.has(id)&&!seen.has(id));
+  const linked=includeAnalysis?[d.analysisId,...(d.extraAnalysisIds||[])].filter(id=>BY_ID.get(id)?.kind==='analysis'&&!seen.has(id)):[];
+  if(!active.length&&!linked.length)continue;
+  [...active,...linked].forEach(id=>seen.add(id));
+  out.push(...completeCoverageUnits([{...d,kind:'development',row:{...row,active},analysisIds:linked}]));
+ }
+ return out;
+}
+function startSession(settings=setup,override=null,customUnits=null){
  settings={duration:60,...(store.preferences.difficulty?{difficulty:store.preferences.difficulty}:{}),...(store.preferences.analysisResponse?{analysisResponse:store.preferences.analysisResponse}:{}),...settings};
+ if(!customUnits)delete settings.planRecall;
  settings.analysisResponse=analysisResponseId(settings.analysisResponse);
  if(RECALL_MODES.has(settings.mode))settings.difficulty=difficultyId(settings.difficulty);
  if(!MODES.some(m=>m.id===settings.mode))settings.mode='spaced';
@@ -5527,9 +5618,10 @@ function startSession(settings=setup,override=null){
  if(settings.mode==='spaced'){settings.order='chronological';settings.spacedRecall=spacedRecallId(settings.spacedRecall);const ids=customSpacedIds(settings);if(ids!==null)settings.spacedTopics=ids;else delete settings.spacedTopics;}
  else{delete settings.spacedTopics;delete settings.spacedRecall;}
  const allowedTopics=new Set(selectedTopics(settings).map(t=>t.id));
- const list=playablePool(override||pool(settings),settings.mode,settings).filter(q=>allowedTopics.has(q.topic)&&(q.kind!=='evidence'||ACTIVE_GAPS.has(q.id)));if(!list.length){toast('No questions available for this selection.');return;}
- setup={...settings};setupOverride=null;store.preferences={...settings};delete store.preferences.spacedRecall;rememberSpacedSelection(settings);persist();
- let ordered=unitsFor(list,settings);if(settings.mode==='boss')ordered=fullCoverageUnits(ordered);if(!ordered.length){toast('No questions available for this selection.');return;}
+ const list=customUnits?[]:playablePool(override||pool(settings),settings.mode,settings).filter(q=>allowedTopics.has(q.topic)&&(q.kind!=='evidence'||ACTIVE_GAPS.has(q.id)));
+ if(!customUnits&&!list.length){toast('No questions available for this selection.');return;}
+ if(!customUnits){setup={...settings};setupOverride=null;store.preferences={...settings};delete store.preferences.spacedRecall;rememberSpacedSelection(settings);persist();}
+ let ordered=customUnits||unitsFor(list,settings);if(settings.mode==='boss')ordered=fullCoverageUnits(ordered);if(!ordered.length){toast('No questions available for this selection.');return;}
  stopSpeedTimer();stopElapsedTimer();
  session={studyId:makeStudyId(),studySince:null,settings:{...settings},units:ordered,queue:ordered.map(q=>q.id),index:0,xp:0,coins:0,correct:0,close:0,wrong:0,skipped:0,combo:0,bestCombo:0,results:[],startedAt:Date.now(),elapsedMs:0,visibleSince:null,pausedAt:null,remaining:0,feedback:null,selection:null,orderItems:[],choices:[]};
  if(settings.mode==='spaced'){
@@ -5880,7 +5972,7 @@ function reviewList(results,limit=10){
 function renderSummary(){
  const s=lastSummary;if(!s)return heading('Session results','No completed session yet.')+btn('Start practice','resume','primary');
  const missed=s.results.filter(r=>r.outcome!=='correct');let total=s.results.length;
- return '<div class="summary">'+specialSummary(s)+'<section class="card summary-head"><div class="summary-medal" aria-hidden="true">✦</div><h1>'+(s.settings.mode==='complete'&&completeStats(s).covered<completeStats(s).total?'Run paused':'Session complete')+'</h1><p class="muted">'+esc(selectedScopeName(s.settings))+' · '+total+' recall point'+(total===1?'':'s')+' attempted</p><div class="score-big">+'+fmt(s.xp)+' XP</div><div class="muted">+'+s.coins+' coins · Best combo '+s.bestCombo+'×</div><div class="summary-time"><span>Session time</span> <strong>'+formatElapsed(sessionElapsed(s))+'</strong></div><div class="summary-stats"><div class="summary-stat correct"><strong>'+s.correct+'</strong><small>Correct</small></div><div class="summary-stat close"><strong>'+s.close+'</strong><small>Close / assisted</small></div><div class="summary-stat wrong"><strong>'+s.wrong+'</strong><small>Incorrect</small></div></div><p class="muted mt">'+(s.results.some(r=>r.assisted)?s.results.filter(r=>r.assisted).length+' correct with hints · ':'')+(s.skipped?s.skipped+' revealed · ':'')+(s.results.some(r=>r.selfAssessed)?s.results.filter(r=>r.selfAssessed).length+' self-assessed · ':'')+'All completed answers have been saved.</p><div class="summary-actions">'+btn('Keep practising →','keep-practising','primary')+(missed.length?btn('Retry missed questions','retry-missed'):'')+btn('Return home','nav','ghost','data-page="home"')+'</div></section><section class="card"><h2>Review your misses</h2>'+reviewList(missed,s.settings.mode==='complete'?missed.length:14)+'</section><section class="card"><h3>Course mastery</h3><div class="mt">'+masteryLine(selectedQuestions(s.settings),'Selected scope')+'</div>'+btn('See topic mastery','nav','block mt','data-page="progress"')+'</section></div>';
+ return '<div class="summary">'+specialSummary(s)+'<section class="card summary-head"><div class="summary-medal" aria-hidden="true">✦</div><h1>'+(s.settings.mode==='complete'&&completeStats(s).covered<completeStats(s).total?'Run paused':'Session complete')+'</h1><p class="muted">'+esc(selectedScopeName(s.settings))+' · '+total+' recall point'+(total===1?'':'s')+' attempted</p><div class="score-big">+'+fmt(s.xp)+' XP</div><div class="muted">+'+s.coins+' coins · Best combo '+s.bestCombo+'×</div><div class="summary-time"><span>Session time</span> <strong>'+formatElapsed(sessionElapsed(s))+'</strong></div><div class="summary-stats"><div class="summary-stat correct"><strong>'+s.correct+'</strong><small>Correct</small></div><div class="summary-stat close"><strong>'+s.close+'</strong><small>Close / assisted</small></div><div class="summary-stat wrong"><strong>'+s.wrong+'</strong><small>Incorrect</small></div></div><p class="muted mt">'+(s.results.some(r=>r.assisted)?s.results.filter(r=>r.assisted).length+' correct with hints · ':'')+(s.skipped?s.skipped+' revealed · ':'')+(s.results.some(r=>r.selfAssessed)?s.results.filter(r=>r.selfAssessed).length+' self-assessed · ':'')+'All completed answers have been saved.</p><div class="summary-actions">'+(s.settings.planRecall?btn('Back to essay plan','plan-return','primary'):btn('Keep practising →','keep-practising','primary')+(missed.length?btn('Retry missed questions','retry-missed'):''))+btn('Return home','nav','ghost','data-page="home"')+'</div></section><section class="card"><h2>Review your misses</h2>'+reviewList(missed,s.settings.mode==='complete'?missed.length:14)+'</section><section class="card"><h3>Course mastery</h3><div class="mt">'+masteryLine(selectedQuestions(s.settings),'Selected scope')+'</div>'+btn('See topic mastery','nav','block mt','data-page="progress"')+'</section></div>';
 }
 function renderProgress(){
  const qs=filteredTopic(progressScope),misses=qs.filter(q=>markFor(q).attempts>0&&markFor(q).lastOutcome!=='correct').sort((a,b)=>markFor(b).lastAt-markFor(a).lastAt);
@@ -6007,6 +6099,7 @@ document.addEventListener('click',event=>{
   case 'pause-session':pauseSession();break;
   case 'resume-session':resumeSession();break;
   case 'finish':finishSession();break;
+  case 'plan-return':if(lastSummary?.settings.planRecall)window.ChroniclePastPapers?.openPlan(lastSummary.settings.planRecall);break;
   case 'keep-practising':if(lastSummary)goSetup(lastSummary.settings);break;
   case 'retry-missed':if(lastSummary){let retry=[...new Set(lastSummary.results.filter(r=>r.outcome!=='correct').map(r=>r.id))].map(id=>BY_ID.get(BANK.duplicateRecallAliases?.[id]||id)).filter(q=>q&&(q.kind!=='evidence'||ACTIVE_GAPS.has(q.id)));if(retry.length)goSetup({...lastSummary.settings,mode:'mixed'},retry);}break;
   case 'shop-filter':shopFilter=b.dataset.filter;render();break;
@@ -6500,23 +6593,50 @@ function renderInsights(qs){
 
 render();
 </script>
-<script>/* Past-paper catalogue only. No essay editor, timers, marks or storage access. */
+<script>/* Official question catalogue and private, student-authored essay plans. */
 (() => {
  'use strict';
  const db=JSON.parse(document.getElementById('essay-question-bank').textContent);
- const types=new Map(db.types.map(t=>[t.id,t]));
- let filters={course:'germany',type:'',topic:'',year:''};
+ const types=new Map(db.types.map(t=>[t.id,t])),questions=new Map(db.questions.map(q=>[q.id,q]));
+ let filters={course:'germany',type:'',topic:'',year:''},activeId='',query='',topicFilter='related',target='',offset=0,recallMode='full',response='choice';
+ const plans=()=>store.essayPlans||{},plan=()=>plans()[activeId]?.deleted?null:plans()[activeId];
  const option=(value,label,selected)=>'<option value="'+esc(value)+'"'+(selected?' selected':'')+'>'+esc(label)+'</option>';
  const field=(label,key,options)=>'<label class="papers-field"><span>'+esc(label)+'</span><select data-paper-filter="'+key+'">'+options.map(o=>option(o[0],o[1],o[0]===filters[key])).join('')+'</select></label>';
  const pool=()=>db.questions.filter(q=>types.get(q.type)?.course===filters.course&&(!filters.type||q.type===filters.type)&&(!filters.topic||q.related.includes(filters.topic))&&(!filters.year||String(q.year)===filters.year)).sort((a,b)=>b.year-a.year||a.number-b.number);
- function render(){
-  const courseTypes=db.types.filter(t=>t.course===filters.course);
-  const courseQuestions=db.questions.filter(q=>types.get(q.type)?.course===filters.course);
-  const years=[...new Set(courseQuestions.map(q=>String(q.year)))].sort((a,b)=>Number(b)-Number(a));
-  const topicIds=new Set(courseQuestions.flatMap(q=>q.related));
-  const rows=pool();
-  const cards=rows.map(q=>'<article class="papers-row"><div class="papers-question"><small>'+esc(q.series+' · '+q.paper+' Q'+q.number+' · '+types.get(q.type).ao)+'</small><h3>'+esc(q.question||q.label)+'</h3>'+(q.period?'<span class="papers-period">'+esc(q.period)+'</span>':'')+'</div><div class="papers-links"><a class="btn ghost" href="'+esc(q.url)+'" target="_blank" rel="noopener noreferrer">Question paper ↗</a><a class="btn ghost" href="'+esc(q.scheme)+'" target="_blank" rel="noopener noreferrer">Mark scheme ↗</a></div></article>').join('');
-  return heading('Past papers','Edexcel A-level History · Germany, Italy and Tudors')
+ const button=(label,action,extra='',cls='ghost')=>'<button type="button" class="btn '+cls+'" data-planner-action="'+action+'" '+extra+'>'+esc(label)+'</button>';
+ const attr=(k,v)=>' data-'+k+'="'+esc(v)+'"';
+ const links=q=>'<a class="btn ghost" href="'+esc(q.url)+'" target="_blank" rel="noopener noreferrer">Question paper ↗</a><a class="btn ghost" href="'+esc(q.scheme)+'" target="_blank" rel="noopener noreferrer">Mark scheme ↗</a>';
+ const reference=q=>q.series+' · '+q.paper+' Q'+q.number+' · '+types.get(q.type).ao;
+ const uid=prefix=>prefix+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+ const blank=()=>({id:uid('para'),title:'',argument:'',evaluation:'',items:[]});
+ const evidenceText=d=>EVIDENCE_ROWS.get(d.rowId)?.parts.map(p=>p.text??BY_ID.get(p.gap)?.answer??'').join('')||'';
+ const originalAnalysis=d=>[d.analysisId,...(d.extraAnalysisIds||[])].map(id=>BY_ID.get(id)?.answer).filter(Boolean).join('\n')||EVIDENCE_ROWS.get(d.rowId)?.impact||'';
+ const available=course=>DEVELOPMENTS.filter(d=>TOPIC_BY_ID.get(d.topic)?.course===course&&EVIDENCE_ROWS.has(d.rowId));
+ const devIds=p=>[...new Set(p.paragraphs.flatMap(x=>x.items.map(i=>i.devId).filter(Boolean)))];
+ const activePlans=()=>Object.entries(plans()).filter(([,p])=>!p.deleted).sort((a,b)=>b[1].updatedAt-a[1].updatedAt);
+ const redraw=()=>{if(page==='studio')document.getElementById('content').innerHTML=render();};
+ function openPlan(id){
+  if(!plans()[id]||plans()[id].deleted)return;
+  activeId=id;query='';topicFilter='related';offset=0;target=plans()[id].paragraphs[0]?.id||'';recallMode='full';response=store.preferences.analysisResponse||'choice';
+  if(page!=='studio')navigate('studio');else{redraw();window.scrollTo(0,0);}
+ }
+ function save(p,id=activeId){
+  const old=plans()[id];p.updatedAt=Math.max(Date.now(),(old?.updatedAt||0)+1);
+  (store.essayPlans??={})[id]=p;persist(true);
+  const e=document.getElementById('planner-save-status');if(e)e.textContent=storageOK?'Saved on this device · syncs with your profile if enabled':'In memory only · export your profile before closing';
+ }
+ function create(qid){
+  const q=questions.get(qid);if(!q)return;
+  if(activePlans().length>=150){toast('You have 150 saved plans. Export a backup and remove a plan before creating another.');return;}
+  const id=uid('plan');save({qid,title:q.label,wording:q.question||'',intro:'',sourceNotes:'',conclusion:'',paragraphs:[blank()]},id);openPlan(id);return id;
+ }
+ function catalogue(){
+  const courseTypes=db.types.filter(t=>t.course===filters.course),courseQuestions=db.questions.filter(q=>types.get(q.type)?.course===filters.course);
+  const years=[...new Set(courseQuestions.map(q=>String(q.year)))].sort((a,b)=>Number(b)-Number(a)),topicIds=new Set(courseQuestions.flatMap(q=>q.related)),rows=pool();
+  const saved=activePlans();
+  const savedMarkup=saved.length?'<section class="card planner-saved"><h2>My essay plans</h2>'+saved.map(([id,p])=>{const q=questions.get(p.qid);return '<div class="planner-saved-row"><div><h3>'+esc(p.title||q?.label||'Essay plan')+'</h3><small class="muted">'+esc(q?reference(q):p.qid)+' · '+p.paragraphs.length+' paragraph'+(p.paragraphs.length===1?'':'s')+'</small></div>'+button('Open plan','open',attr('id',id))+'</div>';}).join('')+'</section>':'';
+  const cards=rows.map(q=>'<article class="papers-row"><div class="papers-question"><small>'+esc(reference(q))+'</small><h3>'+esc(q.question||q.label)+'</h3>'+(q.period?'<span class="papers-period">'+esc(q.period)+'</span>':'')+'</div><div class="papers-links">'+links(q)+button(saved.some(([,p])=>p.qid===q.id)?'New plan':'Plan question','create',attr('qid',q.id),'primary')+'</div></article>').join('');
+  return heading('Past papers','Edexcel A-level History · Germany, Italy and Tudors')+savedMarkup
    +'<section class="card papers-catalogue"><div class="papers-filters">'
    +field('Campaign','course',COURSES.map(c=>[c.id,c.name]))
    +field('Paper section','type',[['','All sections'],...courseTypes.map(t=>[t.id,t.section+' — '+t.label])])
@@ -6525,19 +6645,137 @@ render();
    +'</div><div class="papers-meta"><strong>'+rows.length+' question'+(rows.length===1?'':'s')+'</strong><span>Topic labels are summaries. Open the official paper for the exact wording and source material.</span></div>'
    +(cards||'<p class="muted">No questions match these filters. Choose another topic, section or year.</p>')+'</section>';
  }
+ const textField=(label,key,value,extra='',rows=3,placeholder='')=>'<label class="planner-field"><span>'+esc(label)+'</span><textarea data-plan-field="'+key+'" '+extra+' rows="'+rows+'" maxlength="3000" placeholder="'+esc(placeholder)+'">'+esc(value||'')+'</textarea></label>';
+ const shortField=(label,key,value,extra='',placeholder='')=>'<label class="planner-field"><span>'+esc(label)+'</span><input type="text" data-plan-field="'+key+'" '+extra+' maxlength="240" value="'+esc(value||'')+'" placeholder="'+esc(placeholder)+'"></label>';
+ function itemMarkup(item,para,index){
+  const d=DEV_BY_ID.get(item.devId),args=attr('para',para.id)+attr('item',item.id);
+  const info=d?'<div class="planner-fact"><small>'+esc(TOPIC_BY_ID.get(d.topic)?.title||'')+' · '+esc(d.title)+'</small><p>'+esc(evidenceText(d))+'</p></div>':item.devId?'<p class="notice">This bank reference is unavailable in this version. Your notes are still saved.</p>':textField('Your evidence','evidence',item.evidence,args,2,'Add the fact, quotation or source detail');
+  return '<div class="planner-item">'+info+textField('Analysis for this question','analysis',item.analysis,args,3,'Explain how the evidence supports your argument')+(d?'<details class="planner-original"><summary>Original Chronicle analysis</summary><p>'+esc(originalAnalysis(d))+'</p></details>':'')+textField('Additional note (optional)','note',item.note,args,2,'Link, limitation or comparison')+'<div class="planner-tools">'+button('↑','move-item',args+attr('dir','-1')+(index===0?' disabled':''))+button('↓','move-item',args+attr('dir','1')+(index===para.items.length-1?' disabled':''))+button('Remove','remove-item',args)+'</div></div>';
+ }
+ function paragraphMarkup(para,index,p){
+  const args=attr('para',para.id);
+  return '<section class="card planner-paragraph" id="'+esc(para.id)+'"><div class="planner-section-head"><h2>Paragraph '+(index+1)+'</h2><div class="planner-tools">'+button('↑','move-para',args+attr('dir','-1')+(index===0?' disabled':''))+button('↓','move-para',args+attr('dir','1')+(index===p.paragraphs.length-1?' disabled':''))+button('Remove','remove-para',args)+'</div></div>'+shortField('Factor / theme','title',para.title,args,'e.g. weaknesses of government')+textField('Argument','argument',para.argument,args,2,'What is your argument in this paragraph?')+para.items.map((x,i)=>itemMarkup(x,para,i)).join('')+'<div class="planner-tools">'+button('Find evidence','find',args,'primary')+button('+ Own evidence','own',args)+'</div>'+textField('Evaluation / link to the question','evaluation',para.evaluation,args,3,'Why does this factor matter? How does it compare?')+'</section>';
+ }
+ function results(p,q){
+  const course=types.get(q.type).course,words=query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const rows=available(course).filter(d=>(topicFilter==='related'?q.related.includes(d.topic):topicFilter==='all'||d.topic===topicFilter)&&words.every(w=>(d.title+' '+evidenceText(d)+' '+originalAnalysis(d)+' '+TOPIC_BY_ID.get(d.topic)?.title).toLowerCase().includes(w)));
+  offset=Math.max(0,Math.min(offset,Math.max(0,Math.floor((rows.length-1)/10)*10)));
+  const para=p.paragraphs.find(x=>x.id===target),cards=rows.slice(offset,offset+10).map(d=>{
+   const already=para?.items.some(i=>i.devId===d.id);
+   return '<article class="planner-result"><small>'+esc(TOPIC_BY_ID.get(d.topic)?.title||'')+'</small><h3>'+esc(d.title)+'</h3><p>'+esc(evidenceText(d))+'</p><details><summary>Bank analysis</summary><p>'+esc(originalAnalysis(d))+'</p></details>'+button(already?'Added to paragraph':'+ Add to paragraph','add',attr('dev',d.id)+(!para||already?' disabled':''),'small primary')+'</article>';
+  }).join('');
+  return (para?'<div class="planner-tools">'+button('Back to selected paragraph','jump-para',attr('para',para.id))+'</div>':'')+'<p class="muted small">'+rows.length+' evidence developments'+(rows.length?' · '+(offset+1)+'–'+Math.min(offset+10,rows.length):'')+'</p>'+(cards||'<p class="muted">No matching evidence. Try All course topics or a different search.</p>')+'<div class="planner-tools">'+button('Previous','prev',offset===0?'disabled':'')+button('Next','next',offset+10>=rows.length?'disabled':'')+'</div>';
+ }
+ function renderResults(){const p=plan(),q=p&&questions.get(p.qid),e=document.getElementById('planner-results');if(e&&q)e.innerHTML=results(p,q);}
+ function plain(p){
+  const q=questions.get(p.qid),lines=[p.title||q?.label||'Essay plan',q?reference(q):p.qid,p.wording||'Topic summary only – check official wording: '+(q?.label||''),q?.url||'','Introduction / judgement',p.intro||''];
+  if(p.sourceNotes)lines.push('Source / interpretation notes',p.sourceNotes);
+  p.paragraphs.forEach((para,i)=>{lines.push('',(i+1)+'. '+(para.title||'Paragraph'),para.argument);para.items.forEach(x=>{const d=DEV_BY_ID.get(x.devId);lines.push('• '+(d?evidenceText(d):x.evidence||'Bank reference: '+x.devId),'  Analysis: '+x.analysis);if(x.note)lines.push('  Note: '+x.note);});lines.push('Evaluation: '+para.evaluation);});
+  lines.push('','Conclusion',p.conclusion);return lines.join('\n');
+ }
+ function recallInfo(p,q){
+  const units=planRecallUnits(devIds(p),types.get(q.type).course,recallMode==='full');
+  const count=units.reduce((n,u)=>n+u.row.active.length+u.analysisIds.length,0);
+  return '<div class="planner-recall-info"><strong>'+count+' recall point'+(count===1?'':'s')+'</strong><span class="muted small"> · '+devIds(p).length+' selected bank developments</span></div>'+button('Start custom recall','recall',count?'':'disabled','primary');
+ }
+ function editor(p){
+  const q=questions.get(p.qid);
+  if(!q)return heading('Saved essay plan','This question is no longer in the catalogue.')+button('Back to past papers','back')+'<pre class="card">'+esc(plain(p))+'</pre>'+button('Copy plan','copy');
+  const course=types.get(q.type).course,source=types.get(q.type).ao!=='AO1';
+  if(!p.paragraphs.some(x=>x.id===target))target=p.paragraphs[0]?.id||'';
+  return '<div class="planner-screen"><div class="planner-top">'+button('← Past papers','back')+'<div id="planner-save-status" class="muted small">'+(storageOK?'Saved on this device · syncs with your profile if enabled':'In memory only · export your profile')+'</div></div>'
+   +heading('Essay plan',reference(q))
+   +'<section class="card planner-question"><div class="planner-section-head"><h2>'+esc(q.question||q.label)+'</h2><div class="papers-links">'+links(q)+'</div></div>'+(q.question?'':'<p class="muted small">This heading is a topic summary, not the exact exam question. Open the official paper and paste the question below.</p>')
+   +shortField('Plan name','title',p.title)+textField('Exact question wording','wording',p.wording,'',2,'Paste the exact wording from the Pearson question paper')+(source?'<p class="notice">Use the original '+(types.get(q.type).ao==='AO3'?'historical interpretations':'source material')+' in the paper. Chronicle only provides contextual evidence, not the extracts or a source judgement.</p>'+textField('Source / interpretation notes','sourceNotes',p.sourceNotes,'',4,'Your observations, context and evaluation of the extracts'):'')+'</section>'
+   +'<div class="planner-layout"><div class="planner-editor"><section class="card"><h2>Introduction</h2>'+textField('Overall argument / criteria','intro',p.intro,'',4,'Your initial judgement and how you will assess it')+'</section>'
+   +p.paragraphs.map((para,i)=>paragraphMarkup(para,i,p)).join('')+button('+ Add paragraph','new-para',p.paragraphs.length>=16?'disabled':'','block')+'<section class="card"><h2>Conclusion</h2>'+textField('Final judgement','conclusion',p.conclusion,'',4,'Weigh the evidence and answer the exact question')+'</section></div>'
+   +'<aside class="card planner-bank" id="planner-bank"><h2>Evidence bank</h2><p class="muted small">Search your existing Chronicle facts and analysis. Select a paragraph, then add relevant evidence.</p><label class="planner-field"><span>Add to</span><select id="planner-target">'+p.paragraphs.map((x,i)=>option(x.id,'Paragraph '+(i+1)+(x.title?' · '+x.title:''),x.id===target)).join('')+'</select></label><label class="planner-field"><span>Topic</span><select id="planner-topic">'+option('related','Topics linked to this question',topicFilter==='related')+option('all','All course topics',topicFilter==='all')+TOPICS.filter(t=>t.course===course).map(t=>option(t.id,t.title,t.id===topicFilter)).join('')+'</select></label><label class="planner-field"><span>Search evidence</span><input type="search" id="planner-query" value="'+esc(query)+'" placeholder="Name, date, statistic, theme…"></label><div id="planner-results">'+results(p,q)+'</div></aside></div>'
+   +'<section class="card planner-recall"><h2>Practise this plan</h2><p class="muted">Test only the bank evidence you selected, including its original linked analysis. Your own notes and adapted analysis stay in the plan for self-review. Answers count towards normal Chronicle mastery.</p><div class="planner-recall-controls"><label class="planner-field"><span>Recall</span><select id="planner-recall-mode">'+option('full','Evidence + analysis',recallMode==='full')+option('evidence','Evidence only',recallMode==='evidence')+'</select></label><label class="planner-field"><span>Analysis response</span><select id="planner-response">'+option('choice','Multiple choice',response==='choice')+option('written','Write and compare',response==='written')+'</select></label><div id="planner-recall-info">'+recallInfo(p,q)+'</div></div></section>'
+   +'<div class="planner-bottom"><div class="planner-tools">'+button('Copy plan','copy')+button('Print plan','print')+'</div>'+button('Delete plan','delete', '', 'ghost')+'</div><pre id="planner-print" class="planner-print">'+esc(plain(p))+'</pre></div>';
+ }
+ function render(){const p=plan();return p?editor(p):catalogue();}
+ function updateField(e){
+  const p=plan(),key=e.dataset?.planField;if(!p||!key)return;
+  const para=e.dataset.para?p.paragraphs.find(x=>x.id===e.dataset.para):null,item=e.dataset.item?para?.items.find(x=>x.id===e.dataset.item):null;
+  const obj=e.dataset.item?item:e.dataset.para?para:p,allowed=item?['evidence','analysis','note']:para?['title','argument','evaluation']:['title','wording','intro','conclusion','sourceNotes'];
+  if(!obj||!allowed.includes(key))return;
+  obj[key]=essayPlanText(e.value,key==='title'?240:3000);save(p);
+  if(para&&!item&&key==='title'){const select=document.getElementById('planner-target'),opt=select?.options&&Array.from(select.options).find(x=>x.value===para.id);if(opt)opt.textContent='Paragraph '+(p.paragraphs.indexOf(para)+1)+(para.title?' · '+para.title:'');}
+ }
+ function move(list,id,dir){const i=list.findIndex(x=>x.id===id),j=i+Number(dir);if(i>=0&&j>=0&&j<list.length)[list[i],list[j]]=[list[j],list[i]];}
+ function launch(p){
+  const q=questions.get(p.qid),c=q&&COURSES.find(x=>x.id===types.get(q.type).course);if(!c)return;
+  const units=planRecallUnits(devIds(p),c.id,recallMode==='full');if(!units.length){toast('Add some bank evidence with recall points first.');return;}
+  startSession({topic:c.scope,mode:recallMode==='full'?'evidence':'evidence-only',order:'chronological',difficulty:'challenge',analysisResponse:response,planRecall:activeId},null,units);
+ }
+ async function copy(p){
+  const value=plain(p);
+  try{await navigator.clipboard.writeText(value);toast('Plan copied.');}
+  catch{try{const e=document.createElement('textarea');e.value=value;document.body.append(e);e.select();const ok=document.execCommand('copy');e.remove();if(!ok)throw Error();toast('Plan copied.');}catch{const blob=new Blob([value],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='chronicle-essay-plan.txt';a.click();URL.revokeObjectURL(a.href);toast('Plan downloaded as text.');}}
+ }
+ document.addEventListener('input',e=>{
+  if(page!=='studio')return;
+  if(e.target.id==='planner-query'){query=e.target.value;offset=0;renderResults();}
+  else updateField(e.target);
+ });
  document.addEventListener('change',e=>{
   if(page!=='studio')return;
-  const key=e.target.dataset?.paperFilter,value=e.target.value;
+  const key=e.target.dataset?.paperFilter,value=e.target.value,p=plan(),q=p&&questions.get(p.qid);
+  if(q){
+   if(e.target.id==='planner-target'&&p.paragraphs.some(x=>x.id===value)){target=value;renderResults();}
+   if(e.target.id==='planner-topic'){topicFilter=value;offset=0;renderResults();}
+   if(e.target.id==='planner-recall-mode'){recallMode=value==='evidence'?'evidence':'full';document.getElementById('planner-recall-info').innerHTML=recallInfo(p,q);}
+   if(e.target.id==='planner-response')response=value==='written'?'written':'choice';
+   return;
+  }
   if(!['course','type','topic','year'].includes(key))return;
   if(key==='course'){if(!COURSES.some(c=>c.id===value))return;filters={course:value,type:'',topic:'',year:''};}
   else if(key==='type'){if(value&&types.get(value)?.course!==filters.course)return;filters.type=value;}
   else if(key==='topic'){if(value&&TOPIC_BY_ID.get(value)?.course!==filters.course)return;filters.topic=value;}
   else if(key==='year'){if(value&&!/^20\d{2}$/.test(value))return;filters.year=value;}
-  window.ChroniclePastPapers.redraw();
+  redraw();
  });
- // Older class code checks ChronicleEssayStudio optionally; no essay-related component is registered.
- window.ChroniclePastPapers={render,redraw:()=>{if(page==='studio')document.getElementById('content').innerHTML=render();}};
- if(window.__CHRONICLE_TEST__)window.ChroniclePastPapers.test={db,pool,filters:()=>({...filters})};
+ function action(key,data={}){
+  const p=plan(),q=p&&questions.get(p.qid);
+  if(key==='create'){create(data.qid);return;}
+  if(key==='open'){openPlan(data.id);return;}
+  if(key==='back'){activeId='';redraw();window.scrollTo(0,0);return;}
+  if(!p)return;
+  if(key==='copy'){copy(p);return;}
+  if(key==='print'){const print=document.getElementById('planner-print');if(print)print.textContent=plain(p);window.print();return;}
+  if(key==='delete'){if(window.confirm('Delete this essay plan? Your revision progress will not change.')){save({deleted:true},activeId);activeId='';redraw();}return;}
+  if(!q)return;
+  if(key==='recall'){launch(p);return;}
+  if(key==='prev'||key==='next'){offset+=key==='prev'?-10:10;renderResults();return;}
+  const para=p.paragraphs.find(x=>x.id===data.para);
+  if(key==='jump-para'&&para){document.getElementById(para.id)?.scrollIntoView?.({behavior:'smooth',block:'start'});return;}
+  if(key==='find'&&para){target=para.id;const sel=document.getElementById('planner-target');if(sel)sel.value=target;renderResults();document.getElementById('planner-bank')?.scrollIntoView?.({behavior:'smooth',block:'start'});document.getElementById('planner-query')?.focus();return;}
+  if(key==='new-para'){if(p.paragraphs.length>=16)return;const x=blank();p.paragraphs.push(x);target=x.id;}
+  else if(key==='remove-para'&&para){if((para.items.length||para.title||para.argument||para.evaluation)&&!window.confirm('Remove this paragraph and its notes?'))return;p.paragraphs=p.paragraphs.filter(x=>x.id!==para.id);}
+  else if(key==='move-para'&&para)move(p.paragraphs,para.id,data.dir);
+  else if(key==='own'&&para){if(p.paragraphs.flatMap(x=>x.items).length>=100){toast('Maximum 100 evidence entries per plan.');return;}para.items.push({id:uid('item'),evidence:'',analysis:'',note:''});}
+  else if(key==='add'){
+   const d=DEV_BY_ID.get(data.dev),dest=p.paragraphs.find(x=>x.id===target);
+   if(!d||!dest||TOPIC_BY_ID.get(d.topic)?.course!==types.get(q.type).course||dest.items.some(x=>x.devId===d.id))return;
+   if(p.paragraphs.flatMap(x=>x.items).length>=100){toast('Maximum 100 evidence entries per plan.');return;}
+   dest.items.push({id:uid('item'),devId:d.id,analysis:originalAnalysis(d),note:''});
+  }
+  else if(key==='remove-item'&&para){if(!window.confirm('Remove this evidence and its notes from the plan?'))return;para.items=para.items.filter(x=>x.id!==data.item);}
+  else if(key==='move-item'&&para)move(para.items,data.item,data.dir);
+  else return;
+  save(p);
+  if(key==='add'){
+   // Repainting the whole plan is intentional after a structural edit. Keep the search position.
+   const y=window.scrollY||0;redraw();window.scrollTo(0,y);
+  }else redraw();
+ }
+ document.addEventListener('click',e=>{
+  if(page!=='studio')return;
+  const btn=e.target.closest?.('[data-planner-action]');if(!btn||btn.disabled)return;
+  action(btn.dataset.plannerAction,btn.dataset);
+ });
+ window.ChroniclePastPapers={render,redraw,openPlan};
+ if(window.__CHRONICLE_TEST__)window.ChroniclePastPapers.test={db,pool,filters:()=>({...filters}),action,create,plan,plans,devIds,plain,launch,updateField,available};
 })();
 </script>
 <script>'use strict';
@@ -7046,7 +7284,7 @@ render();
 // Optional private progress sync, independent of the publicly shared class summaries.
 // A revision/hash compare-and-swap transaction never silently overwrites a changed save.
 (function(){
- const META_KEY='chronicle.cloud.meta.v7', V6_META_KEY='chronicle.cloud.meta.v6', V5_META_KEY='chronicle.cloud.meta.v5', V4_META_KEY='chronicle.cloud.meta.v4', PREVIOUS_META_KEY='chronicle.cloud.meta.v3', V2_META_KEY='chronicle.cloud.meta.v2', LEGACY_META_KEY='chronicle.cloud.meta.v1', RECOVERY_KEY='chronicle.cloud.recovery.v1';
+ const META_KEY='chronicle.cloud.meta.v8', V7_META_KEY='chronicle.cloud.meta.v7', V6_META_KEY='chronicle.cloud.meta.v6', V5_META_KEY='chronicle.cloud.meta.v5', V4_META_KEY='chronicle.cloud.meta.v4', PREVIOUS_META_KEY='chronicle.cloud.meta.v3', V2_META_KEY='chronicle.cloud.meta.v2', LEGACY_META_KEY='chronicle.cloud.meta.v1', RECOVERY_KEY='chronicle.cloud.recovery.v1';
  const WAIT=90000, RETRY=180000, PART_SIZE=500000, MAX_PARTS=12;
  const state={busy:false,status:'local',message:'Progress is saved in this browser.',user:null,conflict:null,error:'',lastAttempt:0,dirty:false};
  let meta=readMeta(), timer=null, generation=0, applying=false, deferredRestore=false;
@@ -7056,15 +7294,15 @@ render();
  const active=()=>!!(meta.enabled&&meta.owner&&state.user?.uid===meta.owner&&google(state.user));
  const google=u=>!!(u&&!u.isAnonymous&&u.providerData?.some(p=>p.providerId==='google.com'));
  const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
- function readMeta(){try{const m=JSON.parse(localStorage.getItem(META_KEY)||localStorage.getItem(V6_META_KEY)||localStorage.getItem(V5_META_KEY)||localStorage.getItem(V4_META_KEY)||localStorage.getItem(PREVIOUS_META_KEY)||localStorage.getItem(V2_META_KEY)||localStorage.getItem(LEGACY_META_KEY)||'null');if(m&&typeof m.owner==='string'&&typeof m.enabled==='boolean')return {owner:m.owner,enabled:m.enabled,rev:Number.isInteger(m.rev)?m.rev:0,hash:typeof m.hash==='string'?m.hash:'',at:Number(m.at)||0,knownIds:Array.isArray(m.knownIds)?m.knownIds.filter(id=>typeof id==='string'):[],knownReviewResets:Object.fromEntries(COURSES.filter(c=>Number.isSafeInteger(m.knownReviewResets?.[c.id])&&m.knownReviewResets[c.id]>0).map(c=>[c.id,m.knownReviewResets[c.id]])),knownStudyTime:m.knownStudyTime&&typeof m.knownStudyTime==='object'?m.knownStudyTime:{},knownTargets:m.knownTargets&&typeof m.knownTargets==='object'?m.knownTargets:{}};}catch{}return {owner:'',enabled:false,rev:0,hash:'',at:0,knownIds:[]};}
+ function readMeta(){try{const m=JSON.parse(localStorage.getItem(META_KEY)||localStorage.getItem(V7_META_KEY)||localStorage.getItem(V6_META_KEY)||localStorage.getItem(V5_META_KEY)||localStorage.getItem(V4_META_KEY)||localStorage.getItem(PREVIOUS_META_KEY)||localStorage.getItem(V2_META_KEY)||localStorage.getItem(LEGACY_META_KEY)||'null');if(m&&typeof m.owner==='string'&&typeof m.enabled==='boolean')return {owner:m.owner,enabled:m.enabled,rev:Number.isInteger(m.rev)?m.rev:0,hash:typeof m.hash==='string'?m.hash:'',at:Number(m.at)||0,knownIds:Array.isArray(m.knownIds)?m.knownIds.filter(id=>typeof id==='string'):[],knownReviewResets:Object.fromEntries(COURSES.filter(c=>Number.isSafeInteger(m.knownReviewResets?.[c.id])&&m.knownReviewResets[c.id]>0).map(c=>[c.id,m.knownReviewResets[c.id]])),knownStudyTime:m.knownStudyTime&&typeof m.knownStudyTime==='object'?m.knownStudyTime:{},knownTargets:m.knownTargets&&typeof m.knownTargets==='object'?m.knownTargets:{},knownEssayPlans:m.knownEssayPlans&&typeof m.knownEssayPlans==='object'?m.knownEssayPlans:{}};}catch{}return {owner:'',enabled:false,rev:0,hash:'',at:0,knownIds:[]};}
  function saveMeta(){try{localStorage.setItem(META_KEY,JSON.stringify(meta));}catch{/* Current in-memory state remains usable. On reload, conflict protection still applies. */}}
  function sorted(x){if(Array.isArray(x))return x.map(sorted);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,sorted(x[k])]));return x;}
  // Ignore empty daily placeholders created when rendering Home; they contain no learning data.
- const canonical=(x,wireVersion=[...Object.keys(x.history||{}),...Object.keys(x.reviewHistory||{})].some(id=>id.startsWith('target-'))?7:[...Object.keys(x.history||{}),...Object.keys(x.reviewHistory||{})].some(id=>id.startsWith('extra-'))?6:Object.entries(x.history||{}).some(([id,r])=>id.startsWith('date-')||r.datePrecisionRevision===1)?5:Object.keys(x.studyTime||{}).length||Object.keys(x.weeklyTargets||{}).length?4:Object.keys(x.reviewResets||{}).length?3:2)=>{const snapshot={...x,version:wireVersion,daily:Object.fromEntries(Object.entries(x.daily||{}).filter(([,d])=>d.facts||d.analysis||d.xp||d.claimed?.length))};return JSON.stringify(sorted(snapshot));};
+ const canonical=(x,wireVersion=Object.keys(x.essayPlans||{}).length?8:[...Object.keys(x.history||{}),...Object.keys(x.reviewHistory||{})].some(id=>id.startsWith('target-'))?7:[...Object.keys(x.history||{}),...Object.keys(x.reviewHistory||{})].some(id=>id.startsWith('extra-'))?6:Object.entries(x.history||{}).some(([id,r])=>id.startsWith('date-')||r.datePrecisionRevision===1)?5:Object.keys(x.studyTime||{}).length||Object.keys(x.weeklyTargets||{}).length?4:Object.keys(x.reviewResets||{}).length?3:2)=>{const snapshot={...x,version:wireVersion,daily:Object.fromEntries(Object.entries(x.daily||{}).filter(([,d])=>d.facts||d.analysis||d.xp||d.claimed?.length))};return JSON.stringify(sorted(snapshot));};
  const current=()=>canonical(store);
  const hash=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),b=>b.toString(16).padStart(2,'0')).join('');
  const integer=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
- function meaningful(s){return !!(s.xp||s.coins||s.totalAnswered||s.days?.length||Object.keys(s.history||{}).length||Object.keys(s.bossRecords||{}).length||Object.keys(s.speedRecords||{}).length||Object.values(s.daily||{}).some(d=>d.facts||d.analysis||d.xp||d.claimed?.length)||s.achievements?.length||s.name!=='Historian'||s.owned?.some(id=>!DEFAULT().owned.includes(id))||s.legacyEssay||Object.keys(s.reviewResets||{}).length||Object.keys(s.studyTime||{}).length||Object.keys(s.weeklyTargets||{}).length||Object.keys(s.spacedConfig||{}).length);}
+ function meaningful(s){return !!(s.xp||s.coins||s.totalAnswered||s.days?.length||Object.keys(s.history||{}).length||Object.keys(s.bossRecords||{}).length||Object.keys(s.speedRecords||{}).length||Object.values(s.daily||{}).some(d=>d.facts||d.analysis||d.xp||d.claimed?.length)||s.achievements?.length||s.name!=='Historian'||s.owned?.some(id=>!DEFAULT().owned.includes(id))||s.legacyEssay||Object.keys(s.essayPlans||{}).length||Object.keys(s.reviewResets||{}).length||Object.keys(s.studyTime||{}).length||Object.keys(s.weeklyTargets||{}).length||Object.keys(s.spacedConfig||{}).length);}
  function to64(bytes){let s='';for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(s);}
  function from64(s){const str=atob(s);return Uint8Array.from(str,c=>c.charCodeAt(0));}
  async function encode(text){
@@ -7083,7 +7321,7 @@ render();
  function validateRemote(m){if(!m||m.schema!==1||!integer(m.revision,1,1000000000)||!integer(m.count,1,MAX_PARTS)||!['utf8','gzip'].includes(m.encoding)||typeof m.hash!=='string'||!/^[a-f0-9]{64}$/.test(m.hash))throw Error('Cloud save format is not recognised. Nothing has been overwritten.');return m;}
  function parseSave(text){
   const raw=JSON.parse(text);
-  if(!raw||![1,2,3,4,5,6,7].includes(raw.version)||!raw.history||typeof raw.history!=='object'||Array.isArray(raw.history)||!Number.isFinite(raw.xp)||!Number.isFinite(raw.coins))throw Error('Invalid cloud progress. Nothing has been overwritten.');
+  if(!raw||![1,2,3,4,5,6,7,8].includes(raw.version)||!raw.history||typeof raw.history!=='object'||Array.isArray(raw.history)||!Number.isFinite(raw.xp)||!Number.isFinite(raw.coins))throw Error('Invalid cloud progress. Nothing has been overwritten.');
   return validateStore({...raw,version:1});
  }
  const refs=(fs,db,uid)=>({manifest:fs.doc(db,'chronicleProgress',uid,'save','main'),part:i=>fs.doc(db,'chronicleProgress',uid,'save','p'+i)});
@@ -7103,13 +7341,13 @@ render();
  function updateIndicator(){const e=document.getElementById('cloud-indicator');if(e)e.innerHTML=indicator();}
  function drawPanel(){if(page==='profile'){const e=document.getElementById('cloud-panel');if(e)e.innerHTML=panel();}}
  function btnCloud(label,action,cls=''){return '<button class="btn '+cls+'" type="button" data-cloud-action="'+action+'" '+(state.busy?'disabled':'')+'>'+label+'</button>';}
- function details(s){return fmt(s.xp)+' XP · '+fmt(s.coins)+' coins · '+fmt(Object.keys(s.history||{}).length)+' recall records';}
+ function details(s){return fmt(s.xp)+' XP · '+fmt(s.coins)+' coins · '+fmt(Object.keys(s.history||{}).length)+' recall records'+(Object.keys(s.essayPlans||{}).length?' · '+Object.values(s.essayPlans).filter(p=>!p.deleted).length+' essay plans':'');}
  function recoveryExists(){try{return !!localStorage.getItem(RECOVERY_KEY);}catch{return false;}}
  function panel(){
   const mismatch=!!(meta.owner&&state.user&&state.user.uid!==meta.owner);
   let body='';
   if(state.conflict){
-   body='<div class="notice cloud-conflict"><strong>Two different saves found</strong><p>Nothing has been overwritten. Choose how to combine or keep your progress. The original copies remain available as recovery backups.</p><div class="cloud-compare"><div><small>This device</small><strong>'+esc(details(store))+'</strong></div><div><small>Cloud account</small><strong>'+esc(details(state.conflict.save))+'</strong></div></div><p class="muted small">Combine keeps all distinct recall records and cosmetics, uses the latest result for each question, preserves the newest spaced-practice reset, saved topic selections and personal targets, combines distinct study-time records, and keeps the higher XP/coin totals instead of adding them twice. Export both copies if you want exact records of the two sessions.</p><div class="row wrap">'+btnCloud('Combine saves','merge','primary')+btnCloud('Keep this device','keep-local')+btnCloud('Use cloud save','keep-cloud')+'</div><div class="row wrap mt">'+btnCloud('Download device backup','download-local','small ghost')+btnCloud('Download cloud backup','download-cloud','small ghost')+'</div></div>';
+   body='<div class="notice cloud-conflict"><strong>Two different saves found</strong><p>Nothing has been overwritten. Choose how to combine or keep your progress. The original copies remain available as recovery backups.</p><div class="cloud-compare"><div><small>This device</small><strong>'+esc(details(store))+'</strong></div><div><small>Cloud account</small><strong>'+esc(details(state.conflict.save))+'</strong></div></div><p class="muted small">Combine keeps all distinct recall records and cosmetics, uses the latest result for each question, preserves the newest spaced-practice reset, saved topic selections and personal targets, combines distinct study-time records and essay plans (latest edit per plan), and keeps the higher XP/coin totals instead of adding them twice. Export both copies if you want exact records of the two sessions.</p><div class="row wrap">'+btnCloud('Combine saves','merge','primary')+btnCloud('Keep this device','keep-local')+btnCloud('Use cloud save','keep-cloud')+'</div><div class="row wrap mt">'+btnCloud('Download device backup','download-local','small ghost')+btnCloud('Download cloud backup','download-cloud','small ghost')+'</div></div>';
   }else if(mismatch){
    body='<p class="notice">This local progress belongs to a different Google account. It will not be sent to this account. Sign back into the original account, or pause sync and export before resetting or importing a different profile.</p>'+btnCloud('Pause sync','pause','small ghost');
   }else if(meta.enabled&&google(state.user)){
@@ -7187,7 +7425,7 @@ render();
  }
  const ok=(uid,gen)=>active()&&state.user?.uid===uid&&generation===gen;
  function timeRecords(s){const out={};for(const [day,cs] of Object.entries(s?.studyTime||{}))for(const [course,rs] of Object.entries(cs))for(const [id,ms] of Object.entries(rs))out[day+'|'+course+'|'+id]=ms;return out;}
- function acceptManifest(m,s){meta.rev=m.revision;meta.hash=m.hash;meta.at=Date.now();meta.knownIds=Object.keys(s?.history||{});meta.knownReviewResets={...s?.reviewResets};meta.knownStudyTime=timeRecords(s);meta.knownTargets=Object.fromEntries(Object.entries(s?.weeklyTargets||{}).map(([c,t])=>[c,t.at]));saveMeta();}
+ function acceptManifest(m,s){meta.rev=m.revision;meta.hash=m.hash;meta.at=Date.now();meta.knownIds=Object.keys(s?.history||{});meta.knownReviewResets={...s?.reviewResets};meta.knownStudyTime=timeRecords(s);meta.knownTargets=Object.fromEntries(Object.entries(s?.weeklyTargets||{}).map(([c,t])=>[c,t.at]));meta.knownEssayPlans=Object.fromEntries(Object.entries(s?.essayPlans||{}).map(([id,p])=>[id,p.updatedAt]));saveMeta();}
  function commitLocal(s){applying=true;try{store=validateStore(s);setup={...store.preferences};lastSummary=null;syncAchievements();persist();if(page!=='quiz')render();}finally{applying=false;}}
  async function sync(resolution=null){
   if(!active()||state.busy||state.conflict&&!resolution||deferredRestore&&page==='quiz'&&session)return;
@@ -7227,6 +7465,7 @@ render();
      if(m&&meta.knownIds?.some(id=>!own(localSave.history,id)))return read('conflict');
      // A damaged or stale local profile must not silently remove a synced restart.
      if(m&&Object.entries(meta.knownReviewResets||{}).some(([course,epoch])=>(localSave.reviewResets?.[course]||0)<epoch))return read('conflict');
+     if(m&&Object.entries(meta.knownEssayPlans||{}).some(([id,at])=>(localSave.essayPlans?.[id]?.updatedAt||0)<at))return read('conflict');
      const times=timeRecords(localSave);
      if(m&&(Object.entries(meta.knownStudyTime||{}).some(([id,ms])=>(times[id]||0)<ms)||Object.entries(meta.knownTargets||{}).some(([c,at])=>(localSave.weeklyTargets?.[c]?.at||0)<at)))return read('conflict');
      if(m&&m.hash!==legacyHash&&!(base.rev===m.revision&&base.hash===m.hash)){
@@ -7325,6 +7564,7 @@ render();
   out.records.bestSessionXP=max(local.records.bestSessionXP,remote.records.bestSessionXP);
   const times=[local.records.fastestMs,remote.records.fastestMs].filter(x=>x>0);out.records.fastestMs=times.length?Math.min(...times):0;
   if(local.legacyEssay||remote.legacyEssay)out.legacyEssay={drafts:{...remote.legacyEssay?.drafts,...local.legacyEssay?.drafts},records:{...remote.legacyEssay?.records,...local.legacyEssay?.records},earnedAchievement:!!(local.legacyEssay?.earnedAchievement||remote.legacyEssay?.earnedAchievement)};
+  const plans=combineEssayPlans(local.essayPlans,remote.essayPlans);if(Object.keys(plans).length)out.essayPlans=plans;
   return validateStore(out);
  }
  function download(s,name){const raw=typeof s==='string'?JSON.parse(s):s;const blob=new Blob([JSON.stringify({...raw,version:1},null,2)],{type:'application/json'}),el=document.createElement('a');el.href=URL.createObjectURL(blob);el.download=name;document.body.append(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),2000);toast('Progress backup exported.');}
