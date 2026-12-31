@@ -4520,7 +4520,7 @@ const SCOPES=[
 ...['Liberal Italy','Rise of Fascism','Fascist dictatorship','War & collapse'].map((era,i)=>({id:'i-era-'+i,title:era,course:'italy',era})),
 ...['Liberal government & WWI','Rise & consolidation of Fascism','Regime, society & economy','Foreign policy & war','Collapse & democracy'].map((theme,i)=>({id:'i-theme-'+i,title:theme,course:'italy',theme}))
 ];
-const BROWSER_VERSION='2.15.5';
+const BROWSER_VERSION='2.15.6';
 const REVIEW_DAY=86400000,REVIEW_INTERVALS=[1,3,7,14,30],FAST_REVIEW_INTERVALS=[2,5,10,21,45];
 // 13 new, 4 mistake and 3 random slots in each 20-development cycle.
 const REVIEW_MIX=['new','new','random','new','mistake','new','new','new','mistake','new','random','new','new','mistake','new','new','random','new','mistake','new'];
@@ -5305,6 +5305,7 @@ function resumeComplete(){
  // Time spent away from the run is not fast-recall time.
  session.questionStarted=now-60000;
  setup={...settings};setupOverride=null;page='quiz';beginStudyClock();render();tickElapsed();window.scrollTo(0,0);
+ if(session.feedback)document.getElementById('feedback')?.focus();else if(session.phase==='evidence-done')focusAfterEvidence();else focusQuestionStart();
 }
 function completeSummary(s){
  const c=completeStats(s),done=c.total>0&&c.covered===c.total;
@@ -5753,7 +5754,7 @@ function startSession(settings=setup,override=null,customUnits=null){
  if(settings.mode==='speedrun')session.deadline=Date.now()+settings.duration*1000;
  loadQuestion();page='quiz';beginStudyClock();if(settings.mode!=='speedrun'&&!document.hidden)session.visibleSince=Date.now();window.ChronicleClasses?.onPage('quiz');render();window.scrollTo(0,0);
  if(settings.mode==='speedrun')tickSpeed();else tickElapsed();
- if(window.innerWidth>850)document.getElementById(firstRecallInput(currentQ()))?.focus();
+ focusQuestionStart();
 }
 function loadQuestion(){
  if(session.settings.mode!=='spaced')session.units[session.index]=practiceProjection(currentQ(),session.settings);
@@ -5842,10 +5843,10 @@ function visualGapOrder(row){
 }
 function firstRecallInput(unit){
  if(unit?.kind!=='development'||!unit.row.active.length)return 'answer-input';
- return 'gap-'+(session?.settings.mode==='spaced'?visualGapOrder(unit.row)[0]:unit.row.active[0]);
+ return 'gap-'+visualGapOrder(unit.row)[0];
 }
-function handleSpacedGapEnter(event){
- if(event.key!=='Enter'||page!=='quiz'||session?.settings.mode!=='spaced'||session.phase!=='evidence'||sessionPaused()||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return false;
+function handleGapEnter(event){
+ if(event.key!=='Enter'||page!=='quiz'||!session||session.phase!=='evidence'||sessionPaused()||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return false;
  const unit=currentQ(),target=event.target||document.activeElement,id=target?.dataset?.gap;
  if(unit?.kind!=='development'||target?.tagName!=='INPUT'||!unit.row.active.includes(id)||target.dataset.row!==unit.row.id||session.rowFeedback[unit.row.id])return false;
  // Prevent implicit form submission, including a held-down Enter key.
@@ -5873,7 +5874,7 @@ function gapMarkup(part,r,fb){
 function feedbackForRow(r,fb,paired=true){
  const assisted=Object.values(fb.grades).filter(g=>g.assisted).length;
  const label=assisted&&Object.values(fb.grades).every(g=>g.outcome==='correct'||g.assisted)?'✓ Correct with hint':{correct:'✓ Evidence correct!',close:'≈ Partly correct',wrong:'Not quite',skipped:'Evidence revealed'}[fb.outcome];
- return '<div class="feedback '+fb.outcome+' row-feedback" role="status" aria-live="polite"><div class="feedback-top"><strong>'+label+'</strong>'+(fb.earned?'<span class="label-chip">+'+fb.earned+' XP · '+fb.coins+' ◉'+(fb.bonus?' ⚡':'')+'</span>':'')+'</div><p class="row-answer">'+r.parts.map(p=>p.text!==undefined?esc(p.text):'<strong>'+esc(BY_ID.get(p.gap).answer)+'</strong>').join('')+'</p>'+(r.afterCheck?'<p class="muted">'+esc(r.afterCheck)+'</p>':'')+(assisted?'<p class="assisted-note">Hints used: '+assisted+' · no coin credit for those gaps.</p>':'')+(session.settings.mode==='spaced'?rowCycleFeedback(r):'')+(!paired?'<div class="impact-line"><span>↗</span><div><strong>Why it matters</strong><p>'+esc(r.impact)+'</p></div></div>':'')+'</div>';
+ return '<div id="evidence-feedback" tabindex="-1" class="feedback '+fb.outcome+' row-feedback" role="status" aria-live="polite"><div class="feedback-top"><strong>'+label+'</strong>'+(fb.earned?'<span class="label-chip">+'+fb.earned+' XP · '+fb.coins+' ◉'+(fb.bonus?' ⚡':'')+'</span>':'')+'</div><p class="row-answer">'+r.parts.map(p=>p.text!==undefined?esc(p.text):'<strong>'+esc(BY_ID.get(p.gap).answer)+'</strong>').join('')+'</p>'+(r.afterCheck?'<p class="muted">'+esc(r.afterCheck)+'</p>':'')+(assisted?'<p class="assisted-note">Hints used: '+assisted+' · no coin credit for those gaps.</p>':'')+(session.settings.mode==='spaced'?rowCycleFeedback(r):'')+(!paired?'<div class="impact-line"><span>↗</span><div><strong>Why it matters</strong><p>'+esc(r.impact)+'</p></div></div>':'')+'</div>';
 }
 function reportInfo(){
  const u=currentQ();if(!u)return null;
@@ -5963,18 +5964,18 @@ function renderDevelopment(){
    const stepLabel=unit.analysisIds.length>1?'Analysis '+(session.analysisIndex+1)+' of '+unit.analysisIds.length:'Analysis';
    analysisHTML='<section class="dev-analysis" id="development-analysis" tabindex="-1"><div class="dev-step"><span class="step-dot '+(af?'complete':'current')+'">'+(af?'✓':'2')+'</span><h2>'+stepLabel+'</h2></div><form id="answer-form"><h3 class="analysis-question">'+esc(title)+'</h3>'+context+(written?writtenAnalysisControls(analysis):analysisOptions(analysis))+(!af&&!written?'<small class="keyboard-help">1–3 to choose · Enter to check</small>':'')+(af?'<div id="feedback" class="feedback '+af.outcome+'" tabindex="-1" role="status"><div class="feedback-top"><strong>'+(af.selfAssessed?{correct:'✓ Self-assessed: got the reasoning',close:'Self-assessed: partly there',wrong:'Self-assessed: missed it'}[af.outcome]:{correct:'✓ Strong analysis!',wrong:'Not quite',close:'Close!',skipped:'Analysis revealed'}[af.outcome])+'</strong>'+(af.earned?'<span class="label-chip">+'+af.earned+' XP · '+af.coins+' ◉</span>':'')+'</div><p class="correct-answer">'+esc(analysis.answer)+'</p>'+(analysis.explanation!==analysis.answer?'<p>'+esc(analysis.explanation)+'</p>':'')+(session.settings.mode==='spaced'?'<p class="muted">'+esc(reviewFeedback(analysis))+'</p>':'')+'</div>':'')+'<div class="question-actions">'+(af?btn(remainingAnalysis>0?'Next analysis →':last?'View results →':'Next development →','next','primary'):written?writtenAnalysisActions():btn('Reveal','skip','ghost')+'<button type="submit" class="btn primary" '+(!session.selection?'disabled':'')+'>Check analysis</button>')+'</div></form></section>';
   }
- }else if(done)analysisHTML='<div class="dev-next">'+btn(last?'View results →':unit.completePart<unit.completeParts?'Next gap group →':'Next development →','next','primary')+'</div>';
+ }else if(done)analysisHTML='<div class="dev-next">'+btn(last?'View results →':unit.completePart<unit.completeParts?'Next gap group →':'Next development →','next','primary')+'<small class="keyboard-help">Space or Enter to continue</small></div>';
  const bar=session.settings.mode==='spaced'?'':progressBar(session.index/session.queue.length*100,'Session progress');
  const active=done?[]:r.active,ctx=developmentContext(unit,active);
  const safeSection=ctx.section,safeTitle=ctx.title,safePeriod=ctx.period;
  const course=active.length?recallHeading(courseInfo(t.course).name,active,'Course'):courseInfo(t.course).name;
  const topicLabel='<span class="dev-course">'+esc(courseInfo(t.course).symbol+' '+course)+'</span><span class="dev-plan-name">'+esc(ctx.plan)+'</span>';
- return reviewHud()+'<div class="development-shell"><header class="game-hud"><div class="hud-top"><button class="btn small ghost" data-action="finish">← Finish session</button><div class="hud-stat combo-stat"><span>Combo</span> <strong>'+session.combo+'×</strong></div><div class="hud-stat"><strong>+'+fmt(session.xp)+' XP</strong></div><div class="hud-stat coin-text">◉ '+session.coins+' coins</div>'+sessionClockMarkup()+btn('Report question','report-question','small ghost report-button')+pauseControl()+'</div><div class="hud-progress">'+bar+'<span>'+ (session.settings.mode==='spaced'?'Step '+(session.index+1):(session.index+1)+' / '+session.queue.length)+'</span></div></header><div class="dev-breadcrumb">'+topicLabel+'</div><article class="card development-card"><header class="dev-heading"><div><div class="row wrap"><span class="dev-period">'+esc(safePeriod)+'</span><span class="muted">'+esc(safeSection)+'</span></div><h1>'+esc(safeTitle)+'</h1><small>Development '+sourceIdx+' of '+topicDevs.length+' in this essay plan'+(unit.completeParts>1?' · Evidence group '+unit.completePart+' of '+unit.completeParts:unit.extraRound?' · Final recall':'')+'</small></div><div class="dev-steps" aria-label="Revision steps"><span class="'+(done?'step-completed':'step-active')+'">Evidence</span>'+(paired?'<i></i><span class="'+(done?'step-active':'')+'">Analysis</span>':'')+'</div></header>'+evidence+analysisHTML+'</article><footer class="dev-footer"><span>Progress saved automatically.</span><span>No time limit</span></footer></div>';
+ return reviewHud()+'<div class="development-shell"><header class="game-hud"><div class="hud-top"><button class="btn small ghost" data-action="finish">← Finish session</button><div class="hud-stat combo-stat"><span>Combo</span> <strong>'+session.combo+'×</strong></div><div class="hud-stat"><strong>+'+fmt(session.xp)+' XP</strong></div><div class="hud-stat coin-text">◉ '+session.coins+' coins</div>'+sessionClockMarkup()+btn('Report question','report-question','small ghost report-button')+pauseControl()+'</div><div class="hud-progress">'+bar+'<span>'+ (session.settings.mode==='spaced'?'Step '+(session.index+1):(session.index+1)+' / '+session.queue.length)+'</span></div></header><div class="dev-breadcrumb">'+topicLabel+'</div><article class="card development-card"><header class="dev-heading" id="question-title" tabindex="-1"><div><div class="row wrap"><span class="dev-period">'+esc(safePeriod)+'</span><span class="muted">'+esc(safeSection)+'</span></div><h1>'+esc(safeTitle)+'</h1><small>Development '+sourceIdx+' of '+topicDevs.length+' in this essay plan'+(unit.completeParts>1?' · Evidence group '+unit.completePart+' of '+unit.completeParts:unit.extraRound?' · Final recall':'')+'</small></div><div class="dev-steps" aria-label="Revision steps"><span class="'+(done?'step-completed':'step-active')+'">Evidence</span>'+(paired?'<i></i><span class="'+(done?'step-active':'')+'">Analysis</span>':'')+'</div></header>'+evidence+analysisHTML+'</article><footer class="dev-footer"><span>Progress saved automatically.</span><span>No time limit</span></footer></div>';
 }
 // Only jump on intentional evidence → analysis (or linked-analysis) transitions,
  // not on unrelated renders such as selecting an option, pausing, or viewing feedback.
-function focusSpacedAnalysis(){
- if(page!=='quiz'||session?.settings.mode!=='spaced'||session.phase!=='analysis'||session.feedback||sessionPaused()||currentQ()?.kind!=='development')return;
+function focusLinkedAnalysis(){
+ if(page!=='quiz'||!session||session.phase!=='analysis'||session.feedback||sessionPaused()||currentQ()?.kind!=='development')return;
  const target=document.getElementById('development-analysis');
  if(!target)return;
  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
@@ -5983,6 +5984,29 @@ function focusSpacedAnalysis(){
  const written=writtenAnalysis(currentLinkedAnalysis())&&window.innerWidth>850?document.getElementById('written-analysis-input'):null;
  (written||target).focus?.({preventScroll:true});
  target.scrollIntoView?.({behavior:reduced?'auto':'smooth',block:'start',inline:'nearest'});
+}
+function focusAfterEvidence(){
+ if(page!=='quiz'||!session||sessionPaused()||currentQ()?.kind!=='development')return;
+ if(session.phase==='analysis'){focusLinkedAnalysis();return;}
+ if(session.phase==='evidence-done'){
+  const target=document.getElementById('evidence-feedback');
+  target?.focus?.({preventScroll:true});
+  // Bring feedback into view without jumping beyond it.
+  target?.scrollIntoView?.({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'auto':'smooth',block:'nearest',inline:'nearest'});
+ }
+}
+function focusQuestionStart(keyboard=false){
+ if(page!=='quiz'||!session||sessionPaused())return;
+ const unit=currentQ();
+ if(unit?.kind==='development'&&session.phase==='analysis'){focusLinkedAnalysis();return;}
+ if(window.innerWidth<=850&&!keyboard)return;
+ if((unit?.kind==='development'&&session.phase==='evidence')||unit?.kind==='evidence'){
+  document.getElementById(firstRecallInput(unit))?.focus();
+ }else if(writtenAnalysis(activeAnalysisQuestion())&&!session.feedback&&!session.analysisCompared){
+  document.getElementById('written-analysis-input')?.focus();
+ }else{
+  document.getElementById('question-title')?.focus({preventScroll:true});
+ }
 }
 function checkEvidenceRow(id,reveal=false,quiet=false){
  if(!session||sessionPaused()||speedExpired()||currentQ()?.kind!=='development'||session.rowFeedback[id])return false;
@@ -6015,12 +6039,12 @@ function checkEvidenceRow(id,reveal=false,quiet=false){
  session.rowFeedback[id]={outcome,grades,earned,coins,bonus};session.lastCheckedRow=id;
  dailyCredit('evidence',coins,earned);syncAchievements();
  if(currentQ().analysisIds.length){session.phase='analysis';session.analysisIndex=0;session.selection=null;session.feedback=null;session.choices=shuffle(currentLinkedAnalysis().choices);session.questionStarted=Date.now();}else session.phase='evidence-done';
- persist();saveCompleteCheckpoint();if(!quiet){render();focusSpacedAnalysis();}return true;
+ persist();saveCompleteCheckpoint();if(!quiet){render();focusAfterEvidence();}return true;
 }
 function checkFilledRows(){
  if(!session||sessionPaused())return;
  let count=0;for(const r of evidenceRows())if(!session.rowFeedback[r.id]&&r.active.every(id=>(session.gapAnswers[id]||'').trim())){if(checkEvidenceRow(r.id,false,true))count++;}
- if(count){render();focusSpacedAnalysis();toast(count+' evidence point'+(count===1?'':'s')+' checked.');}else toast('Fill a complete evidence point first.');
+ if(count){render();focusAfterEvidence();toast(count+' evidence point'+(count===1?'':'s')+' checked.');}else toast('Fill a complete evidence point first.');
 }
 
 function renderQuiz(){
@@ -6047,7 +6071,7 @@ function renderQuiz(){
   feedback='<div id="feedback" class="feedback '+f.outcome+'" tabindex="-1" role="status" aria-live="polite"><div class="feedback-top"><strong>'+label+'</strong>'+(f.earned?'<span class="label-chip">+'+f.earned+' XP'+(f.bonus?' · +'+f.bonus+' speed':'')+'</span>':'')+'</div><p class="correct-answer">Answer: '+esc(q.answer)+'</p><p>'+esc(f.note)+'</p><p>'+esc(q.explanation)+'</p>'+(session.settings.mode==='spaced'?'<p class="muted">'+esc(reviewFeedback(q))+'</p>':'')+'</div>';
  }
  const actions=f?btn(session.settings.mode!=='spaced'&&session.index+1===session.queue.length?'View results →':'Next question →','next','primary'):written?writtenAnalysisActions():btn('Reveal answer','skip','ghost')+'<button type="submit" class="btn primary" id="check-answer" '+(!session.selection&&['analysis','judgement'].includes(q.kind)?'disabled':'')+'>Check answer</button>';
- return reviewHud()+'<div class="quiz-wrap"><div class="quiz-toolbar"><div>'+badge(MODES.find(x=>x.id===session.settings.mode)?.name||'Practice','active')+'<span class="section-name">Question '+(session.index+1)+(session.settings.mode==='spaced'?'':' of '+session.queue.length)+'</span></div><div class="quiz-toolbar-actions">'+sessionClockMarkup()+btn('Report question','report-question','small ghost report-button')+pauseControl()+btn('Finish session','finish','small ghost')+'</div></div><div class="quiz-stats"><div class="quiz-stat"><small>Session XP</small><strong class="mono">'+fmt(session.xp)+'</strong></div><div class="quiz-stat combo"><small>Combo</small><strong>'+session.combo+'×</strong></div><div class="quiz-stat"><small>Answered</small><strong>'+completed+'</strong></div></div><article class="card quiz-card"><div class="question-meta">'+badge(KIND_NAMES[q.kind],'active')+'<div class="standalone-plan"><strong>'+esc(contextLabel?.plan||safeHeading(t.title))+'</strong><span>'+esc(contextLabel?.title||safeHeading(q.section))+'</span></div></div><h1 class="question-title" id="question-title">'+esc(q.kind==='evidence'&&!f?visibleGiven(q.prompt,[q.id]):q.prompt).replace(/\n\n/g,'</h1><p class="analysis-evidence">').replace(/<p class="analysis-evidence">([\s\S]+)$/,'<p class="analysis-evidence">$1</p>')+(q.prompt.includes('\n\n')?'':'</h1>')+'<form id="answer-form" aria-labelledby="question-title">'+controls+(!f&&!written&&['analysis','judgement'].includes(q.kind)?'<small class="keyboard-help">1–3 to choose · Enter to check</small>':'')+feedback+'<div class="question-actions">'+actions+'</div></form></article><div class="quiz-bottom"><span>'+(session.settings.mode==='speedrun'?'Timed · ':'')+'Progress saves after each answer</span><span>'+(session.settings.mode==='spaced'?'Continuous review':Math.round((session.index+1)/session.queue.length*100)+'% of this selection')+'</span></div></div>';
+ return reviewHud()+'<div class="quiz-wrap"><div class="quiz-toolbar"><div>'+badge(MODES.find(x=>x.id===session.settings.mode)?.name||'Practice','active')+'<span class="section-name">Question '+(session.index+1)+(session.settings.mode==='spaced'?'':' of '+session.queue.length)+'</span></div><div class="quiz-toolbar-actions">'+sessionClockMarkup()+btn('Report question','report-question','small ghost report-button')+pauseControl()+btn('Finish session','finish','small ghost')+'</div></div><div class="quiz-stats"><div class="quiz-stat"><small>Session XP</small><strong class="mono">'+fmt(session.xp)+'</strong></div><div class="quiz-stat combo"><small>Combo</small><strong>'+session.combo+'×</strong></div><div class="quiz-stat"><small>Answered</small><strong>'+completed+'</strong></div></div><article class="card quiz-card"><div class="question-meta">'+badge(KIND_NAMES[q.kind],'active')+'<div class="standalone-plan"><strong>'+esc(contextLabel?.plan||safeHeading(t.title))+'</strong><span>'+esc(contextLabel?.title||safeHeading(q.section))+'</span></div></div><h1 class="question-title" id="question-title" tabindex="-1">'+esc(q.kind==='evidence'&&!f?visibleGiven(q.prompt,[q.id]):q.prompt).replace(/\n\n/g,'</h1><p class="analysis-evidence">').replace(/<p class="analysis-evidence">([\s\S]+)$/,'<p class="analysis-evidence">$1</p>')+(q.prompt.includes('\n\n')?'':'</h1>')+'<form id="answer-form" aria-labelledby="question-title">'+controls+(!f&&!written&&['analysis','judgement'].includes(q.kind)?'<small class="keyboard-help">1–3 to choose · Enter to check</small>':'')+feedback+'<div class="question-actions">'+actions+'</div></form></article><div class="quiz-bottom"><span>'+(session.settings.mode==='speedrun'?'Timed · ':'')+'Progress saves after each answer</span><span>'+(session.settings.mode==='spaced'?'Continuous review':Math.round((session.index+1)/session.queue.length*100)+'% of this selection')+'</span></div></div>';
 }
 function finishSession(reason='manual'){
  if(!session){navigate('setup');return;}
@@ -6069,7 +6093,7 @@ function nextQuestion(keyboard=false){
   if(session.phase==='analysis'){
    if(!session.feedback){toast('Choose and check the analysis first.');return;}
    session.analysisDone.push({id:currentLinkedAnalysis().id,feedback:session.feedback});
-   if(session.analysisIndex+1<unit.analysisIds.length){session.analysisIndex++;session.feedback=null;session.selection=null;resetAnalysisDraft();session.choices=shuffle(currentLinkedAnalysis().choices);session.questionStarted=Date.now();render();focusSpacedAnalysis();return;}
+   if(session.analysisIndex+1<unit.analysisIds.length){session.analysisIndex++;session.feedback=null;session.selection=null;resetAnalysisDraft();session.choices=shuffle(currentLinkedAnalysis().choices);session.questionStarted=Date.now();render();focusLinkedAnalysis();return;}
   }
  }else if(!session.feedback)return;
  if(session.settings.mode==='spaced'){
@@ -6079,7 +6103,7 @@ function nextQuestion(keyboard=false){
   session.units.push(next);session.queue.push(next.id);
  }else if(session.index+1>=session.queue.length){finishSession('complete');return;}
  session.index++;loadQuestion();beginStudyClock();render();window.scrollTo(0,0);
- if(window.innerWidth>850||keyboard&&session.settings.mode==='spaced')document.getElementById(firstRecallInput(currentQ()))?.focus();
+ focusQuestionStart(keyboard);
 }
 function reviewList(results,limit=10){
  const ids=[...new Set(results.map(r=>r.id))].slice(0,limit);
@@ -6267,17 +6291,21 @@ document.addEventListener('keydown',event=>{
  if(sessionPaused()){if(event.key==='Escape'){event.preventDefault();resumeSession();}return;}
  // Enter used to finish composing a character must not submit an answer.
  if(event.isComposing||event.keyCode===229)return;
- if(handleSpacedGapEnter(event))return;
- if(page==='quiz'&&session&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.repeat&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){
-  const active=currentQ()?.kind==='development'?currentLinkedAnalysis():currentQ();
-  if(active&&['analysis','judgement'].includes(active.kind)&&!writtenAnalysis(active)&&!session.feedback&&!speedExpired()){
-   const index='123'.indexOf(String(event.key));
-   if(index>=0&&String(event.key).length===1&&index<session.choices.length){event.preventDefault();session.selection=session.choices[index];render();return;}
-   if(event.key==='Enter'&&session.selection&&document.activeElement?.tagName!=='BUTTON'){event.preventDefault();checkAnswer();return;}
-  }
-  if(event.key==='Enter'&&session?.phase==='evidence-done'&&document.activeElement?.tagName!=='BUTTON'){event.preventDefault();nextQuestion(true);return;}
+ if(handleGapEnter(event))return;
+ if(page!=='quiz'||!session||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.repeat||speedExpired())return;
+ const focus=event.target||document.activeElement;
+ if(['INPUT','TEXTAREA','SELECT'].includes(focus?.tagName)||focus?.isContentEditable)return;
+ const active=currentQ()?.kind==='development'?currentLinkedAnalysis():currentQ();
+ if(active&&['analysis','judgement'].includes(active.kind)&&!writtenAnalysis(active)&&!session.feedback){
+  const index='123'.indexOf(String(event.key));
+  if(index>=0&&String(event.key).length===1&&index<session.choices.length){event.preventDefault();session.selection=session.choices[index];render();return;}
+  if(event.key==='Enter'&&session.selection&&focus?.tagName!=='BUTTON'){event.preventDefault();checkAnswer();return;}
  }
- if(event.key==='Enter'&&page==='quiz'&&session?.feedback&&!['BUTTON','INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){event.preventDefault();nextQuestion(true);}
+ // Preserve native keyboard activation for buttons/links, and don't advance
+ // before evidence or analysis has been checked.
+ const nextKey=event.key==='Enter'||event.key===' '||event.key==='Spacebar'||event.code==='Space';
+ const ready=session.feedback||session.phase==='evidence-done'||session.phase==='context';
+ if(nextKey&&ready&&!['BUTTON','A'].includes(focus?.tagName)){event.preventDefault();nextQuestion(true);}
 });
 // Recall history and adaptive review. Dates are absolute timestamps, so a missed
 // question remains due even after the learner closes the tab.
@@ -6504,7 +6532,7 @@ function continueFromCoverage(focus){
  const next=nextReviewUnit(session);
  if(!next){finishSession('complete');return;}
  session.units.push(next);session.queue.push(next.id);session.index++;loadQuestion();beginStudyClock();if(!document.hidden)session.visibleSince=Date.now();render();window.scrollTo(0,0);tickElapsed();
- if(window.innerWidth>850)document.getElementById(firstRecallInput(next))?.focus();
+ focusQuestionStart();
 }
 function reviewStatus(qs){
  const r=reviewStats(qs);
@@ -6621,8 +6649,9 @@ function resumeSession(){
  render();
  if(session.settings.mode==='speedrun')tickSpeed();else tickElapsed();
  const u=currentQ();
- const id=writtenAnalysis(activeAnalysisQuestion())&&!session.feedback&&!session.analysisCompared?'written-analysis-input':!session.feedback&&u?.kind==='evidence'?'answer-input':u?.kind==='development'&&session.phase==='evidence'?'gap-'+u.row.active[0]:'session-pause';
- document.getElementById(window.innerWidth>850?id:'session-pause')?.focus({preventScroll:true});
+ const id=session.feedback?'feedback':session.phase==='evidence-done'?'evidence-feedback':writtenAnalysis(activeAnalysisQuestion())&&!session.analysisCompared?'written-analysis-input':u?.kind==='evidence'?'answer-input':u?.kind==='development'&&session.phase==='evidence'?firstRecallInput(u):u?.kind==='development'&&session.phase==='analysis'?'development-analysis':'question-title';
+ const textInput=id==='answer-input'||id==='written-analysis-input'||id.startsWith('gap-');
+ document.getElementById(window.innerWidth<=850&&textInput?'question-title':id)?.focus({preventScroll:true});
 }
 function formatClock(ms){const seconds=Math.max(0,Math.ceil(ms/1000));return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');}
 let speedTimer=null;
